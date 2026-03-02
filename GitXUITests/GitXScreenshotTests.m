@@ -10,6 +10,8 @@
 #import <XCTest/XCTest.h>
 #import <AppKit/AppKit.h>
 
+static NSString *const GitXScreenshotRepositoryPath = @"/tmp/gitx-screenshot-repo";
+
 @interface GitXScreenshotTests : XCTestCase
 @property (nonatomic, strong) XCUIApplication *app;
 @end
@@ -21,27 +23,28 @@
     self.continueAfterFailure = NO;
     self.app = [[XCUIApplication alloc] init];
 
-    NSDictionary *env = [[NSProcessInfo processInfo] environment];
+    // /tmp/gitx-screenshot-repo is the single agreed-upon repo path:
+    //  - In CI:    BuildPR.yml clones the fixed commit there before running tests.
+    //  - Locally:  run `ln -sf $(pwd) /tmp/gitx-screenshot-repo` once from the
+    //              project root, or use the helper: `scripts/setup-uitest-repo.sh`
+    //
+    // The test runner is sandboxed and cannot see SRCROOT or other build settings,
+    // so /tmp (which is shared across the sandbox boundary) is the only reliable path.
+    BOOL exists = [[NSFileManager defaultManager] fileExistsAtPath:GitXScreenshotRepositoryPath];
+    XCTAssertTrue(exists, @"Run scripts/setup-uitest-repo.sh before running UI tests locally");
+    NSLog(@"[GitXScreenshotTests] repoPath = %@ (exists=%d)", GitXScreenshotRepositoryPath, exists);
 
-    // On CI: GITX_SCREENSHOT_REPO is passed as an xcodebuild build setting,
-    // which xcodebuild exports into the test runner's process environment.
-    // Locally: SRCROOT is always set by xcodebuild.
-    NSString *repoPath = env[@"GITX_SCREENSHOT_REPO"]
-                      ?: env[@"GITX_UITEST_REPO"]
-                      ?: env[@"SRCROOT"];
+    // Keep screenshots deterministic and pass the shared fixture path to the app.
+    self.app.launchEnvironment = @{
+        @"GITX_UITEST_NOW": @"1767268800",
+        @"GITX_UITEST_REPO": GitXScreenshotRepositoryPath,
+        @"GITX_SCREENSHOT_REPO": GitXScreenshotRepositoryPath
+    };
 
-    NSLog(@"[GitXScreenshotTests] repoPath = %@", repoPath ?: @"(none)");
-
-    // Keep screenshots deterministic and pass the fixture repository through
-    // both launch-environment names used by the app and test runner.
-    NSMutableDictionary *launchEnv = [NSMutableDictionary dictionaryWithObject:@"1767268800"
-                                                                       forKey:@"GITX_UITEST_NOW"];
-    if (repoPath.length > 0) {
-        launchEnv[@"GITX_UITEST_REPO"] = repoPath;
-        launchEnv[@"GITX_SCREENSHOT_REPO"] = repoPath;
-    }
-    self.app.launchEnvironment = launchEnv;
-
+    // Ensure a fresh launch — if an existing GitX is already running (e.g. during
+    // local development), XCUIApplication.launch would reuse it and our
+    // launchEnvironment + applicationDidFinishLaunching: would never fire.
+    [self.app terminate];
     [self.app launch];
 }
 
@@ -150,11 +153,7 @@
 	XCTAssertEqual([XCTWaiter waitForExpectations:@[ closed ] timeout:10], XCTWaiterResultCompleted,
 				   @"Closing the window should leave none open before the Launch Services event");
 
-	NSDictionary *environment = [[NSProcessInfo processInfo] environment];
-	NSString *repoPath = environment[@"GITX_UITEST_REPO"]
-	                 ?: environment[@"GITX_SCREENSHOT_REPO"];
-	XCTAssertNotNil(repoPath);
-	NSURL *repoURL = [NSURL fileURLWithPath:repoPath isDirectory:YES];
+	NSURL *repoURL = [NSURL fileURLWithPath:GitXScreenshotRepositoryPath isDirectory:YES];
 	// The UI test runner and the app under test are sibling build products.
 	NSURL *appURL = [[NSBundle mainBundle].bundleURL.URLByDeletingLastPathComponent
 		URLByAppendingPathComponent:@"GitX.app"
