@@ -188,10 +188,19 @@
     [self selectHistoryView];
 
     XCUIElement *window = self.app.windows.firstMatch;
-    XCTAssertTrue([window.tables.firstMatch waitForExistenceWithTimeout:10],
+    XCUIElement *table = window.tables.firstMatch;
+    XCTAssertTrue([table waitForExistenceWithTimeout:10],
                   @"The history view should show its commit list");
     XCTAssertFalse(window.buttons[@"Commit"].exists,
                    @"The history view should not be showing the commit view");
+
+    [table swipeLeft];
+
+    XCUIElement *signatureHeader = window.staticTexts[@"Signature"];
+    XCTAssertTrue([signatureHeader waitForExistenceWithTimeout:5],
+                  @"The history list should show its Signature column after scrolling right");
+    XCTAssertTrue(signatureHeader.isHittable,
+                  @"The Signature column header should be visible in the screenshot");
 
     [self saveWindowScreenshotNamed:@"history-view"];
 }
