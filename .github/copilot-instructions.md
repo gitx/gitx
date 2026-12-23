@@ -32,6 +32,13 @@ GitX is a native macOS graphical client for the `git` version control system. It
 - Swift files coexist with Objective-C via the bridging header `GitX-Bridging-Header.h`
 - Use `.clang-format` settings for C/Objective-C formatting
 
+## Testing
+
+- Use `.agents/skills/gitx-testing/SKILL.md` when changing behavior or adding tests.
+- Prefer focused, behavior-preserving changes with tests over broad rewrites or redesigns.
+- Port independent fixes or features between forks one PR at a time with focused tests; do not merge the forks wholesale.
+- Preserve the macOS 13 deployment target and both `x86_64` and `arm64` architectures.
+
 ## Key Concepts
 
 - `PBGitRepository` is the central model representing an open git repository
