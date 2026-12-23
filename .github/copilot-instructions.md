@@ -32,12 +32,13 @@ GitX is a native macOS graphical client for the `git` version control system. It
 - Swift files coexist with Objective-C via the bridging header `GitX-Bridging-Header.h`
 - Use `.clang-format` settings for C/Objective-C formatting
 
-## Testing
+## Swift Conversion and Testing
 
-- Use `.agents/skills/gitx-testing/SKILL.md` when changing behavior or adding tests.
-- Prefer focused, behavior-preserving changes with tests over broad rewrites or redesigns.
-- Port independent fixes or features between forks one PR at a time with focused tests; do not merge the forks wholesale.
-- Preserve the macOS 13 deployment target and both `x86_64` and `arm64` architectures.
+- Use `.agents/skills/convert-objective-c-to-swift/SKILL.md` for explicit conversions and when a substantive production Objective-C change can be migrated safely.
+- Use `.agents/skills/gitx-testing/SKILL.md` when changing behavior, adding tests, or preparing a conversion.
+- Migrate incrementally: characterize existing behavior first, make one focused change at a time, and avoid broad rewrites or redesigns.
+- Treat this checkout's code, `Makefile`, Xcode project, and CI workflow as authoritative. `hbmartin/gitx` is a reference for the migration method, not a source to merge wholesale; port independent fixes or features one PR at a time with focused tests.
+- Preserve the macOS 13 deployment target and both `x86_64` and `arm64` architectures. Do not skip Intel unit-test coverage.
 
 ## Key Concepts
 
