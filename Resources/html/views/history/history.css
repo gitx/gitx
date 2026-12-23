@@ -83,6 +83,44 @@ a.servicebutton:hover {
 	font-weight: bold;
 }
 
+.signatureDetails {
+	font-family: Menlo, Monaco, monospace;
+	font-size: 10px;
+	white-space: pre-wrap;
+}
+
+.signatureBadge {
+	display: inline-block;
+	padding: 0 7px;
+	margin-left: 6px;
+	border: 1px solid;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.signatureBadge.verified {
+	color: #1a7f37;
+	border-color: #1a7f37;
+}
+
+.signatureBadge.unverified {
+	color: #9a6700;
+	border-color: #bf8700;
+}
+
+.signatureBadge.invalid {
+	color: #cf222e;
+	border-color: #cf222e;
+}
+
+.signatureBadge.unsigned {
+	color: #656d76;
+	border-color: #afb8c1;
+}
+
 #subjectID {
 	font-weight: bold;
 }

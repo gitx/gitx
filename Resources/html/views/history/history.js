@@ -13,6 +13,8 @@ var Commit = function(obj) {
 	this.committer_name = obj.committer();
 	this.committer_email = obj.committerEmail();
 	this.committer_date = obj.committerDate();
+	this.signature_status = obj.signatureStatus();
+	this.signature_details = obj.signatureDetails();
 	this.sha = obj.SHA();
 	this.parents = obj.parents();
 	this.subject = obj.subject();
@@ -182,6 +184,19 @@ var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 
 	$("commitID").textContent = commit.sha;
 	$("subjectID").textContent = commit.subject;
+	var signatureStatus = $("signatureStatus");
+	signatureStatus.textContent = commit.signature_status;
+	signatureStatus.className = "signatureBadge";
+	if (commit.signature_status === "Verified") {
+		signatureStatus.classList.add("verified");
+	} else if (["Invalid", "Expired", "Revoked"].indexOf(commit.signature_status) !== -1) {
+		signatureStatus.classList.add("invalid");
+	} else if (commit.signature_status !== "Unsigned") {
+		signatureStatus.classList.add("unverified");
+	} else {
+		signatureStatus.classList.add("unsigned");
+	}
+	$("signatureDetails").textContent = commit.signature_details;
 	$("diff").textContent = "";
 	$("date").textContent = "";
 	$("files").classList.add("hidden");

@@ -13,6 +13,8 @@
 #import "PBGitRef.h"
 #import "PBGitDefaults.h"
 #import "ObjectiveGit+PBCategories.h"
+#import <git2/buffer.h>
+#import <git2/commit.h>
 
 NSString *const kGitXCommitType = @"commit";
 
@@ -24,6 +26,11 @@ NSString *const kGitXCommitType = @"commit";
 
 @property (nonatomic, strong) NSString *patch;
 @property (nonatomic, strong) GTOID *oid;
+@property (nonatomic, strong) NSString *signatureStatus;
+@property (nonatomic, strong) NSString *signatureDetails;
+
++ (NSString *)signatureStatusForGitCode:(nullable NSString *)statusCode signaturePresence:(nullable NSNumber *)signaturePresence;
+- (nullable NSNumber *)signaturePresence;
 
 @end
 
@@ -122,6 +129,106 @@ NSString *const kGitXCommitType = @"commit";
 - (NSString *)committerDate
 {
 	return [[[self class] longDateFormatter] stringFromDate:self.gtCommit.committer.time];
+}
+
++ (NSString *)signatureStatusForGitCode:(NSString *)statusCode signaturePresence:(NSNumber *)signaturePresence
+{
+	if (statusCode.length == 1) {
+		switch ([statusCode characterAtIndex:0]) {
+		case 'G':
+			return @"Verified";
+		case 'B':
+			return @"Invalid";
+		case 'U':
+			return @"Unknown";
+		case 'X':
+		case 'Y':
+			return @"Expired";
+		case 'R':
+			return @"Revoked";
+		case 'N':
+			if (signaturePresence)
+				return signaturePresence.boolValue ? @"Signed" : @"Unsigned";
+			return @"Cannot verify";
+		case 'E':
+			return signaturePresence.boolValue ? @"Signed" : @"Cannot verify";
+		}
+	}
+
+	return signaturePresence.boolValue ? @"Signed" : @"Cannot verify";
+}
+
+- (NSNumber *)signaturePresence
+{
+	const char *signatureFields[] = {"gpgsig", "gpgsig-sha256"};
+	git_oid commitOID = *self.gtCommit.OID.git_oid;
+
+	for (size_t index = 0; index < sizeof(signatureFields) / sizeof(signatureFields[0]); index++) {
+		git_buf signature = GIT_BUF_INIT;
+		git_buf signedData = GIT_BUF_INIT;
+		int result = git_commit_extract_signature(&signature,
+												  &signedData,
+												  self.gtCommit.repository.git_repository,
+												  &commitOID,
+												  signatureFields[index]);
+		git_buf_dispose(&signature);
+		git_buf_dispose(&signedData);
+
+		if (result == 0)
+			return @YES;
+		if (result != GIT_ENOTFOUND) {
+			NSLog(@"Could not inspect signature for commit %@: libgit2 error %d", self.SHA, result);
+			return nil;
+		}
+	}
+
+	return @NO;
+}
+
+- (NSString *)signatureStatus
+{
+	if (self->_signatureStatus)
+		return self->_signatureStatus;
+
+	NSError *error = nil;
+	NSString *result = [self.repository outputOfTaskWithArguments:@[ @"log", @"-1", @"--format=%G?", self.SHA ] error:&error];
+	if (!result && error)
+		PBLogError(error);
+
+	NSString *statusCode = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+	NSNumber *signaturePresence = nil;
+	if (![statusCode isEqualToString:@"G"] &&
+		![statusCode isEqualToString:@"B"] &&
+		![statusCode isEqualToString:@"U"] &&
+		![statusCode isEqualToString:@"X"] &&
+		![statusCode isEqualToString:@"Y"] &&
+		![statusCode isEqualToString:@"R"]) {
+		signaturePresence = [self signaturePresence];
+	}
+
+	self.signatureStatus = [[self class] signatureStatusForGitCode:statusCode signaturePresence:signaturePresence];
+
+	return self->_signatureStatus;
+}
+
+- (NSString *)signatureDetails
+{
+	if (self->_signatureDetails)
+		return self->_signatureDetails;
+
+	if ([self.signatureStatus isEqualToString:@"Unsigned"]) {
+		self.signatureDetails = @"No cryptographic signature";
+		return self->_signatureDetails;
+	}
+
+	NSError *error = nil;
+	NSString *details = [self.repository outputOfTaskWithArguments:@[ @"verify-commit", self.SHA ] error:&error];
+	if (!details.length && error) {
+		details = error.userInfo[PBTaskTerminationOutputKey];
+	}
+
+	self.signatureDetails = details.length ? details : @"Signature verification details unavailable";
+	return self->_signatureDetails;
 }
 
 - (NSString *)SVNRevision

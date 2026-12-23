@@ -342,6 +342,53 @@
                                                             </binding>
                                                         </connections>
                                                     </tableColumn>
+                                                    <tableColumn identifier="SignatureColumn" editable="NO" width="90" minWidth="60" maxWidth="160" id="779">
+                                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Signature">
+                                                            <font key="font" metaFont="smallSystem"/>
+                                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                                        </tableHeaderCell>
+                                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="780">
+                                                            <font key="font" metaFont="cellTitle"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="NO" userResizable="YES"/>
+                                                        <prototypeCellViews>
+                                                            <tableCellView id="781">
+                                                                <rect key="frame" x="501" y="1" width="90" height="20"/>
+                                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                                <subviews>
+                                                                    <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="782">
+                                                                        <rect key="frame" x="0.0" y="3" width="90" height="17"/>
+                                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Text" id="783">
+                                                                            <font key="font" metaFont="system"/>
+                                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                                            <connections>
+                                                                                <binding destination="781" name="value" keyPath="objectValue.signatureStatus" id="784"/>
+                                                                            </connections>
+                                                                        </textFieldCell>
+                                                                    </textField>
+                                                                </subviews>
+                                                                <constraints>
+                                                                    <constraint firstItem="782" firstAttribute="leading" secondItem="781" secondAttribute="leading" constant="2" id="785"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="782" secondAttribute="trailing" constant="2" id="786"/>
+                                                                    <constraint firstItem="782" firstAttribute="centerY" secondItem="781" secondAttribute="centerY" constant="-1" id="787"/>
+                                                                </constraints>
+                                                                <connections>
+                                                                    <outlet property="textField" destination="782" id="788"/>
+                                                                </connections>
+                                                            </tableCellView>
+                                                        </prototypeCellViews>
+                                                        <connections>
+                                                            <binding destination="39" name="value" keyPath="arrangedObjects.signatureStatus" id="789">
+                                                                <dictionary key="options">
+                                                                    <bool key="NSConditionallySetsEditable" value="YES"/>
+                                                                </dictionary>
+                                                            </binding>
+                                                        </connections>
+                                                    </tableColumn>
                                                     <tableColumn identifier="DateColumn" editable="NO" width="165" minWidth="10" maxWidth="1000" id="33">
                                                         <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Date">
                                                             <font key="font" metaFont="smallSystem"/>
