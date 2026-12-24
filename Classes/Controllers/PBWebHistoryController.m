@@ -186,7 +186,20 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 - (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit
 {
 	GTOID *oid = commit.OID;
-	dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0), ^{
+	static NSOperationQueue *queue;
+	static dispatch_once_t onceToken;
+	dispatch_once(&onceToken, ^{
+		queue = [[NSOperationQueue alloc] init];
+		queue.maxConcurrentOperationCount = 4;
+	});
+	[queue addOperationWithBlock:^{
+		__block BOOL stillSelected;
+		dispatch_sync(dispatch_get_main_queue(), ^{
+			stillSelected = [self->currentOID isEqual:oid];
+		});
+		if (!stillSelected)
+			return;
+
 		NSString *details;
 		@synchronized (commit) {
 			details = commit.signatureDetails;
@@ -194,7 +207,7 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 		dispatch_async(dispatch_get_main_queue(), ^{
 			[self signatureDetailsLoaded:details forOID:oid];
 		});
-	});
+	}];
 }
 
 - (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid
