@@ -13,8 +13,13 @@
 #import "PBGitRef.h"
 #import "PBGitDefaults.h"
 #import "ObjectiveGit+PBCategories.h"
+#import <git2/buffer.h>
+#import <git2/commit.h>
 
 NSString *const kGitXCommitType = @"commit";
+NSString *const PBGitCommitSignatureStatusDidChangeNotification = @"PBGitCommitSignatureStatusDidChangeNotification";
+NSString *const PBGitCommitSignaturesInvalidatedNotification = @"PBGitCommitSignaturesInvalidatedNotification";
+static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 @interface PBGitCommit ()
 
@@ -24,6 +29,17 @@ NSString *const kGitXCommitType = @"commit";
 
 @property (nonatomic, strong) NSString *patch;
 @property (nonatomic, strong) GTOID *oid;
+@property (nonatomic, strong) NSString *signatureStatus;
+@property (nonatomic, strong, nullable) NSString *signatureDetails;
+@property (nonatomic) BOOL signatureStatusLoading;
+@property (nonatomic) NSUInteger signatureGeneration;
+
++ (NSString *)signatureStatusForGitCode:(nullable NSString *)statusCode signaturePresence:(nullable NSNumber *)signaturePresence;
+- (nullable NSNumber *)signaturePresence;
+- (NSString *)loadSignatureStatus;
+- (NSString *)loadSignatureDetails;
+- (void)invalidateSignature;
+- (void)signaturesInvalidated:(NSNotification *)notification;
 
 @end
 
@@ -69,6 +85,7 @@ NSString *const kGitXCommitType = @"commit";
 	}
 	self.repository = repo;
 	self.gtCommit = gtCommit;
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signaturesInvalidated:) name:PBGitCommitSignaturesInvalidatedNotification object:repo];
 
 	return self;
 }
@@ -122,6 +139,172 @@ NSString *const kGitXCommitType = @"commit";
 - (NSString *)committerDate
 {
 	return [[[self class] longDateFormatter] stringFromDate:self.gtCommit.committer.time];
+}
+
++ (NSString *)signatureStatusForGitCode:(NSString *)statusCode signaturePresence:(NSNumber *)signaturePresence
+{
+	if (statusCode.length == 1) {
+		switch ([statusCode characterAtIndex:0]) {
+		case 'G':
+			return @"Verified";
+		case 'B':
+			return @"Invalid";
+		case 'U':
+			return @"Unknown";
+		case 'X':
+		case 'Y':
+			return @"Expired";
+		case 'R':
+			return @"Revoked";
+		case 'N':
+			if (signaturePresence)
+				return signaturePresence.boolValue ? @"Signed" : @"Unsigned";
+			return @"Cannot verify";
+		case 'E':
+			return signaturePresence.boolValue ? @"Signed" : @"Cannot verify";
+		}
+	}
+
+	return signaturePresence.boolValue ? @"Signed" : @"Cannot verify";
+}
+
+- (NSNumber *)signaturePresence
+{
+	const char *signatureFields[] = {"gpgsig", "gpgsig-sha256"};
+	git_oid commitOID = *self.gtCommit.OID.git_oid;
+
+	for (size_t index = 0; index < sizeof(signatureFields) / sizeof(signatureFields[0]); index++) {
+		git_buf signature = GIT_BUF_INIT;
+		git_buf signedData = GIT_BUF_INIT;
+		int result = git_commit_extract_signature(&signature,
+												  &signedData,
+												  self.gtCommit.repository.git_repository,
+												  &commitOID,
+												  signatureFields[index]);
+		git_buf_dispose(&signature);
+		git_buf_dispose(&signedData);
+
+		if (result == 0)
+			return @YES;
+		if (result != GIT_ENOTFOUND) {
+			NSLog(@"Could not inspect signature for commit %@: libgit2 error %d", self.SHA, result);
+			return nil;
+		}
+	}
+
+	return @NO;
+}
+
+- (NSString *)signatureStatus
+{
+	if (![NSThread isMainThread]) {
+		__block NSString *status;
+		dispatch_sync(dispatch_get_main_queue(), ^{
+			status = self.signatureStatus;
+		});
+		return status;
+	}
+
+	if (!_signatureStatus && !_signatureStatusLoading) {
+		_signatureStatusLoading = YES;
+		NSUInteger generation;
+		@synchronized(self) {
+			generation = _signatureGeneration;
+		}
+		static NSOperationQueue *queue;
+		static dispatch_once_t onceToken;
+		dispatch_once(&onceToken, ^{
+			queue = [[NSOperationQueue alloc] init];
+			queue.maxConcurrentOperationCount = 4;
+		});
+		[queue addOperationWithBlock:^{
+			@synchronized(self) {
+				if (generation != self->_signatureGeneration)
+					return;
+			}
+			NSString *status = [self loadSignatureStatus];
+			dispatch_async(dispatch_get_main_queue(), ^{
+				@synchronized(self) {
+					if (generation != self->_signatureGeneration)
+						return;
+				}
+				self.signatureStatus = status;
+				[[NSNotificationCenter defaultCenter] postNotificationName:PBGitCommitSignatureStatusDidChangeNotification object:self];
+			});
+		}];
+	}
+	return _signatureStatus ?: PBGitCommitSignatureStatusLoading;
+}
+
+- (NSString *)loadSignatureStatus
+{
+	NSError *error = nil;
+	NSString *result = [self.repository outputOfTaskWithArguments:@[ @"log", @"-1", @"--no-show-signature", @"--format=%G?", self.SHA ] error:&error];
+	if (!result && error)
+		PBLogError(error);
+
+	NSString *statusCode = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+	NSNumber *signaturePresence = nil;
+	if (![statusCode isEqualToString:@"G"] &&
+		![statusCode isEqualToString:@"B"] &&
+		![statusCode isEqualToString:@"U"] &&
+		![statusCode isEqualToString:@"X"] &&
+		![statusCode isEqualToString:@"Y"] &&
+		![statusCode isEqualToString:@"R"]) {
+		signaturePresence = [self signaturePresence];
+	}
+
+	return [[self class] signatureStatusForGitCode:statusCode signaturePresence:signaturePresence];
+}
+
+- (NSString *)signatureDetails
+{
+	NSUInteger generation;
+	@synchronized(self) {
+		if (_signatureDetails)
+			return _signatureDetails;
+		generation = _signatureGeneration;
+	}
+
+	NSString *details = [self loadSignatureDetails];
+	@synchronized(self) {
+		if (generation != _signatureGeneration)
+			return nil;
+		_signatureDetails = details;
+		return _signatureDetails;
+	}
+}
+
+- (NSString *)loadSignatureDetails
+{
+	NSString *status = self.signatureStatus;
+	if ([status isEqualToString:@"Unsigned"] ||
+		([status isEqualToString:PBGitCommitSignatureStatusLoading] && [[self signaturePresence] isEqualToNumber:@NO])) {
+		return @"No cryptographic signature";
+	}
+
+	NSError *error = nil;
+	NSString *details = [self.repository outputOfTaskWithArguments:@[ @"verify-commit", self.SHA ] error:&error];
+	if (!details.length && error) {
+		details = error.userInfo[PBTaskTerminationOutputKey];
+	}
+
+	return details.length ? details : @"Signature verification details unavailable";
+}
+
+- (void)invalidateSignature
+{
+	@synchronized(self) {
+		_signatureGeneration++;
+		_signatureDetails = nil;
+	}
+	_signatureStatus = nil;
+	_signatureStatusLoading = NO;
+}
+
+- (void)signaturesInvalidated:(NSNotification *)notification
+{
+	[self invalidateSignature];
 }
 
 - (NSString *)SVNRevision

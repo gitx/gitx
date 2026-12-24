@@ -13,6 +13,7 @@ var Commit = function(obj) {
 	this.committer_name = obj.committer();
 	this.committer_email = obj.committerEmail();
 	this.committer_date = obj.committerDate();
+	this.signature_status = obj.signatureStatus();
 	this.sha = obj.SHA();
 	this.parents = obj.parents();
 	this.subject = obj.subject();
@@ -167,6 +168,21 @@ var showRefs = function() {
 		refs.classList.add("hidden");
 }
 
+var loadSignatureStatus = function(status) {
+	var signatureStatus = $("signatureStatus");
+	signatureStatus.textContent = status;
+	signatureStatus.className = "signatureBadge";
+	if (status === "Verified") {
+		signatureStatus.classList.add("verified");
+	} else if (["Invalid", "Expired", "Revoked"].indexOf(status) !== -1) {
+		signatureStatus.classList.add("invalid");
+	} else if (status !== "Unsigned") {
+		signatureStatus.classList.add("unverified");
+	} else {
+		signatureStatus.classList.add("unsigned");
+	}
+}
+
 var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 	// These are only the things we can do instantly.
 	// Other information will be loaded later by loadCommitSummary
@@ -182,6 +198,8 @@ var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 
 	$("commitID").textContent = commit.sha;
 	$("subjectID").textContent = commit.subject;
+	loadSignatureStatus(commit.signature_status);
+	$("signatureDetails").textContent = "";
 	$("diff").textContent = "";
 	$("date").textContent = "";
 	$("files").classList.add("hidden");
@@ -262,6 +280,10 @@ var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 		commit.notificationID = null;
 	}, 500);
 
+}
+
+var loadSignatureDetails = function(details) {
+	$("signatureDetails").textContent = details;
 }
 
 var showMultipleSelectionMessage = function(messageParts) {

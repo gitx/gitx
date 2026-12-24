@@ -83,6 +83,39 @@ a.servicebutton:hover {
 	font-weight: bold;
 }
 
+.signatureDetails {
+	font-family: Menlo, Monaco, monospace;
+	font-size: 10px;
+	white-space: pre-wrap;
+}
+
+.signatureBadge {
+	padding: 0 3px 1px;
+	margin-left: 2px;
+	border: 1px solid;
+	white-space: nowrap;
+}
+
+.signatureBadge.verified {
+	color: #1a7f37;
+	border-color: #1a7f37;
+}
+
+.signatureBadge.unverified {
+	color: #9a6700;
+	border-color: #bf8700;
+}
+
+.signatureBadge.invalid {
+	color: #cf222e;
+	border-color: #cf222e;
+}
+
+.signatureBadge.unsigned {
+	color: #656d76;
+	border-color: #afb8c1;
+}
+
 #subjectID {
 	font-weight: bold;
 }
@@ -144,12 +177,16 @@ a {
 	background-color: #c4daff;
 }
 
-.refs {
+.refs,
+.signatureBadge {
 	font-size: 10px;
 	font-family: -apple-system, "Helvetica Neue", sans-serif;
+	-webkit-border-radius: 2px;
+}
+
+.refs {
 	margin-right: 2px;
 	padding: 0 4px 2px;
-	-webkit-border-radius: 2px;
 }
 
 .refs.head {
@@ -372,4 +409,24 @@ a {
 
 .body--dark .refs {
 	color: #000;
+}
+
+.body--dark .signatureBadge.verified {
+	color: #56d364;
+	border-color: #56d364;
+}
+
+.body--dark .signatureBadge.unverified {
+	color: #e3b341;
+	border-color: #e3b341;
+}
+
+.body--dark .signatureBadge.invalid {
+	color: #ff7b72;
+	border-color: #ff7b72;
+}
+
+.body--dark .signatureBadge.unsigned {
+	color: #a3aab3;
+	border-color: #a3aab3;
 }

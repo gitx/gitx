@@ -68,6 +68,7 @@
 @property (nonatomic, assign) BOOL awaitingBranchSelection;
 @property (nonatomic, strong) GTOID *lastSelectedOID;
 @property (nonatomic, copy, nullable) NSString *gitVersion;
+@property (nonatomic) BOOL signatureSortPending;
 
 - (void)updateBranchFilterMatrix;
 - (void)restoreFileBrowserSelection;
@@ -198,6 +199,7 @@
 	// Set a sort descriptor for the subject column in the history list, as
 	// It can't be sorted by default (because it's bound to a PBGitCommit)
 	[[commitList tableColumnWithIdentifier:@"SubjectColumn"] setSortDescriptorPrototype:[[NSSortDescriptor alloc] initWithKey:@"subject" ascending:YES]];
+	[[commitList tableColumnWithIdentifier:@"SignatureColumn"] setSortDescriptorPrototype:[[NSSortDescriptor alloc] initWithKey:@"signatureStatus" ascending:YES]];
 	// Add a menu that allows a user to select which columns to view
 	[[commitList headerView] setMenu:[self tableColumnMenu]];
 
@@ -215,6 +217,7 @@
 	// listen for updates
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_repositoryUpdatedNotification:) name:PBGitRepositoryEventNotification object:repository];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_commitDateFormatChangedNotification:) name:PBGitCommitDateFormatDidChangeNotification object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signatureStatusChanged:) name:PBGitCommitSignatureStatusDidChangeNotification object:nil];
 
 	[super awakeFromNib];
 }
@@ -670,6 +673,8 @@
 
 - (IBAction)refresh:(id)sender
 {
+	if (sender != self)
+		[[NSNotificationCenter defaultCenter] postNotificationName:PBGitCommitSignaturesInvalidatedNotification object:self.repository];
 	[self.repository forceUpdateRevisions];
 }
 
@@ -746,11 +751,38 @@
 {
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
 	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(refresh:) object:self];
+	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(rearrangeSignatureSort) object:nil];
+	self.signatureSortPending = NO;
 
 	[webHistoryController closeView];
 	[fileView closeView];
 
 	[super closeView];
+}
+
+- (void)signatureStatusChanged:(NSNotification *)notification
+{
+	PBGitCommit *commit = notification.object;
+	if (commit.repository != self.repository || self.signatureSortPending)
+		return;
+	for (NSSortDescriptor *descriptor in commitController.sortDescriptors) {
+		if ([descriptor.key isEqualToString:@"signatureStatus"]) {
+			self.signatureSortPending = YES;
+			[self performSelector:@selector(rearrangeSignatureSort) withObject:nil afterDelay:0.1];
+			break;
+		}
+	}
+}
+
+- (void)rearrangeSignatureSort
+{
+	self.signatureSortPending = NO;
+	for (NSSortDescriptor *descriptor in commitController.sortDescriptors) {
+		if ([descriptor.key isEqualToString:@"signatureStatus"]) {
+			[commitController rearrangeObjects];
+			break;
+		}
+	}
 }
 
 #pragma mark Table Column Methods

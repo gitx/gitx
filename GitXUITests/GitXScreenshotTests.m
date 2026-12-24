@@ -188,10 +188,32 @@
     [self selectHistoryView];
 
     XCUIElement *window = self.app.windows.firstMatch;
-    XCTAssertTrue([window.tables.firstMatch waitForExistenceWithTimeout:10],
+    XCUIElement *table = window.tables.firstMatch;
+    XCTAssertTrue([table waitForExistenceWithTimeout:10],
                   @"The history view should show its commit list");
     XCTAssertFalse(window.buttons[@"Commit"].exists,
                    @"The history view should not be showing the commit view");
+
+    [table swipeLeft];
+
+    XCUIElement *firstRow = table.tableRows.firstMatch;
+    XCTAssertTrue([firstRow waitForExistenceWithTimeout:10],
+                  @"The history list should contain a commit");
+    XCUIElementQuery *cells = firstRow.cells;
+    XCTAssertGreaterThan(cells.count, 0U, @"The commit row should have visible columns");
+    XCUIElement *lastCell = [cells elementBoundByIndex:cells.count - 1];
+    XCUIElement *signatureValue = lastCell.staticTexts.firstMatch;
+    XCTAssertTrue([signatureValue waitForExistenceWithTimeout:5],
+                  @"The last column should show a signature status");
+    NSArray<NSString *> *statuses = @[ @"Verified", @"Invalid", @"Unknown", @"Expired", @"Revoked",
+                                     @"Signed", @"Unsigned", @"Cannot verify" ];
+    XCTNSPredicateExpectation *statusLoaded = [[XCTNSPredicateExpectation alloc]
+        initWithPredicate:[NSPredicate predicateWithFormat:@"value IN %@", statuses]
+                   object:signatureValue];
+    XCTAssertEqual([XCTWaiter waitForExpectations:@[ statusLoaded ] timeout:35], XCTWaiterResultCompleted,
+                   @"The last column should finish loading a signature status, not %@", signatureValue.value);
+    XCTAssertTrue(CGRectContainsRect(window.frame, signatureValue.frame),
+                  @"The signature status should fit inside the screenshot");
 
     [self saveWindowScreenshotNamed:@"history-view"];
 }
