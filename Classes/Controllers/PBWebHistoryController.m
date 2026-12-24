@@ -17,6 +17,7 @@
 
 @interface PBWebHistoryController ()
 @property (nonatomic) atomic_ulong commitSummaryGeneration;
+@property (nonatomic) NSUInteger signatureDetailsGeneration;
 @end
 
 @implementation PBWebHistoryController
@@ -29,6 +30,7 @@
 	repository = historyController.repository;
 	[super awakeFromNib];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signatureStatusChanged:) name:PBGitCommitSignatureStatusDidChangeNotification object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signaturesInvalidated:) name:PBGitCommitSignaturesInvalidatedNotification object:repository];
 	[historyController addObserver:self
 						   keyPath:@"webCommits"
 						   options:0
@@ -39,6 +41,7 @@
 
 - (void)closeView
 {
+	self.signatureDetailsGeneration++;
 	currentOID = nil;
 	[[self script] setValue:nil forKey:@"commit"];
 
@@ -67,6 +70,7 @@
 
 - (void)changeContentToMultipleSelectionMessage
 {
+	self.signatureDetailsGeneration++;
 	currentOID = nil;
 	NSArray *arguments = @[
 		@[ NSLocalizedString(@"Multiple commits are selected.", @"Multiple selection Message: Title"),
@@ -186,6 +190,7 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 - (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit
 {
 	GTOID *oid = commit.OID;
+	NSUInteger generation = ++self.signatureDetailsGeneration;
 	static NSOperationQueue *queue;
 	static dispatch_once_t onceToken;
 	dispatch_once(&onceToken, ^{
@@ -195,19 +200,33 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 	[queue addOperationWithBlock:^{
 		__block BOOL stillSelected;
 		dispatch_sync(dispatch_get_main_queue(), ^{
-			stillSelected = [self->currentOID isEqual:oid];
+			stillSelected = generation == self.signatureDetailsGeneration && [self->currentOID isEqual:oid];
 		});
 		if (!stillSelected)
 			return;
 
-		NSString *details;
-		@synchronized (commit) {
-			details = commit.signatureDetails;
-		}
+		NSString *details = commit.signatureDetails;
 		dispatch_async(dispatch_get_main_queue(), ^{
-			[self signatureDetailsLoaded:details forOID:oid];
+			if (details && generation == self.signatureDetailsGeneration)
+				[self signatureDetailsLoaded:details forOID:oid];
 		});
 	}];
+}
+
+- (void)signaturesInvalidated:(NSNotification *)notification
+{
+	self.signatureDetailsGeneration++;
+	GTOID *oid = currentOID;
+	dispatch_async(dispatch_get_main_queue(), ^{
+		PBGitCommit *commit = self->historyController.webCommits.firstObject;
+		if (self->historyController.webCommits.count == 1 && [self->currentOID isEqual:commit.OID]) {
+			[[self script] callWebScriptMethod:@"loadSignatureStatus" withArguments:@[ commit.signatureStatus ]];
+			[[self script] callWebScriptMethod:@"loadSignatureDetails" withArguments:@[ @"" ]];
+			[self loadSignatureDetailsForCommit:commit];
+		} else if ([self->currentOID isEqual:oid]) {
+			self->currentOID = nil;
+		}
+	});
 }
 
 - (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid

@@ -673,6 +673,8 @@
 
 - (IBAction)refresh:(id)sender
 {
+	if (sender != self)
+		[[NSNotificationCenter defaultCenter] postNotificationName:PBGitCommitSignaturesInvalidatedNotification object:self.repository];
 	[self.repository forceUpdateRevisions];
 }
 

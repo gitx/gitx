@@ -20,6 +20,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 extern NSString *const kGitXCommitType;
 extern NSString *const PBGitCommitSignatureStatusDidChangeNotification;
+extern NSString *const PBGitCommitSignaturesInvalidatedNotification;
 
 @interface PBGitCommit : NSObject <PBGitRefish>
 
@@ -39,7 +40,7 @@ extern NSString *const PBGitCommitSignatureStatusDidChangeNotification;
 @property (nonatomic, strong, readonly) NSString *committerDate;
 @property (nonatomic, strong, readonly) NSString *details;
 @property (nonatomic, strong, readonly) NSString *signatureStatus;
-@property (nonatomic, strong, readonly) NSString *signatureDetails;
+@property (nonatomic, strong, readonly, nullable) NSString *signatureDetails;
 @property (nonatomic, strong, readonly, nullable) NSString *patch;
 @property (nonatomic, strong, readonly) NSString *SHA;
 @property (nonatomic, strong, readonly, nullable) NSString *SVNRevision;

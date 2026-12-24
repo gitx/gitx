@@ -18,6 +18,7 @@
 
 NSString *const kGitXCommitType = @"commit";
 NSString *const PBGitCommitSignatureStatusDidChangeNotification = @"PBGitCommitSignatureStatusDidChangeNotification";
+NSString *const PBGitCommitSignaturesInvalidatedNotification = @"PBGitCommitSignaturesInvalidatedNotification";
 static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 @interface PBGitCommit ()
@@ -29,12 +30,16 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 @property (nonatomic, strong) NSString *patch;
 @property (nonatomic, strong) GTOID *oid;
 @property (nonatomic, strong) NSString *signatureStatus;
-@property (nonatomic, strong) NSString *signatureDetails;
+@property (nonatomic, strong, nullable) NSString *signatureDetails;
 @property (nonatomic) BOOL signatureStatusLoading;
+@property (nonatomic) NSUInteger signatureGeneration;
 
 + (NSString *)signatureStatusForGitCode:(nullable NSString *)statusCode signaturePresence:(nullable NSNumber *)signaturePresence;
 - (nullable NSNumber *)signaturePresence;
 - (NSString *)loadSignatureStatus;
+- (NSString *)loadSignatureDetails;
+- (void)invalidateSignature;
+- (void)signaturesInvalidated:(NSNotification *)notification;
 
 @end
 
@@ -80,6 +85,7 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 	}
 	self.repository = repo;
 	self.gtCommit = gtCommit;
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signaturesInvalidated:) name:PBGitCommitSignaturesInvalidatedNotification object:repo];
 
 	return self;
 }
@@ -201,6 +207,10 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 	if (!_signatureStatus && !_signatureStatusLoading) {
 		_signatureStatusLoading = YES;
+		NSUInteger generation;
+		@synchronized(self) {
+			generation = _signatureGeneration;
+		}
 		static NSOperationQueue *queue;
 		static dispatch_once_t onceToken;
 		dispatch_once(&onceToken, ^{
@@ -208,8 +218,16 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 			queue.maxConcurrentOperationCount = 4;
 		});
 		[queue addOperationWithBlock:^{
+			@synchronized(self) {
+				if (generation != self->_signatureGeneration)
+					return;
+			}
 			NSString *status = [self loadSignatureStatus];
 			dispatch_async(dispatch_get_main_queue(), ^{
+				@synchronized(self) {
+					if (generation != self->_signatureGeneration)
+						return;
+				}
 				self.signatureStatus = status;
 				[[NSNotificationCenter defaultCenter] postNotificationName:PBGitCommitSignatureStatusDidChangeNotification object:self];
 			});
@@ -241,14 +259,28 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 - (NSString *)signatureDetails
 {
-	if (self->_signatureDetails)
-		return self->_signatureDetails;
+	NSUInteger generation;
+	@synchronized(self) {
+		if (_signatureDetails)
+			return _signatureDetails;
+		generation = _signatureGeneration;
+	}
 
+	NSString *details = [self loadSignatureDetails];
+	@synchronized(self) {
+		if (generation != _signatureGeneration)
+			return nil;
+		_signatureDetails = details;
+		return _signatureDetails;
+	}
+}
+
+- (NSString *)loadSignatureDetails
+{
 	NSString *status = self.signatureStatus;
 	if ([status isEqualToString:@"Unsigned"] ||
 		([status isEqualToString:PBGitCommitSignatureStatusLoading] && [[self signaturePresence] isEqualToNumber:@NO])) {
-		self.signatureDetails = @"No cryptographic signature";
-		return self->_signatureDetails;
+		return @"No cryptographic signature";
 	}
 
 	NSError *error = nil;
@@ -257,8 +289,22 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 		details = error.userInfo[PBTaskTerminationOutputKey];
 	}
 
-	self.signatureDetails = details.length ? details : @"Signature verification details unavailable";
-	return self->_signatureDetails;
+	return details.length ? details : @"Signature verification details unavailable";
+}
+
+- (void)invalidateSignature
+{
+	@synchronized(self) {
+		_signatureGeneration++;
+		_signatureDetails = nil;
+	}
+	_signatureStatus = nil;
+	_signatureStatusLoading = NO;
+}
+
+- (void)signaturesInvalidated:(NSNotification *)notification
+{
+	[self invalidateSignature];
 }
 
 - (NSString *)SVNRevision
