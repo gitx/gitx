@@ -201,13 +201,14 @@ jobs:
           git -C /tmp/gitx-baseline submodule update --init --recursive
       - name: Build baseline and run its UI tests
         id: baseline-tests
-        # A baseline build failure (e.g. the base commit no longer builds on a
-        # newer Xcode) should skip the comparison, not fail every PR for an
-        # unrelated reason.
-        continue-on-error: true
+        # A failed baseline means the screenshot comparison did not happen.
+        # Fail visibly instead of passing the PR without checking its UI.
         if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' && steps.baseline-cache.outputs.cache-hit != 'true' }}
         working-directory: /tmp/gitx-baseline
         run: |
+          # libssh2.pc requires libcrypto; pkg-config loses its include flags
+          # when OpenSSL is unlinked. The screenshot tests run with it unlinked.
+          brew link --force --overwrite openssl@3
           make deps
           brew unlink openssl@3 || true
           make ui-test \
@@ -220,6 +221,13 @@ jobs:
           python3 /tmp/gitx-baseline/scripts/extract_screenshots.py \
             /tmp/gitx-baseline/BaselineTestResults-${{ matrix.abi }}.xcresult \
             ./scripts/baseline-screenshots-${{ matrix.abi }}
+      - name: Require baseline history screenshot
+        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' }}
+        run: |
+          if [ ! -s "./scripts/baseline-screenshots-${{ matrix.abi }}/history-view.png" ]; then
+            echo "::error::The baseline history-view screenshot is missing; refusing to skip the comparison."
+            exit 1
+          fi
       # screenShotScript/screenShotCompare.sh (unmodified, vendored from the
       # separate hannesa2/screenShotScript repo) diffs the working tree
       # against git HEAD via git-diff-image, so the freshly-built baseline is
@@ -242,14 +250,14 @@ jobs:
       # the comparison entirely, so there is no "should be identical" run to
       # observe.
       - name: Hash the baseline screenshots
-        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' && hashFiles(format('scripts/baseline-screenshots-{0}/*.png', matrix.abi)) != '' }}
+        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' }}
         run: |
           echo "baseline-cache hit: ${{ steps.baseline-cache.outputs.cache-hit }}"
           echo "baseline built from: ${{ steps.baseline-ref.outputs.sha }}"
           shasum -a 256 "./scripts/baseline-screenshots-${{ matrix.abi }}"/*.png
       - name: Stage fresh baseline for screenshot diff
         id: stage-baseline
-        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' && hashFiles(format('scripts/baseline-screenshots-{0}/*.png', matrix.abi)) != '' }}
+        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' }}
         run: |
           rm -rf "./scripts/Screenshots-${{ matrix.abi }}"
           mkdir -p "./scripts/Screenshots-${{ matrix.abi }}"
@@ -272,6 +280,10 @@ jobs:
           python3 scripts/extract_screenshots.py \
             TestResults-${{ matrix.abi }}.xcresult \
             ./scripts/screenshots-${{ matrix.abi }}
+          if [ ! -s "./scripts/screenshots-${{ matrix.abi }}/history-view.png" ]; then
+            echo "::error::The PR history-view screenshot is missing; refusing to skip the comparison."
+            exit 1
+          fi
       - name: Upload screenshots
         if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@v7
