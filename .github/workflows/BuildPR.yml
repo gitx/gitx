@@ -32,6 +32,9 @@ jobs:
           - xcode: 26.3
             os: macos-26
             abi: arm64
+          - xcode: 27.0
+            os: xcode-27
+            abi: arm64
     steps:
       - name: ls Xcode
         run: ls -la /Applications/Xcode*
