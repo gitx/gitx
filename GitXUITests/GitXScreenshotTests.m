@@ -196,11 +196,21 @@
 
     [table swipeLeft];
 
-    XCUIElement *signatureHeader = window.staticTexts[@"Signature"];
-    XCTAssertTrue([signatureHeader waitForExistenceWithTimeout:5],
-                  @"The history list should show its Signature column after scrolling right");
-    XCTAssertTrue(signatureHeader.isHittable,
-                  @"The Signature column header should be visible in the screenshot");
+    XCUIElement *firstRow = table.tableRows.firstMatch;
+    XCTAssertTrue([firstRow waitForExistenceWithTimeout:10],
+                  @"The history list should contain a commit");
+    XCUIElementQuery *cells = firstRow.cells;
+    XCTAssertGreaterThan(cells.count, 0U, @"The commit row should have visible columns");
+    XCUIElement *lastCell = [cells elementBoundByIndex:cells.count - 1];
+    XCUIElement *signatureValue = lastCell.staticTexts.firstMatch;
+    XCTAssertTrue([signatureValue waitForExistenceWithTimeout:5],
+                  @"The last column should show a signature status");
+    NSArray<NSString *> *statuses = @[ @"Verified", @"Invalid", @"Unknown", @"Expired", @"Revoked",
+                                     @"Signed", @"Unsigned", @"Cannot verify" ];
+    XCTAssertTrue([statuses containsObject:signatureValue.value],
+                  @"The last column should contain a signature status, not %@", signatureValue.value);
+    XCTAssertTrue(CGRectContainsRect(window.frame, signatureValue.frame),
+                  @"The signature status should fit inside the screenshot");
 
     [self saveWindowScreenshotNamed:@"history-view"];
 }
