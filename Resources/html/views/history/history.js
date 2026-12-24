@@ -14,7 +14,6 @@ var Commit = function(obj) {
 	this.committer_email = obj.committerEmail();
 	this.committer_date = obj.committerDate();
 	this.signature_status = obj.signatureStatus();
-	this.signature_details = obj.signatureDetails();
 	this.sha = obj.SHA();
 	this.parents = obj.parents();
 	this.subject = obj.subject();
@@ -196,7 +195,7 @@ var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 	} else {
 		signatureStatus.classList.add("unsigned");
 	}
-	$("signatureDetails").textContent = commit.signature_details;
+	$("signatureDetails").textContent = "";
 	$("diff").textContent = "";
 	$("date").textContent = "";
 	$("files").classList.add("hidden");
@@ -277,6 +276,10 @@ var loadCommit = function(commitObject, currentRef, worktreeRefs) {
 		commit.notificationID = null;
 	}, 500);
 
+}
+
+var loadSignatureDetails = function(details) {
+	$("signatureDetails").textContent = details;
 }
 
 var showMultipleSelectionMessage = function(messageParts) {

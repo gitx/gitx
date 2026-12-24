@@ -38,6 +38,7 @@
 
 - (void)closeView
 {
+	currentOID = nil;
 	[[self script] setValue:nil forKey:@"commit"];
 
 	[super closeView];
@@ -141,6 +142,7 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 		return;
 	}
 	currentOID = commit.OID;
+	[self loadSignatureDetailsForCommit:commit];
 
 	unsigned long gen = atomic_fetch_add(&_commitSummaryGeneration, 1) + 1;
 
@@ -178,6 +180,27 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 			[self commitSummaryLoaded:summaryJSON forOID:commit.OID];
 		});
 	});
+}
+
+- (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit
+{
+	GTOID *oid = commit.OID;
+	dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0), ^{
+		NSString *details;
+		@synchronized (commit) {
+			details = commit.signatureDetails;
+		}
+		dispatch_async(dispatch_get_main_queue(), ^{
+			[self signatureDetailsLoaded:details forOID:oid];
+		});
+	});
+}
+
+- (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid
+{
+	if ([currentOID isEqual:oid]) {
+		[[self script] callWebScriptMethod:@"loadSignatureDetails" withArguments:@[ details ]];
+	}
 }
 
 static NSDictionary *loadCommitSummary(GTRepository *repo, GTCommit *commit, BOOL (^isCanceled)(void))

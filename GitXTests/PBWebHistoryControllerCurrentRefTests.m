@@ -12,6 +12,53 @@
 // way the other suites name the seams they drive.
 @interface PBWebHistoryController (PBCurrentRefTests)
 + (NSString *)nameOfCurrentRefIn:(PBGitRepository *)repository;
+- (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit;
+- (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid;
+@end
+
+@interface PBSignatureTestCommit : PBGitCommit
+@property (nonatomic, strong) GTOID *testOID;
+@property (nonatomic, strong) XCTestExpectation *started;
+@property (nonatomic, strong) dispatch_semaphore_t proceed;
+@end
+
+@implementation PBSignatureTestCommit
+- (GTOID *)OID { return self.testOID; }
+- (NSString *)signatureDetails
+{
+	XCTAssertFalse([NSThread isMainThread]);
+	[self.started fulfill];
+	dispatch_semaphore_wait(self.proceed, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC));
+	return @"verification details";
+}
+@end
+
+@interface PBSignatureTestScript : NSObject
+@property (nonatomic, strong) NSArray *arguments;
+@end
+
+@implementation PBSignatureTestScript
+- (id)callWebScriptMethod:(NSString *)method withArguments:(NSArray *)arguments
+{
+	XCTAssertTrue([NSThread isMainThread]);
+	XCTAssertEqualObjects(method, @"loadSignatureDetails");
+	self.arguments = arguments;
+	return nil;
+}
+@end
+
+@interface PBSignatureTestController : PBWebHistoryController
+@property (nonatomic, strong) PBSignatureTestScript *testScript;
+@property (nonatomic, strong) XCTestExpectation *completed;
+@end
+
+@implementation PBSignatureTestController
+- (WebScriptObject *)script { return (WebScriptObject *)self.testScript; }
+- (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid
+{
+	[super signatureDetailsLoaded:details forOID:oid];
+	[self.completed fulfill];
+}
 @end
 
 @interface PBWebHistoryControllerCurrentRefTests : XCTestCase
@@ -41,6 +88,40 @@
 	PBGitRepository *repository = [self repositoryWithNoReadableHead];
 
 	XCTAssertNoThrow((void)(@[ @"commit", [PBWebHistoryController nameOfCurrentRefIn:repository], @[] ]));
+}
+
+- (void)checkSignatureDetailsForChangedSelection:(BOOL)changedSelection
+{
+	PBSignatureTestController *controller = [[PBSignatureTestController alloc] init];
+	controller.testScript = [[PBSignatureTestScript alloc] init];
+	controller.completed = [self expectationWithDescription:@"verification completed"];
+
+	PBSignatureTestCommit *commit = [[PBSignatureTestCommit alloc] init];
+	commit.testOID = [GTOID oidWithSHA:@"1111111111111111111111111111111111111111"];
+	commit.started = [self expectationWithDescription:@"verification started"];
+	commit.proceed = dispatch_semaphore_create(0);
+	[controller setValue:commit.OID forKey:@"currentOID"];
+
+	[controller loadSignatureDetailsForCommit:commit];
+	[self waitForExpectations:@[ commit.started ] timeout:1];
+	if (changedSelection)
+		[controller setValue:[GTOID oidWithSHA:@"2222222222222222222222222222222222222222"] forKey:@"currentOID"];
+	dispatch_semaphore_signal(commit.proceed);
+	[self waitForExpectations:@[ controller.completed ] timeout:1];
+	if (changedSelection)
+		XCTAssertNil(controller.testScript.arguments);
+	else
+		XCTAssertEqualObjects(controller.testScript.arguments, (@[ @"verification details" ]));
+}
+
+- (void)testSignatureDetailsLoadInBackgroundAndUpdateSelectedCommit
+{
+	[self checkSignatureDetailsForChangedSelection:NO];
+}
+
+- (void)testSignatureDetailsDoNotUpdateAChangedSelection
+{
+	[self checkSignatureDetailsForChangedSelection:YES];
 }
 
 @end
