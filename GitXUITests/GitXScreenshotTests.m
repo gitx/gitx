@@ -207,8 +207,11 @@
                   @"The last column should show a signature status");
     NSArray<NSString *> *statuses = @[ @"Verified", @"Invalid", @"Unknown", @"Expired", @"Revoked",
                                      @"Signed", @"Unsigned", @"Cannot verify" ];
-    XCTAssertTrue([statuses containsObject:signatureValue.value],
-                  @"The last column should contain a signature status, not %@", signatureValue.value);
+    XCTNSPredicateExpectation *statusLoaded = [[XCTNSPredicateExpectation alloc]
+        initWithPredicate:[NSPredicate predicateWithFormat:@"value IN %@", statuses]
+                   object:signatureValue];
+    XCTAssertEqual([XCTWaiter waitForExpectations:@[ statusLoaded ] timeout:35], XCTWaiterResultCompleted,
+                   @"The last column should finish loading a signature status, not %@", signatureValue.value);
     XCTAssertTrue(CGRectContainsRect(window.frame, signatureValue.frame),
                   @"The signature status should fit inside the screenshot");
 
