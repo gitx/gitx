@@ -28,6 +28,7 @@
 	startFile = @"history";
 	repository = historyController.repository;
 	[super awakeFromNib];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signatureStatusChanged:) name:PBGitCommitSignatureStatusDidChangeNotification object:nil];
 	[historyController addObserver:self
 						   keyPath:@"webCommits"
 						   options:0
@@ -200,6 +201,14 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 {
 	if ([currentOID isEqual:oid]) {
 		[[self script] callWebScriptMethod:@"loadSignatureDetails" withArguments:@[ details ]];
+	}
+}
+
+- (void)signatureStatusChanged:(NSNotification *)notification
+{
+	PBGitCommit *commit = notification.object;
+	if (commit.repository == historyController.repository && [currentOID isEqual:commit.OID]) {
+		[[self script] callWebScriptMethod:@"loadSignatureStatus" withArguments:@[ commit.signatureStatus ]];
 	}
 }
 

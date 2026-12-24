@@ -17,6 +17,8 @@
 #import <git2/commit.h>
 
 NSString *const kGitXCommitType = @"commit";
+NSString *const PBGitCommitSignatureStatusDidChangeNotification = @"PBGitCommitSignatureStatusDidChangeNotification";
+static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 @interface PBGitCommit ()
 
@@ -28,9 +30,11 @@ NSString *const kGitXCommitType = @"commit";
 @property (nonatomic, strong) GTOID *oid;
 @property (nonatomic, strong) NSString *signatureStatus;
 @property (nonatomic, strong) NSString *signatureDetails;
+@property (nonatomic) BOOL signatureStatusLoading;
 
 + (NSString *)signatureStatusForGitCode:(nullable NSString *)statusCode signaturePresence:(nullable NSNumber *)signaturePresence;
 - (nullable NSNumber *)signaturePresence;
+- (NSString *)loadSignatureStatus;
 
 @end
 
@@ -187,9 +191,35 @@ NSString *const kGitXCommitType = @"commit";
 
 - (NSString *)signatureStatus
 {
-	if (self->_signatureStatus)
-		return self->_signatureStatus;
+	if (![NSThread isMainThread]) {
+		__block NSString *status;
+		dispatch_sync(dispatch_get_main_queue(), ^{
+			status = self.signatureStatus;
+		});
+		return status;
+	}
 
+	if (!_signatureStatus && !_signatureStatusLoading) {
+		_signatureStatusLoading = YES;
+		static NSOperationQueue *queue;
+		static dispatch_once_t onceToken;
+		dispatch_once(&onceToken, ^{
+			queue = [[NSOperationQueue alloc] init];
+			queue.maxConcurrentOperationCount = 4;
+		});
+		[queue addOperationWithBlock:^{
+			NSString *status = [self loadSignatureStatus];
+			dispatch_async(dispatch_get_main_queue(), ^{
+				self.signatureStatus = status;
+				[[NSNotificationCenter defaultCenter] postNotificationName:PBGitCommitSignatureStatusDidChangeNotification object:self];
+			});
+		}];
+	}
+	return _signatureStatus ?: PBGitCommitSignatureStatusLoading;
+}
+
+- (NSString *)loadSignatureStatus
+{
 	NSError *error = nil;
 	NSString *result = [self.repository outputOfTaskWithArguments:@[ @"log", @"-1", @"--no-show-signature", @"--format=%G?", self.SHA ] error:&error];
 	if (!result && error)
@@ -206,9 +236,7 @@ NSString *const kGitXCommitType = @"commit";
 		signaturePresence = [self signaturePresence];
 	}
 
-	self.signatureStatus = [[self class] signatureStatusForGitCode:statusCode signaturePresence:signaturePresence];
-
-	return self->_signatureStatus;
+	return [[self class] signatureStatusForGitCode:statusCode signaturePresence:signaturePresence];
 }
 
 - (NSString *)signatureDetails
@@ -216,7 +244,9 @@ NSString *const kGitXCommitType = @"commit";
 	if (self->_signatureDetails)
 		return self->_signatureDetails;
 
-	if ([self.signatureStatus isEqualToString:@"Unsigned"]) {
+	NSString *status = self.signatureStatus;
+	if ([status isEqualToString:@"Unsigned"] ||
+		([status isEqualToString:PBGitCommitSignatureStatusLoading] && [[self signaturePresence] isEqualToNumber:@NO])) {
 		self.signatureDetails = @"No cryptographic signature";
 		return self->_signatureDetails;
 	}

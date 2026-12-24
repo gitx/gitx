@@ -19,6 +19,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 extern NSString *const kGitXCommitType;
+extern NSString *const PBGitCommitSignatureStatusDidChangeNotification;
 
 @interface PBGitCommit : NSObject <PBGitRefish>
 

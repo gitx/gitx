@@ -14,6 +14,7 @@
 + (NSString *)nameOfCurrentRefIn:(PBGitRepository *)repository;
 - (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit;
 - (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid;
+- (void)signatureStatusChanged:(NSNotification *)notification;
 @end
 
 @interface PBSignatureTestCommit : PBGitCommit
@@ -24,6 +25,10 @@
 
 @implementation PBSignatureTestCommit
 - (GTOID *)OID { return self.testOID; }
+- (NSString *)signatureStatus
+{
+	return @"Verified";
+}
 - (NSString *)signatureDetails
 {
 	XCTAssertFalse([NSThread isMainThread]);
@@ -35,13 +40,14 @@
 
 @interface PBSignatureTestScript : NSObject
 @property (nonatomic, strong) NSArray *arguments;
+@property (nonatomic, copy) NSString *method;
 @end
 
 @implementation PBSignatureTestScript
 - (id)callWebScriptMethod:(NSString *)method withArguments:(NSArray *)arguments
 {
 	XCTAssertTrue([NSThread isMainThread]);
-	XCTAssertEqualObjects(method, @"loadSignatureDetails");
+	self.method = method;
 	self.arguments = arguments;
 	return nil;
 }
@@ -110,8 +116,10 @@
 	[self waitForExpectations:@[ controller.completed ] timeout:1];
 	if (changedSelection)
 		XCTAssertNil(controller.testScript.arguments);
-	else
+	else {
+		XCTAssertEqualObjects(controller.testScript.method, @"loadSignatureDetails");
 		XCTAssertEqualObjects(controller.testScript.arguments, (@[ @"verification details" ]));
+	}
 }
 
 - (void)testSignatureDetailsLoadInBackgroundAndUpdateSelectedCommit
@@ -122,6 +130,24 @@
 - (void)testSignatureDetailsDoNotUpdateAChangedSelection
 {
 	[self checkSignatureDetailsForChangedSelection:YES];
+}
+
+- (void)testSignatureStatusUpdatesOnlyTheSelectedCommit
+{
+	PBSignatureTestController *controller = [[PBSignatureTestController alloc] init];
+	controller.testScript = [[PBSignatureTestScript alloc] init];
+	PBSignatureTestCommit *commit = [[PBSignatureTestCommit alloc] init];
+	commit.testOID = [GTOID oidWithSHA:@"1111111111111111111111111111111111111111"];
+	NSNotification *notification = [NSNotification notificationWithName:PBGitCommitSignatureStatusDidChangeNotification object:commit];
+
+	[controller setValue:[GTOID oidWithSHA:@"2222222222222222222222222222222222222222"] forKey:@"currentOID"];
+	[controller signatureStatusChanged:notification];
+	XCTAssertNil(controller.testScript.arguments);
+
+	[controller setValue:commit.OID forKey:@"currentOID"];
+	[controller signatureStatusChanged:notification];
+	XCTAssertEqualObjects(controller.testScript.method, @"loadSignatureStatus");
+	XCTAssertEqualObjects(controller.testScript.arguments, (@[ @"Verified" ]));
 }
 
 @end

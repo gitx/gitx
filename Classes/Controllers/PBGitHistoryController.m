@@ -68,6 +68,7 @@
 @property (nonatomic, assign) BOOL awaitingBranchSelection;
 @property (nonatomic, strong) GTOID *lastSelectedOID;
 @property (nonatomic, copy, nullable) NSString *gitVersion;
+@property (nonatomic) BOOL signatureSortPending;
 
 - (void)updateBranchFilterMatrix;
 - (void)restoreFileBrowserSelection;
@@ -216,6 +217,7 @@
 	// listen for updates
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_repositoryUpdatedNotification:) name:PBGitRepositoryEventNotification object:repository];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_commitDateFormatChangedNotification:) name:PBGitCommitDateFormatDidChangeNotification object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(signatureStatusChanged:) name:PBGitCommitSignatureStatusDidChangeNotification object:nil];
 
 	[super awakeFromNib];
 }
@@ -747,11 +749,38 @@
 {
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
 	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(refresh:) object:self];
+	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(rearrangeSignatureSort) object:nil];
+	self.signatureSortPending = NO;
 
 	[webHistoryController closeView];
 	[fileView closeView];
 
 	[super closeView];
+}
+
+- (void)signatureStatusChanged:(NSNotification *)notification
+{
+	PBGitCommit *commit = notification.object;
+	if (commit.repository != self.repository || self.signatureSortPending)
+		return;
+	for (NSSortDescriptor *descriptor in commitController.sortDescriptors) {
+		if ([descriptor.key isEqualToString:@"signatureStatus"]) {
+			self.signatureSortPending = YES;
+			[self performSelector:@selector(rearrangeSignatureSort) withObject:nil afterDelay:0.1];
+			break;
+		}
+	}
+}
+
+- (void)rearrangeSignatureSort
+{
+	self.signatureSortPending = NO;
+	for (NSSortDescriptor *descriptor in commitController.sortDescriptors) {
+		if ([descriptor.key isEqualToString:@"signatureStatus"]) {
+			[commitController rearrangeObjects];
+			break;
+		}
+	}
 }
 
 #pragma mark Table Column Methods
