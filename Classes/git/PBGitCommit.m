@@ -191,7 +191,7 @@ NSString *const kGitXCommitType = @"commit";
 		return self->_signatureStatus;
 
 	NSError *error = nil;
-	NSString *result = [self.repository outputOfTaskWithArguments:@[ @"log", @"-1", @"--format=%G?", self.SHA ] error:&error];
+	NSString *result = [self.repository outputOfTaskWithArguments:@[ @"log", @"-1", @"--no-show-signature", @"--format=%G?", self.SHA ] error:&error];
 	if (!result && error)
 		PBLogError(error);
 
