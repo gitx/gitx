@@ -201,8 +201,11 @@
 		[sourceView PBExpandItem:item expandParents:YES];
 		NSIndexSet *index = [NSIndexSet indexSetWithIndex:[sourceView rowForItem:item]];
 
+		BOOL isSelectionChanging = [sourceView itemAtRow:sourceView.selectedRow] != item;
 		[sourceView deselectAll:nil];
 		[sourceView selectRowIndexes:index byExtendingSelection:NO];
+		if (isSelectionChanging)
+			[sourceView scrollRowToVisible:index.firstIndex];
 	}
 }
 
@@ -222,6 +225,7 @@
 		return;
 
 	[sourceView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
+	[sourceView scrollRowToVisible:row];
 	[self.windowController.historyViewController selectCurrentBranchTip];
 }
 

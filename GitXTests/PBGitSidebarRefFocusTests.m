@@ -1,0 +1,166 @@
+//
+//  PBGitSidebarRefFocusTests.m
+//  GitXTests
+//
+
+#import <XCTest/XCTest.h>
+#import "PBGitRepository.h"
+#import "PBGitRef.h"
+#import "PBGitWindowController.h"
+#import "PBGitSidebarController.h"
+#import "PBSourceViewItem.h"
+
+@interface PBRefFocusStubWindowController : PBGitWindowController
+@property (nonatomic, strong) PBGitRepository *stubRepository;
+@end
+
+@implementation PBRefFocusStubWindowController
+
+- (PBGitRepository *)repository
+{
+	return self.stubRepository;
+}
+
+@end
+
+@interface PBGitSidebarRefFocusTests : XCTestCase
+@property (nonatomic, strong) NSURL *repositoryURL;
+@property (nonatomic, strong) PBGitRepository *repository;
+@property (nonatomic, strong) PBRefFocusStubWindowController *windowController;
+@property (nonatomic, strong) id settingToPutBack;
+@end
+
+@implementation PBGitSidebarRefFocusTests
+
+- (void)runGit:(NSArray<NSString *> *)arguments
+{
+	[self runGit:arguments input:nil];
+}
+
+- (void)runGit:(NSArray<NSString *> *)arguments input:(NSString *)input
+{
+	NSTask *task = [[NSTask alloc] init];
+	task.executableURL = [NSURL fileURLWithPath:@"/usr/bin/git"];
+	task.currentDirectoryURL = self.repositoryURL;
+	task.arguments = arguments;
+	task.environment = @{@"GIT_AUTHOR_NAME" : @"t", @"GIT_AUTHOR_EMAIL" : @"t@t", @"GIT_COMMITTER_NAME" : @"t", @"GIT_COMMITTER_EMAIL" : @"t@t", @"PATH" : @"/usr/bin:/bin", @"GIT_CONFIG_GLOBAL" : @"/dev/null", @"GIT_CONFIG_SYSTEM" : @"/dev/null"};
+
+	NSPipe *inputPipe = [NSPipe pipe];
+	task.standardInput = inputPipe;
+
+	NSError *error = nil;
+	if (![task launchAndReturnError:&error]) {
+		XCTFail(@"git %@ did not start: %@", arguments.firstObject, error);
+		return;
+	}
+
+	[inputPipe.fileHandleForWriting writeData:[input ?: @"" dataUsingEncoding:NSUTF8StringEncoding]];
+	[inputPipe.fileHandleForWriting closeFile];
+	[task waitUntilExit];
+	XCTAssertEqual(task.terminationStatus, 0, @"git %@ failed", arguments);
+}
+
+- (void)setUp
+{
+	[super setUp];
+
+	self.settingToPutBack = [[NSUserDefaults standardUserDefaults] objectForKey:@"PBShowStageView"];
+	[[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"PBShowStageView"];
+
+	self.repositoryURL = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:[NSUUID UUID].UUIDString];
+	[[NSFileManager defaultManager] createDirectoryAtURL:self.repositoryURL withIntermediateDirectories:YES attributes:nil error:NULL];
+
+	[self runGit:@[ @"init", @"-q" ]];
+	[self runGit:@[ @"symbolic-ref", @"HEAD", @"refs/heads/branch_000" ]];
+	[self runGit:@[ @"commit", @"-q", @"--allow-empty", @"-m", @"root" ]];
+
+	NSMutableString *branches = [NSMutableString string];
+	for (int i = 1; i < 100; i++)
+		[branches appendFormat:@"create refs/heads/branch_%03d HEAD\n", i];
+	[self runGit:@[ @"update-ref", @"--stdin" ] input:branches];
+
+	[self openWindow];
+}
+
+- (void)openWindow
+{
+	NSError *error = nil;
+	self.repository = [[PBGitRepository alloc] initWithURL:self.repositoryURL error:&error];
+	XCTAssertNotNil(self.repository, @"%@", error);
+
+	self.windowController = [[PBRefFocusStubWindowController alloc] init];
+	self.windowController.stubRepository = self.repository;
+	XCTAssertNotNil(self.windowController.window, @"asking for the window is what loads the sidebar");
+}
+
+- (void)tearDown
+{
+	[self.windowController close];
+
+	if (self.settingToPutBack)
+		[[NSUserDefaults standardUserDefaults] setObject:self.settingToPutBack forKey:@"PBShowStageView"];
+	else
+		[[NSUserDefaults standardUserDefaults] removeObjectForKey:@"PBShowStageView"];
+
+	[[NSFileManager defaultManager] removeItemAtURL:self.repositoryURL error:NULL];
+
+	[super tearDown];
+}
+
+- (BOOL)selectedRowIsOnScreen
+{
+	NSOutlineView *sourceView = self.windowController.sidebarViewController.sourceView;
+
+	return NSLocationInRange(sourceView.selectedRow, [sourceView rowsInRect:sourceView.visibleRect]);
+}
+
+- (NSString *)selectedRefName
+{
+	NSOutlineView *sourceView = self.windowController.sidebarViewController.sourceView;
+
+	PBSourceViewItem *item = [sourceView itemAtRow:sourceView.selectedRow];
+
+	return item.ref.ref;
+}
+
+- (void)testReturningToTheCheckedOutBranchScrollsTheSidebarToIt
+{
+	[self.windowController.sidebarViewController selectBranchForRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
+
+	[self.repository readCurrentBranch];
+
+	XCTAssertEqualObjects([self selectedRefName], @"refs/heads/branch_000");
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)testRereadingTheCurrentBranchLeavesTheSidebarWhereItIs
+{
+	NSOutlineView *sourceView = self.windowController.sidebarViewController.sourceView;
+	[sourceView scrollRowToVisible:sourceView.numberOfRows - 1];
+	NSRect before = sourceView.visibleRect;
+
+	[self.repository readCurrentBranch];
+
+	XCTAssertFalse([self selectedRowIsOnScreen], @"the test needs the selection out of view");
+	XCTAssertTrue(NSEqualRects(sourceView.visibleRect, before), @"the sidebar scrolled although the selection did not move");
+}
+
+- (void)testOpeningTheWindowScrollsTheSidebarToTheCheckedOutBranch
+{
+	[self.windowController close];
+	[self runGit:@[ @"symbolic-ref", @"HEAD", @"refs/heads/branch_099" ]];
+	[self openWindow];
+
+	XCTAssertEqualObjects([self selectedRefName], @"refs/heads/branch_099");
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)testSelectingARefScrollsTheSidebarToIt
+{
+	[self.windowController.sidebarViewController selectBranchForRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
+
+	XCTAssertEqualObjects([self selectedRefName], @"refs/heads/branch_099");
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+@end
