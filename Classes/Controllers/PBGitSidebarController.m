@@ -209,10 +209,10 @@
 	}
 }
 
-// Moving the outline selection is the only way to change which branch is
+// Moving the outline selection is the only way to change which ref is
 // focused: writing to currentBranch from outside is undone by the
 // reloadPreservingSelection that the change itself triggers.
-- (void)selectBranchForRef:(PBGitRef *)ref
+- (void)selectAndRevealRef:(PBGitRef *)ref
 {
 	PBSourceViewItem *item = [self itemForRev:[[PBGitRevSpecifier alloc] initWithRef:ref]];
 	if (!item)

@@ -9,6 +9,26 @@
 #import "PBGitWindowController.h"
 #import "PBGitSidebarController.h"
 #import "PBSourceViewItem.h"
+#import "PBGitHistoryController.h"
+#import "PBGitRevSpecifier.h"
+
+@interface PBGitHistoryController (RefFocusTesting)
+- (PBGitRef *)clickedRefInCommitList;
+- (void)didClickCommitList:(id)sender;
+@end
+
+@interface PBRefFocusStubHistoryController : PBGitHistoryController
+@property (nonatomic, strong) PBGitRef *stubClickedRef;
+@end
+
+@implementation PBRefFocusStubHistoryController
+
+- (PBGitRef *)clickedRefInCommitList
+{
+	return self.stubClickedRef;
+}
+
+@end
 
 @interface PBRefFocusStubWindowController : PBGitWindowController
 @property (nonatomic, strong) PBGitRepository *stubRepository;
@@ -73,6 +93,8 @@
 	[self runGit:@[ @"init", @"-q" ]];
 	[self runGit:@[ @"symbolic-ref", @"HEAD", @"refs/heads/branch_000" ]];
 	[self runGit:@[ @"commit", @"-q", @"--allow-empty", @"-m", @"root" ]];
+	[self runGit:@[ @"tag", @"lightweight" ]];
+	[self runGit:@[ @"tag", @"-a", @"-m", @"a message", @"annotated" ]];
 
 	NSMutableString *branches = [NSMutableString string];
 	for (int i = 1; i < 100; i++)
@@ -125,7 +147,7 @@
 
 - (void)testReturningToTheCheckedOutBranchScrollsTheSidebarToIt
 {
-	[self.windowController.sidebarViewController selectBranchForRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
+	[self.windowController.sidebarViewController selectAndRevealRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
 
 	[self.repository readCurrentBranch];
 
@@ -157,10 +179,42 @@
 
 - (void)testSelectingARefScrollsTheSidebarToIt
 {
-	[self.windowController.sidebarViewController selectBranchForRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
+	[self.windowController.sidebarViewController selectAndRevealRef:[PBGitRef refFromString:@"refs/heads/branch_099"]];
 
 	XCTAssertEqualObjects([self selectedRefName], @"refs/heads/branch_099");
 	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)clickLabelInCommitList:(NSString *)refName
+{
+	PBRefFocusStubHistoryController *history = [[PBRefFocusStubHistoryController alloc] initWithRepository:self.repository
+																						   superController:self.windowController];
+	history.stubClickedRef = [PBGitRef refFromString:refName];
+	[history didClickCommitList:nil];
+}
+
+- (void)assertClickingLabelFocuses:(NSString *)refName
+{
+	[self clickLabelInCommitList:refName];
+
+	XCTAssertEqualObjects([self selectedRefName], refName);
+	XCTAssertEqualObjects(self.repository.currentBranch.ref.ref, refName);
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)testClickingALightweightTagLabelFocusesTheTag
+{
+	[self assertClickingLabelFocuses:@"refs/tags/lightweight"];
+}
+
+- (void)testClickingAnAnnotatedTagLabelFocusesTheTag
+{
+	[self assertClickingLabelFocuses:@"refs/tags/annotated"];
+}
+
+- (void)testClickingABranchLabelStillFocusesTheBranch
+{
+	[self assertClickingLabelFocuses:@"refs/heads/branch_050"];
 }
 
 @end
