@@ -272,7 +272,7 @@
 			[groups addObject:[NSMutableArray array]];
 			continue;
 		}
-		[groups.lastObject addObject:[item.title componentsSeparatedByString:@" “"].firstObject];
+		[groups.lastObject addObject:[item.title componentsSeparatedByString:@" '"].firstObject];
 	}
 
 	return groups;
@@ -785,7 +785,7 @@
 
 	NSArray *expected = @[ @[ @"Checkout", @"Copy name" ], @[ @"Checkout" ] ];
 	XCTAssertEqualObjects([self titlesOfFirstTwoGroupsIn:items], expected, @"%@", [items valueForKey:@"title"]);
-	NSMenuItem *add = [self item:@"Checkout “loose” in New Worktree" in:items];
+	NSMenuItem *add = [self item:@"Checkout 'loose' in New Worktree" in:items];
 	XCTAssertTrue(add.isEnabled);
 	XCTAssertTrue(add.action == @selector(checkOutInNewWorktree:));
 }
@@ -795,7 +795,7 @@
 	NSString *here = [self main].branchRefName;
 	NSString *name = [here substringFromIndex:[@"refs/heads/" length]];
 
-	NSMenuItem *add = [self item:[NSString stringWithFormat:@"Checkout “%@” in New Worktree", name] in:[self.menus menuItemsForRef:[PBGitRef refFromString:here]]];
+	NSMenuItem *add = [self item:[NSString stringWithFormat:@"Checkout '%@' in New Worktree", name] in:[self.menus menuItemsForRef:[PBGitRef refFromString:here]]];
 
 	XCTAssertNotNil(add);
 	XCTAssertFalse(add.isEnabled);
@@ -806,7 +806,7 @@
 {
 	NSArray<NSMenuItem *> *items = [self.menus menuItemsForRef:[PBGitRef refFromString:@"refs/remotes/origin/parked"]];
 
-	XCTAssertNil([self item:@"Checkout “origin/parked” in New Worktree" in:items]);
+	XCTAssertNil([self item:@"Checkout 'origin/parked' in New Worktree" in:items]);
 }
 
 - (void)testRemoveWorktreeTakesThePlaceOfRemovingTheBranch
@@ -818,7 +818,7 @@
 	XCTAssertTrue(remove.action == @selector(removeWorktree:));
 	XCTAssertEqualObjects(remove.representedObject, [self second]);
 	XCTAssertEqualObjects(items.lastObject, remove, @"it sits where removing the branch did: %@", [items valueForKey:@"title"]);
-	XCTAssertNil([self item:@"Remove “parked”" in:items], @"the branch cannot be removed while a worktree holds it");
+	XCTAssertNil([self item:@"Remove 'parked'" in:items], @"the branch cannot be removed while a worktree holds it");
 }
 
 - (void)testALockedWorktreeCannotBeRemovedAndSaysWhy

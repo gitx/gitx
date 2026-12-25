@@ -605,7 +605,7 @@ or drag it from the Finder.</string>
                 <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="89">
                     <rect key="frame" x="91" y="117" width="169" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="check" title="Enable ‘Gist it’ button" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="90">
+                    <buttonCell key="cell" type="check" title="Enable &quot;Gist it&quot; button" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="90">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                         <font key="font" metaFont="system"/>
                     </buttonCell>

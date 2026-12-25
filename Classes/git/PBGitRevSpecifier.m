@@ -112,7 +112,7 @@ NS_INLINE BOOL ContainsComplexRefCharSequence(NSString *refString)
 	else
 		title = self.description;
 
-	return [NSString stringWithFormat:@"“%@”", title];
+	return title;
 }
 
 - (BOOL)hasPathLimiter;

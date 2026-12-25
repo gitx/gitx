@@ -237,7 +237,7 @@
 	NSString *userName = [config stringForKey:@"user.name"];
 	NSString *userEmail = [config stringForKey:@"user.email"];
 	if (!(userName && userEmail)) {
-		return [self.windowController showMessageSheet:NSLocalizedString(@"User‘s name not set",
+		return [self.windowController showMessageSheet:NSLocalizedString(@"User's name not set",
 																		 @"Title for sheet that the user’s name is not set in the git configuration")
 											  infoText:NSLocalizedString(@"Signing off a commit requires setting user.name and user.email in your git config",
 																		 @"Information text for sheet that the user’s name is not set in the git configuration")];
@@ -572,7 +572,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 	if (menuItem.action == @selector(stageFiles:)) {
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(filesForStaging,
-													   NSLocalizedString(@"Stage “%@”", @"Stage file menu item (single file with name)"),
+													   NSLocalizedString(@"Stage '%@'", @"Stage file menu item (single file with name)"),
 													   NSLocalizedString(@"Stage %i Files", @"Stage file menu item (multiple files with number)"),
 													   NSLocalizedString(@"Stage", @"Stage file menu item (empty selection)"));
 
@@ -582,7 +582,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 	} else if (menuItem.action == @selector(unstageFiles:)) {
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(filesForUnstaging,
-													   NSLocalizedString(@"Unstage “%@”", @"Unstage file menu item (single file with name)"),
+													   NSLocalizedString(@"Unstage '%@'", @"Unstage file menu item (single file with name)"),
 													   NSLocalizedString(@"Unstage %i Files", @"Unstage file menu item (multiple files with number)"),
 													   NSLocalizedString(@"Unstage", @"Unstage file menu item (empty selection)"));
 
@@ -592,7 +592,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 	} else if (menuItem.action == @selector(discardFiles:)) {
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(filesForStaging,
-													   NSLocalizedString(@"Discard changes to “%@”…", @"Discard changes menu item (single file with name)"),
+													   NSLocalizedString(@"Discard changes to '%@'…", @"Discard changes menu item (single file with name)"),
 													   NSLocalizedString(@"Discard changes to %i Files…", @"Discard changes menu item (multiple files with number)"),
 													   NSLocalizedString(@"Discard…", @"Discard changes menu item (empty selection)"));
 
@@ -602,7 +602,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 	} else if (menuItem.action == @selector(discardFilesForcibly:)) {
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(filesForStaging,
-													   NSLocalizedString(@"Discard changes to “%@”", @"Force Discard changes menu item (single file with name)"),
+													   NSLocalizedString(@"Discard changes to '%@'", @"Force Discard changes menu item (single file with name)"),
 													   NSLocalizedString(@"Discard changes to  %i Files", @"Force Discard changes menu item (multiple files with number)"),
 													   NSLocalizedString(@"Discard", @"Force Discard changes menu item (empty selection)"));
 			BOOL shouldHide = shouldTrashInsteadOfDiscardAnyFileIn(filesForStaging);
@@ -614,7 +614,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 	} else if (menuItem.action == @selector(moveToTrash:)) {
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(filesForStaging,
-													   NSLocalizedString(@"Move “%@” to Trash", @"Move to Trash menu item (single file with name)"),
+													   NSLocalizedString(@"Move '%@' to Trash", @"Move to Trash menu item (single file with name)"),
 													   NSLocalizedString(@"Move %i Files to Trash", @"Move to Trash menu item (multiple files with number)"),
 													   NSLocalizedString(@"Move to Trash", @"Move to Trash menu item (empty selection)"));
 			BOOL isVisible = shouldTrashInsteadOfDiscardAnyFileIn(filesForStaging) && table.tag != 1;
@@ -627,11 +627,11 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 		NSString *filePath = selectedFiles.firstObject.path;
 		if (isInContextualMenu) {
 			if (selectedFiles.count == 1 && [self.repository submoduleAtPath:filePath error:NULL] != nil) {
-				menuItem.title = [NSString stringWithFormat:NSLocalizedString(@"Open Submodule “%@” in GitX", @"Open Submodule Repository in GitX menu item (single file with name)"),
+				menuItem.title = [NSString stringWithFormat:NSLocalizedString(@"Open Submodule \"%@\" in GitX", @"Open Submodule Repository in GitX menu item (single file with name)"),
 															filePath.stringByStandardizingPath];
 			} else {
 				menuItem.title = PBLocalizedStringForArray(selectedFiles,
-														   NSLocalizedString(@"Open “%@”", @"Open File menu item (single file with name)"),
+														   NSLocalizedString(@"Open '%@'", @"Open File menu item (single file with name)"),
 														   NSLocalizedString(@"Open %i Files", @"Open File menu item (multiple files with number)"),
 														   NSLocalizedString(@"Open", @"Open File menu item (empty selection)"));
 			}
@@ -641,7 +641,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 		BOOL isActive = selectedFiles.count > 0 && table.tag == 0;
 		if (isInContextualMenu) {
 			menuItem.title = PBLocalizedStringForArray(selectedFiles,
-													   NSLocalizedString(@"Ignore “%@”", @"Ignore File menu item (single file with name)"),
+													   NSLocalizedString(@"Ignore '%@'", @"Ignore File menu item (single file with name)"),
 													   NSLocalizedString(@"Ignore %i Files", @"Ignore File menu item (multiple files with number)"),
 													   NSLocalizedString(@"Ignore", @"Ignore File menu item (empty selection)"));
 			menuItem.hidden = !isActive;
@@ -651,7 +651,7 @@ BOOL shouldTrashInsteadOfDiscardAnyFileIn(NSArray<PBChangedFile *> *files)
 		BOOL active = selectedFiles.count == 1;
 		if (isInContextualMenu) {
 			if (active) {
-				menuItem.title = [NSString stringWithFormat:NSLocalizedString(@"Reveal “%@” in Finder", @"Reveal File in Finder contextual menu item (single file with name)"),
+				menuItem.title = [NSString stringWithFormat:NSLocalizedString(@"Reveal '%@' in Finder", @"Reveal File in Finder contextual menu item (single file with name)"),
 															selectedFiles.firstObject.path.lastPathComponent];
 			} else {
 				menuItem.title = NSLocalizedString(@"Reveal in Finder", @"Reveal File in Finder contextual menu item (empty selection)");

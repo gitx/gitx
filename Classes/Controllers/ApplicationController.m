@@ -299,10 +299,10 @@ static OpenRecentController *recentsDialog = nil;
 	NSAlert *alert = [[NSAlert alloc] init];
 	if (success) {
 		alert.messageText = NSLocalizedString(@"Installation Complete", @"Headline for successfully completed installation of the command line tool");
-		alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"The gitx tool has been installed to %@.", @"Informative text for successfully completed installation of the command line tool at the location %@"), installationPath];
+		alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"The gitx tool has been installed to \"%@\".", @"Informative text for successfully completed installation of the command line tool at the location %@"), installationPath];
 	} else {
 		alert.messageText = NSLocalizedString(@"Installation Failed", @"Headline for failed installation of the command line tool");
-		alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"Installation to %@ failed.", @"Informative text for successfully completed installation of the command line tool at the location %@"), installationPath];
+		alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"Installation to \"%@\" failed.", @"Informative text for successfully completed installation of the command line tool at the location %@"), installationPath];
 	}
 	[alert runModal];
 }
