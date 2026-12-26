@@ -17,6 +17,17 @@
 - (void)didClickCommitList:(id)sender;
 @end
 
+@interface PBGitSidebarController (RefFocusTesting)
+- (void)clicked:(id)sender;
+@end
+
+@interface PBRefFocusStubClick : NSObject
+@property (nonatomic) NSInteger clickedRow;
+@end
+
+@implementation PBRefFocusStubClick
+@end
+
 @interface PBRefFocusStubHistoryController : PBGitHistoryController
 @property (nonatomic, strong) PBGitRef *stubClickedRef;
 @end
@@ -48,6 +59,7 @@
 @property (nonatomic, strong) PBGitRepository *repository;
 @property (nonatomic, strong) PBRefFocusStubWindowController *windowController;
 @property (nonatomic, strong) id settingToPutBack;
+@property (nonatomic, strong) id filterToPutBack;
 @end
 
 @implementation PBGitSidebarRefFocusTests
@@ -86,6 +98,8 @@
 
 	self.settingToPutBack = [[NSUserDefaults standardUserDefaults] objectForKey:@"PBShowStageView"];
 	[[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"PBShowStageView"];
+	self.filterToPutBack = [[NSUserDefaults standardUserDefaults] objectForKey:@"PBBranchFilter"];
+	[[NSUserDefaults standardUserDefaults] setInteger:kGitXAllBranchesFilter forKey:@"PBBranchFilter"];
 
 	self.repositoryURL = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:[NSUUID UUID].UUIDString];
 	[[NSFileManager defaultManager] createDirectoryAtURL:self.repositoryURL withIntermediateDirectories:YES attributes:nil error:NULL];
@@ -123,6 +137,11 @@
 		[[NSUserDefaults standardUserDefaults] setObject:self.settingToPutBack forKey:@"PBShowStageView"];
 	else
 		[[NSUserDefaults standardUserDefaults] removeObjectForKey:@"PBShowStageView"];
+
+	if (self.filterToPutBack)
+		[[NSUserDefaults standardUserDefaults] setObject:self.filterToPutBack forKey:@"PBBranchFilter"];
+	else
+		[[NSUserDefaults standardUserDefaults] removeObjectForKey:@"PBBranchFilter"];
 
 	[[NSFileManager defaultManager] removeItemAtURL:self.repositoryURL error:NULL];
 
@@ -215,6 +234,52 @@
 - (void)testClickingABranchLabelStillFocusesTheBranch
 {
 	[self assertClickingLabelFocuses:@"refs/heads/branch_050"];
+}
+
+- (void)assertClickingLabelKeepsTheHistory:(NSString *)refName
+{
+	[self clickLabelInCommitList:refName];
+
+	XCTAssertEqualObjects([self selectedRefName], refName);
+	XCTAssertEqualObjects(self.repository.currentBranch.ref.ref, @"refs/heads/branch_000");
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)testClickingATagLabelUnderTheSelectedBranchFilterKeepsTheHistory
+{
+	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
+
+	[self assertClickingLabelKeepsTheHistory:@"refs/tags/lightweight"];
+}
+
+- (void)testClickingABranchLabelUnderTheSelectedBranchFilterKeepsTheHistory
+{
+	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
+
+	[self assertClickingLabelKeepsTheHistory:@"refs/heads/branch_050"];
+}
+
+- (void)testClickingARemoteLabelUnderTheLocalFilterKeepsTheHistory
+{
+	[self.windowController close];
+	[self runGit:@[ @"update-ref", @"refs/remotes/origin/main", @"HEAD" ]];
+	[self openWindow];
+	self.repository.currentBranchFilter = kGitXLocalRemoteBranchesFilter;
+
+	[self assertClickingLabelKeepsTheHistory:@"refs/remotes/origin/main"];
+}
+
+- (void)testClickingTheFocusedRefInTheSidebarShowsItsHistory
+{
+	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
+	[self clickLabelInCommitList:@"refs/tags/lightweight"];
+
+	PBGitSidebarController *sidebar = self.windowController.sidebarViewController;
+	PBRefFocusStubClick *click = [[PBRefFocusStubClick alloc] init];
+	click.clickedRow = sidebar.sourceView.selectedRow;
+	[sidebar clicked:click];
+
+	XCTAssertEqualObjects(self.repository.currentBranch.ref.ref, @"refs/tags/lightweight");
 }
 
 @end

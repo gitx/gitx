@@ -209,6 +209,22 @@
 	}
 }
 
+- (BOOL)shouldKeepHistoryForRef:(PBGitRef *)ref
+{
+	PBGitRepository *repository = self.repository;
+
+	if (repository.currentBranchFilter == kGitXSelectedBranchFilter)
+		return YES;
+
+	if (repository.currentBranchFilter != kGitXLocalRemoteBranchesFilter)
+		return NO;
+
+	PBGitRef *shownRemote = [repository.currentBranch.ref remoteRef];
+	PBGitRef *clickedRemote = [ref remoteRef];
+
+	return (shownRemote || clickedRemote) && ![shownRemote isEqualToRef:clickedRemote];
+}
+
 // Moving the outline selection is the only way to change which ref is
 // focused: writing to currentBranch from outside is undone by the
 // reloadPreservingSelection that the change itself triggers.
@@ -224,9 +240,20 @@
 	if (row == -1)
 		return;
 
+	BOOL shouldKeepHistory = [self shouldKeepHistoryForRef:ref];
+
+	restoringSelection = shouldKeepHistory;
 	[sourceView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
+	restoringSelection = NO;
 	[sourceView scrollRowToVisible:row];
-	[self.windowController.historyViewController selectCurrentBranchTip];
+
+	if (shouldKeepHistory) {
+		NSLog(@"Keeping the history of %@ while focusing %@", self.repository.currentBranch.simpleRef, ref.ref);
+		[self updateActionMenu];
+		[self updateRemoteControls];
+	} else {
+		[self.windowController.historyViewController selectCurrentBranchTip];
+	}
 }
 
 - (PBSourceViewItem *)itemForRev:(PBGitRevSpecifier *)rev
@@ -340,9 +367,12 @@
 
 - (void)clicked:(id)object
 {
-	PBSourceViewItem *item = [sourceView itemAtRow:[sourceView clickedRow]];
+	PBSourceViewItem *item = [sourceView itemAtRow:[(NSOutlineView *)object clickedRow]];
 	if (![item revSpecifier])
 		return;
+
+	if (![self.repository.currentBranch isEqual:[item revSpecifier]])
+		self.repository.currentBranch = [item revSpecifier];
 
 	[self.windowController.historyViewController selectCurrentBranchTip];
 }
