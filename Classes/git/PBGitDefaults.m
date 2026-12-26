@@ -37,6 +37,7 @@
 #define kCommitDateFormat @"PBCommitDateFormat"
 #define kCommitDateCustomFormat @"PBCommitDateCustomFormat"
 #define kDefaultCommitDateCustomFormat @"yyyy-MM-dd HH:mm"
+#define kAppLanguage @"PBAppLanguage"
 
 @implementation PBDialogWarning
 
@@ -97,6 +98,8 @@
 					  forKey:kCommitDateFormat];
 	[defaultValues setObject:kDefaultCommitDateCustomFormat
 					  forKey:kCommitDateCustomFormat];
+	[defaultValues setObject:[NSNumber numberWithInteger:PBAppLanguageSettingSystem]
+					  forKey:kAppLanguage];
 	[[NSUserDefaults standardUserDefaults] registerDefaults:defaultValues];
 }
 
@@ -347,6 +350,53 @@ static NSUserDefaults *userDefaultsOverride;
 + (NSString *)commitDateCustomFormat
 {
 	return [[NSUserDefaults standardUserDefaults] stringForKey:kCommitDateCustomFormat];
+}
+
++ (PBAppLanguageSetting)appLanguage
+{
+	return [[self userDefaults] integerForKey:kAppLanguage];
+}
+
++ (void)setAppLanguage:(PBAppLanguageSetting)language
+{
+	[[self userDefaults] setInteger:language forKey:kAppLanguage];
+
+	// System Default follows the system language and any per-app language
+	// chosen in System Settings, which uses the same AppleLanguages key. Only
+	// clear the override when the user explicitly selects System Default here.
+	if (language == PBAppLanguageSettingSystem)
+		[[self userDefaults] removeObjectForKey:@"AppleLanguages"];
+}
+
+// The AppleLanguages value for a setting, or nil when the app follows the
+// system language. Values not offered by the popup fall back to the system.
++ (NSString *)languageCodeForAppLanguage:(PBAppLanguageSetting)language
+{
+	switch (language) {
+		case PBAppLanguageSettingEnglish:
+			return @"en";
+		case PBAppLanguageSettingSimplifiedChinese:
+			return @"zh-Hans";
+		default:
+			return nil;
+	}
+}
+
+// Called before NSApplicationMain so the bundle picks the localized nibs and
+// strings for the chosen language. System Default leaves AppleLanguages alone
+// because macOS stores a per-app language choice under that same key; the
+// override is cleared in -setAppLanguage: when the user picks System Default.
++ (void)applyAppLanguage
+{
+	[self applyAppLanguageToUserDefaults:[self userDefaults]];
+}
+
++ (void)applyAppLanguageToUserDefaults:(NSUserDefaults *)defaults
+{
+	PBAppLanguageSetting language = [defaults integerForKey:kAppLanguage];
+	NSString *code = [self languageCodeForAppLanguage:language];
+	if (code)
+		[defaults setObject:@[ code ] forKey:@"AppleLanguages"];
 }
 
 @end

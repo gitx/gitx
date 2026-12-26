@@ -17,6 +17,8 @@
 	IBOutlet NSView *updatesPrefsView;
 
 	/* Variables for the General View */
+	IBOutlet NSTextField *languageLabel;
+	IBOutlet NSPopUpButton *languagePopup;
 	IBOutlet NSPopUpButton *commitDateFormatPopup;
 	IBOutlet NSTextField *commitDateCustomFormatField;
 	IBOutlet NSTextField *commitDateSampleField;
@@ -36,6 +38,7 @@
 - (IBAction)showHideAllFiles:sender;
 - (IBAction)resetGitPath:sender;
 - (IBAction)resetAllDialogWarnings:(id)sender;
+- (IBAction)changeLanguage:(id)sender;
 - (IBAction)changeTerminalHandler:(id)sender;
 - (IBAction)changeTerminalOpenAsTab:(id)sender;
 - (IBAction)changeCommitDateFormat:(id)sender;

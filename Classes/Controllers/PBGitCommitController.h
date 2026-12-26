@@ -20,5 +20,6 @@
 - (IBAction)signOff:(id)sender;
 
 - (PBGitIndex *)index;
+- (BOOL)hasUnfinishedCommitMessageDraft;
 
 @end

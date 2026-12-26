@@ -7,11 +7,13 @@
 //
 
 #import <Cocoa/Cocoa.h>
+#import "PBGitDefaults.h"
 
 int main(int argc, const char **argv)
 {
 	int result;
 	@autoreleasepool {
+		[PBGitDefaults applyAppLanguage];
 		result = NSApplicationMain(argc, argv);
 	}
 	return result;

@@ -8,6 +8,9 @@
 
 #import "PBPrefsWindowController.h"
 #import "PBGitRepository.h"
+#import "PBGitRepositoryDocument.h"
+#import "PBGitWindowController.h"
+#import "PBGitCommitController.h"
 #import "PBGitDefaults.h"
 #import "PBTerminalUtil.h"
 #import "PBGitCommitDateFormatter.h"
@@ -42,6 +45,7 @@
 {
 	[super windowDidLoad];
 
+	[self populateLanguages];
 	[self populateTerminalHandlers];
 	[self updateCommitDateSample];
 
@@ -161,6 +165,142 @@
 		[PBGitDefaults suppressDialogWarningForDialog:identifier];
 	else
 		[PBGitDefaults unsuppressDialogWarningForDialog:identifier];
+}
+
+#pragma mark -
+#pragma mark Language
+
+- (void)populateLanguages
+{
+	languageLabel.stringValue = NSLocalizedString(@"Language:", @"Preferences: label for the language popup");
+	languagePopup.menu.autoenablesItems = NO;
+	[languagePopup removeAllItems];
+
+	NSArray<NSNumber *> *languages = @[
+		@(PBAppLanguageSettingSystem),
+		@(PBAppLanguageSettingEnglish),
+		@(PBAppLanguageSettingSimplifiedChinese),
+	];
+
+	for (NSNumber *languageNumber in languages) {
+		PBAppLanguageSetting language = languageNumber.integerValue;
+		NSString *title;
+		switch (language) {
+			case PBAppLanguageSettingSystem:
+				title = NSLocalizedString(@"System Default", @"Preferences: language follows the system");
+				break;
+			case PBAppLanguageSettingEnglish:
+				title = @"English";
+				break;
+			case PBAppLanguageSettingSimplifiedChinese:
+				title = @"简体中文";
+				break;
+			default:
+				continue;
+		}
+
+		NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:title
+													  action:NULL
+											   keyEquivalent:@""];
+		item.tag = language;
+		[languagePopup.menu addItem:item];
+	}
+
+	[languagePopup selectItemWithTag:[PBGitDefaults appLanguage]];
+	if (!languagePopup.selectedItem)
+		[languagePopup selectItemWithTag:PBAppLanguageSettingSystem];
+}
+
+- (IBAction)changeLanguage:(id)sender
+{
+	PBAppLanguageSetting language = [sender selectedTag];
+	if (language == [PBGitDefaults appLanguage]) {
+		return;
+	}
+
+	[PBGitDefaults setAppLanguage:language];
+
+	NSAlert *alert = [[NSAlert alloc] init];
+	alert.messageText = NSLocalizedString(@"Restart GitX to Change the Language", @"Preferences: alert title after changing the language");
+	alert.informativeText = NSLocalizedString(@"The new language will be used the next time GitX opens.", @"Preferences: alert message after changing the language");
+	[alert addButtonWithTitle:NSLocalizedString(@"Restart Now", @"Preferences: relaunch button after changing the language")];
+	NSButton *laterButton = [alert addButtonWithTitle:NSLocalizedString(@"Later", @"Preferences: button to apply the language change after a later launch")];
+	laterButton.keyEquivalent = @"\e";
+
+	if ([self runAlert:alert] != NSAlertFirstButtonReturn) {
+		return;
+	}
+
+	if ([self hasUnfinishedCommitMessageDrafts]) {
+		NSAlert *draftAlert = [[NSAlert alloc] init];
+		draftAlert.alertStyle = NSAlertStyleWarning;
+		draftAlert.messageText = NSLocalizedString(@"Unfinished Commit Messages", @"Preferences: alert title warning that restarting discards commit messages");
+		draftAlert.informativeText = NSLocalizedString(@"Restarting GitX will discard any commit messages you have not committed yet.", @"Preferences: alert message warning that restarting discards unfinished commit messages");
+		[draftAlert addButtonWithTitle:NSLocalizedString(@"Restart and Discard", @"Preferences: button to restart and discard unfinished commit messages")];
+		NSButton *cancelButton = [draftAlert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Preferences: button to cancel restarting to keep unfinished commit messages")];
+		cancelButton.keyEquivalent = @"\e";
+
+		if ([self runAlert:draftAlert] != NSAlertFirstButtonReturn) {
+			return;
+		}
+	}
+
+	[self restartApplication];
+}
+
+- (NSModalResponse)runAlert:(NSAlert *)alert
+{
+	return [alert runModal];
+}
+
+- (BOOL)hasUnfinishedCommitMessageDrafts
+{
+	for (NSDocument *document in [[NSDocumentController sharedDocumentController] documents]) {
+		if (![document isKindOfClass:[PBGitRepositoryDocument class]]) {
+			continue;
+		}
+
+		PBGitWindowController *windowController = [(PBGitRepositoryDocument *)document windowController];
+		if ([windowController.commitViewController hasUnfinishedCommitMessageDraft]) {
+			return YES;
+		}
+	}
+	return NO;
+}
+
+- (void)restartApplication
+{
+	[self launchNewApplicationInstanceWithCompletionHandler:^(NSError *error) {
+		if (error) {
+			NSAlert *alert = [[NSAlert alloc] init];
+			alert.messageText = NSLocalizedString(@"Could Not Restart GitX", @"Preferences: alert title when relaunching for a language change fails");
+			alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"The language was saved, but GitX could not be restarted: %@", @"Preferences: alert message when relaunching for a language change fails, with the error description"), error.localizedDescription];
+			[self runAlert:alert];
+			return;
+		}
+
+		[self terminateApplication];
+	}];
+}
+
+- (void)launchNewApplicationInstanceWithCompletionHandler:(void (^)(NSError *error))completionHandler
+{
+	NSWorkspaceOpenConfiguration *configuration = [NSWorkspaceOpenConfiguration configuration];
+	configuration.createsNewApplicationInstance = YES;
+
+	NSURL *bundleURL = [[NSBundle mainBundle] bundleURL];
+	[[NSWorkspace sharedWorkspace] openApplicationAtURL:bundleURL
+										  configuration:configuration
+									  completionHandler:^(NSRunningApplication *application, NSError *error) {
+										  dispatch_async(dispatch_get_main_queue(), ^{
+											  completionHandler(error);
+										  });
+									  }];
+}
+
+- (void)terminateApplication
+{
+	[NSApp terminate:nil];
 }
 
 #pragma mark -

@@ -31,6 +31,12 @@ typedef NS_ENUM(NSInteger, PBCommitDateFormatSetting) {
 	PBCommitDateFormatCustom = 3,
 };
 
+typedef NS_ENUM(NSInteger, PBAppLanguageSetting) {
+	PBAppLanguageSettingSystem = 0,
+	PBAppLanguageSettingEnglish = 1,
+	PBAppLanguageSettingSimplifiedChinese = 2,
+};
+
 @interface PBDialogWarning : NSObject
 
 @property (nonatomic, readonly, copy) NSString *identifier;
@@ -70,6 +76,11 @@ typedef NS_ENUM(NSInteger, PBCommitDateFormatSetting) {
 + (void)setAppearance:(PBAppearanceSetting)appearance;
 + (PBCommitDateFormatSetting)commitDateFormat;
 + (NSString *)commitDateCustomFormat;
++ (PBAppLanguageSetting)appLanguage;
++ (void)setAppLanguage:(PBAppLanguageSetting)language;
++ (NSString *)languageCodeForAppLanguage:(PBAppLanguageSetting)language;
++ (void)applyAppLanguage;
++ (void)applyAppLanguageToUserDefaults:(NSUserDefaults *)defaults;
 
 
 // The store for the dialog warnings and the remembered Preferences tab. Tests give
