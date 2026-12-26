@@ -19,14 +19,20 @@
 
 #import <Cocoa/Cocoa.h>
 
-typedef enum {
+NS_ASSUME_NONNULL_BEGIN
+
+typedef NS_ENUM(NSUInteger, PBNSStringTruncateMode) {
 	PBNSStringTruncateModeCenter = 0,
 	PBNSStringTruncateModeStart = 1,
 	PBNSStringTruncateModeEnd = 2
-} PBNSStringTruncateMode;
+};
 
 @interface NSString (PBGitXTruncateExtensions)
 
-- (NSString *)truncateToLength:(NSUInteger)length mode:(PBNSStringTruncateMode)mode indicator:(NSString *)indicatorString;
+// Returns self unchanged when it fits within `length`. Pass nil for
+// `indicatorString` to use the default "...".
+- (NSString *)truncateToLength:(NSUInteger)length mode:(PBNSStringTruncateMode)mode indicator:(nullable NSString *)indicatorString;
 
 @end
+
+NS_ASSUME_NONNULL_END
