@@ -621,7 +621,7 @@
 											   }
 
 											   // Now fetch that remote
-											   PBGitRef *remoteRef = [self.repository refForName:remoteName];
+											   PBGitRef *remoteRef = [PBGitRef refFromString:[kGitXRemoteRefPrefix stringByAppendingString:remoteName]];
 											   [self performFetchForRef:remoteRef];
 										   }];
 								   }];

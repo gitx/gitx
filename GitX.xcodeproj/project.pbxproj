@@ -196,6 +196,7 @@
 		C2843C4C46D54E88AF210001 /* PBGitXDocumentTypesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C2843C4C46D54E88AF210002 /* PBGitXDocumentTypesTests.m */; };
 		53E95A725F5849DA845F5010 /* PBGitHistoryMenuValidationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9AD4A0BA06594816ACB9327B /* PBGitHistoryMenuValidationTests.m */; };
 		9120A847CBE34BD0AEEA32CD /* PBGitRepositoryCheckoutErrorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 751132C10E5249A5A42FDC71 /* PBGitRepositoryCheckoutErrorTests.m */; };
+		C3D41E7A5B2F4C0E9A610001 /* PBGitRepositoryDocumentArgumentsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C3D41E7A5B2F4C0E9A610002 /* PBGitRepositoryDocumentArgumentsTests.m */; };
 		A1F0C0DE00000000000000F2 /* PBGitRepositoryForcePushTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE00000000000000F1 /* PBGitRepositoryForcePushTests.m */; };
 		1D8C4F70A93E42B6BE7C0D95 /* PBGitWindowWiringTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F2E8A13C7D9406B85A31E27 /* PBGitWindowWiringTests.m */; };
 		7A1C3E5D2B8F49A0C6D14E82 /* PBRepositoryFinderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 6E9B0D4A18C7452FB3A0D95E /* PBRepositoryFinderTests.m */; };
@@ -780,6 +781,7 @@
 		C2843C4C46D54E88AF210002 /* PBGitXDocumentTypesTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitXDocumentTypesTests.m; path = GitXTests/PBGitXDocumentTypesTests.m; sourceTree = "<group>"; };
 		9AD4A0BA06594816ACB9327B /* PBGitHistoryMenuValidationTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryMenuValidationTests.m; path = GitXTests/PBGitHistoryMenuValidationTests.m; sourceTree = "<group>"; };
 		751132C10E5249A5A42FDC71 /* PBGitRepositoryCheckoutErrorTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryCheckoutErrorTests.m; path = GitXTests/PBGitRepositoryCheckoutErrorTests.m; sourceTree = "<group>"; };
+		C3D41E7A5B2F4C0E9A610002 /* PBGitRepositoryDocumentArgumentsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryDocumentArgumentsTests.m; path = GitXTests/PBGitRepositoryDocumentArgumentsTests.m; sourceTree = "<group>"; };
 		A1F0C0DE00000000000000F1 /* PBGitRepositoryForcePushTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryForcePushTests.m; path = GitXTests/PBGitRepositoryForcePushTests.m; sourceTree = "<group>"; };
 		4F2E8A13C7D9406B85A31E27 /* PBGitWindowWiringTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitWindowWiringTests.m; path = GitXTests/PBGitWindowWiringTests.m; sourceTree = "<group>"; };
 		B1C0DE04A000000400000000 /* PBGitCommitDateFormatterTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitCommitDateFormatterTests.m; path = GitXTests/PBGitCommitDateFormatterTests.m; sourceTree = "<group>"; };
@@ -946,6 +948,7 @@
 				C2843C4C46D54E88AF210002 /* PBGitXDocumentTypesTests.m */,
 				9AD4A0BA06594816ACB9327B /* PBGitHistoryMenuValidationTests.m */,
 				751132C10E5249A5A42FDC71 /* PBGitRepositoryCheckoutErrorTests.m */,
+				C3D41E7A5B2F4C0E9A610002 /* PBGitRepositoryDocumentArgumentsTests.m */,
 				A1F0C0DE00000000000000F1 /* PBGitRepositoryForcePushTests.m */,
 				4F2E8A13C7D9406B85A31E27 /* PBGitWindowWiringTests.m */,
 				B1C0DE04A000000400000000 /* PBGitCommitDateFormatterTests.m */,
@@ -1934,6 +1937,7 @@
 				C2843C4C46D54E88AF210001 /* PBGitXDocumentTypesTests.m in Sources */,
 				53E95A725F5849DA845F5010 /* PBGitHistoryMenuValidationTests.m in Sources */,
 				9120A847CBE34BD0AEEA32CD /* PBGitRepositoryCheckoutErrorTests.m in Sources */,
+				C3D41E7A5B2F4C0E9A610001 /* PBGitRepositoryDocumentArgumentsTests.m in Sources */,
 				A1F0C0DE00000000000000F2 /* PBGitRepositoryForcePushTests.m in Sources */,
 				1D8C4F70A93E42B6BE7C0D95 /* PBGitWindowWiringTests.m in Sources */,
 				B1C0DE05A000000500000000 /* PBGitCommitDateFormatterTests.m in Sources */,
