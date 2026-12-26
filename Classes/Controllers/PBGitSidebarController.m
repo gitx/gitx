@@ -213,7 +213,7 @@
 {
 	PBGitRepository *repository = self.repository;
 
-	if (repository.currentBranchFilter == kGitXSelectedBranchFilter)
+	if (![repository.currentBranch isSimpleRef] || repository.currentBranchFilter == kGitXSelectedBranchFilter)
 		return YES;
 
 	if (repository.currentBranchFilter != kGitXLocalRemoteBranchesFilter)
@@ -248,7 +248,7 @@
 	[sourceView scrollRowToVisible:row];
 
 	if (shouldKeepHistory) {
-		NSLog(@"Keeping the history of %@ while focusing %@", self.repository.currentBranch.simpleRef, ref.ref);
+		NSLog(@"Keeping the history of %@ while focusing %@", self.repository.currentBranch, ref.ref);
 		[self updateActionMenu];
 		[self updateRemoteControls];
 	} else {

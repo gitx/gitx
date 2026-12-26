@@ -269,6 +269,18 @@
 	[self assertClickingLabelKeepsTheHistory:@"refs/remotes/origin/main"];
 }
 
+- (void)testClickingATagLabelInACustomRevListKeepsTheHistory
+{
+	PBGitRevSpecifier *revList = [self.repository addBranch:[[PBGitRevSpecifier alloc] initWithParameters:@[ @"branch_000", @"--" ]]];
+	self.repository.currentBranch = revList;
+
+	[self clickLabelInCommitList:@"refs/tags/lightweight"];
+
+	XCTAssertEqualObjects([self selectedRefName], @"refs/tags/lightweight");
+	XCTAssertEqualObjects(self.repository.currentBranch, revList);
+	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
 - (void)testClickingTheFocusedRefInTheSidebarShowsItsHistory
 {
 	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
