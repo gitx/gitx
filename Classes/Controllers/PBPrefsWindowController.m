@@ -177,9 +177,9 @@
 											   keyEquivalent:@""];
 		item.representedObject = handler;
 
-		if (![PBTerminalUtil isHandlerInstalled:handler]) {
+		if (![PBTerminalUtil isHandlerUsable:handler]) {
 			item.enabled = NO;
-			item.toolTip = [NSString stringWithFormat:@"%@ is not installed", item.title];
+			item.toolTip = [PBTerminalUtil unavailableReasonForHandler:handler];
 		}
 
 		[terminalHandlerPopup.menu addItem:item];
@@ -194,8 +194,8 @@
 	[self updateTerminalOpenAsTab];
 }
 
-// Only iTerm2 can be told to open a tab, so the checkbox is offered for it
-// alone rather than being left on and doing nothing.
+// Only handlers with a tab command can be told to open a tab, so the checkbox
+// is offered for them alone rather than being left on and doing nothing.
 - (void)updateTerminalOpenAsTab
 {
 	NSString *handler = [[terminalHandlerPopup selectedItem] representedObject];
