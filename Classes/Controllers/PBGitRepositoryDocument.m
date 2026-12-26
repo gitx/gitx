@@ -177,7 +177,7 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 
 	// treat any additional arguments as a rev-list specifier
 	if ([arguments count] > 1) {
-		arguments = [arguments subarrayWithRange:NSMakeRange(1, arguments.count)];
+		arguments = [arguments subarrayWithRange:NSMakeRange(1, arguments.count - 1)];
 		[self handleRevListArguments:arguments];
 	}
 }

@@ -620,9 +620,8 @@
 												   return;
 											   }
 
-											   // Now fetch that remote
-											   PBGitRef *remoteRef = [self.repository refForName:remoteName];
-											   [self performFetchForRef:remoteRef];
+											   // Now fetch all remotes
+											   [self performFetchForRef:nil];
 										   }];
 								   }];
 }
