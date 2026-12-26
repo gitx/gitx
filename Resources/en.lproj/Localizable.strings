@@ -4,6 +4,7 @@
 "<empty message>" = "<empty message>";
 "Add Worktree…" = "Add Worktree…";
 "Apply '%@'" = "Apply '%@'";
+"Cancel" = "Cancel";
 "Checked out in the worktree at \"%@\"" = "Checked out in the worktree at \"%@\"";
 "Checkout '%@'" = "Checkout '%@'";
 "Checkout '%@' in New Worktree…" = "Checkout '%@' in New Worktree…";
@@ -19,6 +20,7 @@
 "Copy SHA" = "Copy SHA";
 "Copy name '%@'" = "Copy name '%@'";
 "Copy short SHA" = "Copy short SHA";
+"Could Not Restart GitX" = "Could Not Restart GitX";
 "Create Branch tracking '%@'…" = "Create Branch tracking '%@'…";
 "Create Branch…" = "Create Branch…";
 "Create Tag…" = "Create Tag…";
@@ -43,6 +45,8 @@
 "Ignore" = "Ignore";
 "Ignore %i Files" = "Ignore %i Files";
 "Ignore '%@'" = "Ignore '%@'";
+"Language:" = "Language:";
+"Later" = "Later";
 "Locate Worktree Folder…" = "Locate Worktree Folder…";
 "Lock Worktree…" = "Lock Worktree…";
 "Locked. Unlock it first." = "Locked. Unlock it first.";
@@ -88,6 +92,10 @@
 "Repair the worktree links first: git would forget a worktree that moved with this repository" = "Repair the worktree links first: git would forget a worktree that moved with this repository";
 "Reset to '%@'" = "Reset to '%@'";
 "Reset to commit" = "Reset to commit";
+"Restart GitX to Change the Language" = "Restart GitX to Change the Language";
+"Restart Now" = "Restart Now";
+"Restart and Discard" = "Restart and Discard";
+"Restarting GitX will discard any commit messages you have not committed yet." = "Restarting GitX will discard any commit messages you have not committed yet.";
 "Reveal '%@' in Finder" = "Reveal '%@' in Finder";
 "Reveal Worktree in Finder" = "Reveal Worktree in Finder";
 "Reveal in Finder" = "Reveal in Finder";
@@ -98,6 +106,10 @@
 "Stage %i Files" = "Stage %i Files";
 "Stage '%@'" = "Stage '%@'";
 "Subject, Author, SHA" = "Subject, Author, SHA";
+"System Default" = "System Default";
+"The language was saved, but GitX could not be restarted: %@" = "The language was saved, but GitX could not be restarted: %@";
+"The new language will be used the next time GitX opens." = "The new language will be used the next time GitX opens.";
+"Unfinished Commit Messages" = "Unfinished Commit Messages";
 "Unlock Worktree" = "Unlock Worktree";
 "Unstage" = "Unstage";
 "Unstage %i Files" = "Unstage %i Files";

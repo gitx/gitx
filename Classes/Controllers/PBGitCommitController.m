@@ -164,6 +164,11 @@
 	return self.repository.index;
 }
 
+- (BOOL)hasUnfinishedCommitMessageDraft
+{
+	return commitMessageView.string.length > 0;
+}
+
 - (void)commitWithVerification:(BOOL)doVerify
 {
 	if ([[NSFileManager defaultManager] fileExistsAtPath:[self.repository.gitURL.path stringByAppendingPathComponent:@"MERGE_HEAD"]]) {

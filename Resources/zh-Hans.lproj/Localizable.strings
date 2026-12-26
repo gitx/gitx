@@ -4,6 +4,7 @@
 "<empty message>" = "（无提交信息）";
 "Add Worktree…" = "添加工作树…";
 "Apply '%@'" = "应用“%@”";
+"Cancel" = "取消";
 "Checked out in the worktree at \"%@\"" = "已在位于“%@”的工作树中检出";
 "Checkout '%@'" = "检出“%@”";
 "Checkout '%@' in New Worktree…" = "在新工作树中检出“%@”…";
@@ -19,6 +20,7 @@
 "Copy SHA" = "拷贝 SHA";
 "Copy name '%@'" = "拷贝名称“%@”";
 "Copy short SHA" = "拷贝短 SHA";
+"Could Not Restart GitX" = "无法重新启动 GitX";
 "Create Branch tracking '%@'…" = "创建跟踪“%@”的分支…";
 "Create Branch…" = "创建分支…";
 "Create Tag…" = "创建标签…";
@@ -43,6 +45,8 @@
 "Ignore" = "忽略";
 "Ignore %i Files" = "忽略 %i 个文件";
 "Ignore '%@'" = "忽略“%@”";
+"Language:" = "语言：";
+"Later" = "稍后";
 "Locate Worktree Folder…" = "定位工作树文件夹…";
 "Lock Worktree…" = "锁定工作树…";
 "Locked. Unlock it first." = "已锁定。请先解锁。";
@@ -88,6 +92,10 @@
 "Repair the worktree links first: git would forget a worktree that moved with this repository" = "请先修复工作树链接：否则 git 会遗忘随此仓库移动的工作树";
 "Reset to '%@'" = "重置到“%@”";
 "Reset to commit" = "重置到提交";
+"Restart GitX to Change the Language" = "重新启动 GitX 以更改语言";
+"Restart Now" = "立即重新启动";
+"Restart and Discard" = "重新启动并丢弃";
+"Restarting GitX will discard any commit messages you have not committed yet." = "重新启动 GitX 将丢弃尚未提交的所有提交信息。";
 "Reveal '%@' in Finder" = "在访达中显示“%@”";
 "Reveal Worktree in Finder" = "在访达中显示工作树";
 "Reveal in Finder" = "在访达中显示";
@@ -98,6 +106,10 @@
 "Stage %i Files" = "暂存 %i 个文件";
 "Stage '%@'" = "暂存“%@”";
 "Subject, Author, SHA" = "主题、作者、SHA";
+"System Default" = "跟随系统";
+"The language was saved, but GitX could not be restarted: %@" = "语言已保存，但无法重新启动 GitX：%@";
+"The new language will be used the next time GitX opens." = "新语言将在下次打开 GitX 时生效。";
+"Unfinished Commit Messages" = "未完成的提交信息";
 "Unlock Worktree" = "解锁工作树";
 "Unstage" = "取消暂存";
 "Unstage %i Files" = "取消暂存 %i 个文件";

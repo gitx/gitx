@@ -17,6 +17,8 @@
                 <outlet property="gitPathController" destination="45" id="59"/>
                 <outlet property="gitPathOpenAccessory" destination="62" id="65"/>
                 <outlet property="integrationPrefsView" destination="87" id="92"/>
+                <outlet property="languageLabel" destination="Lng-lb-fld" id="Lng-lb-out"/>
+                <outlet property="languagePopup" destination="Lng-pu-btn" id="Lng-pu-out"/>
                 <outlet property="terminalHandlerPopup" destination="182" id="187"/>
                 <outlet property="terminalOpenAsTabCheckbox" destination="188" id="191"/>
                 <outlet property="updatesPrefsView" destination="4" id="7"/>
@@ -25,9 +27,36 @@
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
         <customView id="1" userLabel="General">
-            <rect key="frame" x="0.0" y="0.0" width="500" height="348"/>
+            <rect key="frame" x="0.0" y="0.0" width="500" height="390"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
+                <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lng-lb-fld">
+                    <rect key="frame" x="91" y="331" width="110" height="17"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Language:" id="Lng-lb-cel">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lng-pu-btn">
+                    <rect key="frame" x="205" y="327" width="215" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="System Default" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="Lng-pu-sys" id="Lng-pu-cel">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" title="OtherViews" id="Lng-pu-mnu">
+                            <items>
+                                <menuItem title="System Default" state="on" tag="0" id="Lng-pu-sys"/>
+                                <menuItem title="English" tag="1" id="Lng-pu-eng"/>
+                                <menuItem title="简体中文" tag="2" id="Lng-pu-zho"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="changeLanguage:" target="-2" id="Lng-pu-act"/>
+                    </connections>
+                </popUpButton>
                 <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Apr-lb-fld">
                     <rect key="frame" x="91" y="289" width="110" height="17"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>

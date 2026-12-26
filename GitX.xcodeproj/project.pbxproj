@@ -165,6 +165,7 @@
 		4C2D8E3FA01B52C4D6E7F801 /* PBGitRevListEnumerationErrorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4C2D8E3FA01B52C4D6E7F802 /* PBGitRevListEnumerationErrorTests.m */; };
 		4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */; };
 		4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */; };
+		C7E4A1B2D3F40516273849A2 /* PBAppLanguagePreferenceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C7E4A1B2D3F40516273849A1 /* PBAppLanguagePreferenceTests.m */; };
 		7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */; };
 		7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */; };
 		2F9D30A7C15B4E68B4720A50 /* PBGitBinarySearchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */; };
@@ -752,6 +753,7 @@
 		4C2D8E3FA01B52C4D6E7F802 /* PBGitRevListEnumerationErrorTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRevListEnumerationErrorTests.m; path = GitXTests/PBGitRevListEnumerationErrorTests.m; sourceTree = "<group>"; };
 		4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBDialogWarningTests.m; path = GitXTests/PBDialogWarningTests.m; sourceTree = "<group>"; };
 		4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBTerminalHandlerPreferenceTests.m; path = GitXTests/PBTerminalHandlerPreferenceTests.m; sourceTree = "<group>"; };
+		C7E4A1B2D3F40516273849A1 /* PBAppLanguagePreferenceTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBAppLanguagePreferenceTests.m; path = GitXTests/PBAppLanguagePreferenceTests.m; sourceTree = "<group>"; };
 		7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryListCleanupTests.m; path = GitXTests/PBGitHistoryListCleanupTests.m; sourceTree = "<group>"; };
 		7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryFetchArgumentsTests.m; path = GitXTests/PBGitRepositoryFetchArgumentsTests.m; sourceTree = "<group>"; };
 		2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitBinarySearchTests.m; path = GitXTests/PBGitBinarySearchTests.m; sourceTree = "<group>"; };
@@ -918,6 +920,7 @@
 				4C2D8E3FA01B52C4D6E7F802 /* PBGitRevListEnumerationErrorTests.m */,
 				4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */,
 				4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */,
+				C7E4A1B2D3F40516273849A1 /* PBAppLanguagePreferenceTests.m */,
 				7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */,
 				7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */,
 				2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */,
@@ -1909,6 +1912,7 @@
 				4C2D8E3FA01B52C4D6E7F801 /* PBGitRevListEnumerationErrorTests.m in Sources */,
 				4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */,
 				4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */,
+				C7E4A1B2D3F40516273849A2 /* PBAppLanguagePreferenceTests.m in Sources */,
 				7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */,
 				7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */,
 				2F9D30A7C15B4E68B4720A50 /* PBGitBinarySearchTests.m in Sources */,
