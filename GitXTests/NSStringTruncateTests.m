@@ -121,4 +121,25 @@
 	XCTAssertEqualObjects(result, @"a-----");
 }
 
+#pragma mark An invalid mode is refused instead of guessing a mode
+
+// The typed API cannot express an invalid mode, but Objective-C callers can
+// cast any integer into the parameter. The implementation raises
+// NSInvalidArgumentException for those instead of truncating with a made-up
+// mode, so the name and the throw are part of the behavior it protects.
+- (void)testAnInvalidModeThrowsAnInvalidArgumentException
+{
+	NSString *subject = @"Fix the git that Homebrew installed";
+	PBNSStringTruncateMode invalidMode = (PBNSStringTruncateMode)42;
+
+	BOOL didThrow = NO;
+	@try {
+		[subject truncateToLength:13 mode:invalidMode indicator:@"..."];
+	} @catch (NSException *exception) {
+		didThrow = YES;
+		XCTAssertEqualObjects(exception.name, NSInvalidArgumentException);
+	}
+	XCTAssertTrue(didThrow, @"an invalid mode should throw instead of truncating");
+}
+
 @end
