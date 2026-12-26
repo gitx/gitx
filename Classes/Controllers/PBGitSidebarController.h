@@ -33,7 +33,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly) NSOutlineView *sourceView;
 @property (readonly) NSView *sourceListControlsView;
 
-- (void)selectBranchForRef:(PBGitRef *)ref;
+- (void)selectAndRevealRef:(PBGitRef *)ref;
 
 @end
 
