@@ -48,6 +48,7 @@
 		4A5D760014A9A90500DF6C68 /* PBGitSidebarView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4A5D75BF14A9A90500DF6C68 /* PBGitSidebarView.xib */; };
 		4A5D760114A9A90500DF6C68 /* PBGitXMessageSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4A5D75C014A9A90500DF6C68 /* PBGitXMessageSheet.xib */; };
 		4A5D761714A9A99E00DF6C68 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4A5D760314A9A99E00DF6C68 /* InfoPlist.strings */; };
+		A1B2C3D4E5F60718293A4B05 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* Localizable.strings */; };
 		4A5D761814A9A99E00DF6C68 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4A5D760514A9A99E00DF6C68 /* MainMenu.xib */; };
 		4A5D761914A9A99E00DF6C68 /* PBAddRemoteSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4A5D760714A9A99E00DF6C68 /* PBAddRemoteSheet.xib */; };
 		DBE616549B1FF136833E3A00 /* PBGitPrefsWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43596E13613459F5AF93DABE /* PBGitPrefsWindowController.xib */; };
@@ -706,6 +707,9 @@
 		4D3FB3E6198AEAAF000B4A58 /* PBGitRepositoryDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitRepositoryDocument.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4D5AB87F2286DE58003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4D5AB8802286DE59003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B01 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = zh-Hans; path = "../zh-Hans.lproj/MainMenu.xib"; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B03 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B04 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hans; path = "../zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4D5AB8812286DE5B003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/PBAddRemoteSheet.xib; sourceTree = "<group>"; };
 		4D5AB8822286DE5D003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/PBCloneRepositoryPanel.xib; sourceTree = "<group>"; };
 		4D5AB8832286DE5E003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/PBCreateBranchSheet.xib; sourceTree = "<group>"; };
@@ -1126,6 +1130,7 @@
 			children = (
 				4A5D760314A9A99E00DF6C68 /* InfoPlist.strings */,
 				4A5D760514A9A99E00DF6C68 /* MainMenu.xib */,
+				A1B2C3D4E5F60718293A4B02 /* Localizable.strings */,
 				4A5D760714A9A99E00DF6C68 /* PBAddRemoteSheet.xib */,
 				4A5D760914A9A99E00DF6C68 /* PBCloneRepositoryPanel.xib */,
 				4A5D760D14A9A99E00DF6C68 /* PBCreateBranchSheet.xib */,
@@ -1571,6 +1576,7 @@
 				en,
 				ja,
 				de,
+				"zh-Hans",
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA;
 			productRefGroup = 19C28FACFE9D520D11CA2CBB /* Products */;
@@ -1818,6 +1824,7 @@
 				978357BC189C19A000ADC689 /* PullTemplate.pdf in Resources */,
 				4A5D760114A9A90500DF6C68 /* PBGitXMessageSheet.xib in Resources */,
 				4A5D761714A9A99E00DF6C68 /* InfoPlist.strings in Resources */,
+				A1B2C3D4E5F60718293A4B05 /* Localizable.strings in Resources */,
 				97CF01FA18A6C5BB00E30F2B /* empty_file.pdf in Resources */,
 				4A5D761814A9A99E00DF6C68 /* MainMenu.xib in Resources */,
 				4A5D761914A9A99E00DF6C68 /* PBAddRemoteSheet.xib in Resources */,
@@ -2150,8 +2157,18 @@
 			isa = PBXVariantGroup;
 			children = (
 				4D5AB8802286DE59003CD3CE /* en */,
+				A1B2C3D4E5F60718293A4B01 /* zh-Hans */,
 			);
 			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60718293A4B02 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1B2C3D4E5F60718293A4B03 /* en */,
+				A1B2C3D4E5F60718293A4B04 /* zh-Hans */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 		4A5D760714A9A99E00DF6C68 /* PBAddRemoteSheet.xib */ = {
