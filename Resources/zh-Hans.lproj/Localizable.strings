@@ -43,6 +43,8 @@
 "Ignore" = "忽略";
 "Ignore %i Files" = "忽略 %i 个文件";
 "Ignore '%@'" = "忽略“%@”";
+"Language & Region…" = "语言与地区…";
+"Language:" = "语言：";
 "Locate Worktree Folder…" = "定位工作树文件夹…";
 "Lock Worktree…" = "锁定工作树…";
 "Locked. Unlock it first." = "已锁定。请先解锁。";
@@ -64,6 +66,7 @@
 "Open Submodule" = "打开子模块";
 "Open Submodule \"%@\" in GitX" = "在 GitX 中打开子模块“%@”";
 "Open Worktree of Branch '%@'" = "打开分支“%@”的工作树";
+"Opens the Language & Region page in System Settings." = "打开系统设置中的“语言与地区”页面。";
 "Pop '%@'" = "弹出“%@”";
 "Prune Worktrees…" = "清理工作树…";
 "Pull" = "拉取";

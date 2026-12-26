@@ -14,6 +14,8 @@
                 <outlet property="confirmationsPrefsView" destination="CF-view" id="CF-vo"/>
                 <outlet property="dialogWarningsTable" destination="DW-tv" id="DW-out"/>
                 <outlet property="generalPrefsView" destination="1" id="8"/>
+                <outlet property="languageLabel" destination="Lng-lb-fld" id="Lng-lb-out"/>
+                <outlet property="languageAndRegionButton" destination="Lng-rg-btn" id="Lng-rg-out"/>
                 <outlet property="gitPathController" destination="45" id="59"/>
                 <outlet property="gitPathOpenAccessory" destination="62" id="65"/>
                 <outlet property="integrationPrefsView" destination="87" id="92"/>
@@ -28,6 +30,26 @@
             <rect key="frame" x="0.0" y="0.0" width="500" height="348"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
+                <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lng-lb-fld">
+                    <rect key="frame" x="91" y="317" width="110" height="17"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Language:" id="Lng-lb-cel">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lng-rg-btn">
+                    <rect key="frame" x="205" y="313" width="215" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="push" title="Language &amp; Region…" bezelStyle="rounded" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Lng-rg-cel">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="showLanguageAndRegion:" target="-2" id="Lng-rg-act"/>
+                    </connections>
+                </button>
                 <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Apr-lb-fld">
                     <rect key="frame" x="91" y="289" width="110" height="17"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>

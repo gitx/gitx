@@ -43,6 +43,9 @@
 	[super windowDidLoad];
 
 	[self populateTerminalHandlers];
+	languageLabel.stringValue = NSLocalizedString(@"Language:", @"Preferences: label for the Language & Region button");
+	languageAndRegionButton.title = NSLocalizedString(@"Language & Region…", @"Preferences: button that opens the Language & Region system settings");
+	languageAndRegionButton.toolTip = NSLocalizedString(@"Opens the Language & Region page in System Settings.", @"Preferences: tooltip for the Language & Region button");
 	[self updateCommitDateSample];
 
 	dialogWarningsTable.style = NSTableViewStyleFullWidth;
@@ -119,6 +122,13 @@
 {
 	[PBGitDefaults resetAllDialogWarnings];
 	[dialogWarningsTable reloadData];
+}
+
+- (IBAction)showLanguageAndRegion:(id)sender
+{
+	NSURL *url = [NSURL URLWithString:@"x-apple.systempreferences:com.apple.Localization-Settings.extension"];
+	if (![[NSWorkspace sharedWorkspace] openURL:url])
+		NSLog(@"Could not open System Settings > Language & Region");
 }
 
 #pragma mark -

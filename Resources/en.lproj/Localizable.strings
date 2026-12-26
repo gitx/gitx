@@ -43,6 +43,8 @@
 "Ignore" = "Ignore";
 "Ignore %i Files" = "Ignore %i Files";
 "Ignore '%@'" = "Ignore '%@'";
+"Language & Region…" = "Language & Region…";
+"Language:" = "Language:";
 "Locate Worktree Folder…" = "Locate Worktree Folder…";
 "Lock Worktree…" = "Lock Worktree…";
 "Locked. Unlock it first." = "Locked. Unlock it first.";
@@ -64,6 +66,7 @@
 "Open Submodule" = "Open Submodule";
 "Open Submodule \"%@\" in GitX" = "Open Submodule \"%@\" in GitX";
 "Open Worktree of Branch '%@'" = "Open Worktree of Branch '%@'";
+"Opens the Language & Region page in System Settings." = "Opens the Language & Region page in System Settings.";
 "Pop '%@'" = "Pop '%@'";
 "Prune Worktrees…" = "Prune Worktrees…";
 "Pull" = "Pull";
