@@ -1041,7 +1041,7 @@
 	PBGitRepository *repository = self.repository;
 	PBGitRef *headRef = [[repository headRef] ref];
 	NSString *headRefName = [headRef shortName];
-	NSString *diffTitleFormat = multiple ? NSLocalizedString(@"Diff files with %@", @"Diff with ref menu item for multiple files") : NSLocalizedString(@"Diff file with %@", @"Diff with ref menu item for single file");
+	NSString *diffTitleFormat = multiple ? NSLocalizedString(@"Diff files with '%@'", @"Diff with ref menu item for multiple files") : NSLocalizedString(@"Diff file with '%@'", @"Diff with ref menu item for single file");
 	NSString *diffTitle = [NSString stringWithFormat:diffTitleFormat, headRefName];
 	BOOL isHead = [self.selectedCommits.firstObject.OID isEqual:repository.headOID];
 	NSMenuItem *diffItem = [[NSMenuItem alloc] initWithTitle:diffTitle
@@ -1155,11 +1155,11 @@
 	BOOL isCleanWorkingCopy = YES;
 
 	// pop
-	NSString *stashPopTitle = [NSString stringWithFormat:NSLocalizedString(@"Pop %@", @"Contextual Menu Item to pop the selected stash ref"), targetRefName];
+	NSString *stashPopTitle = [NSString stringWithFormat:NSLocalizedString(@"Pop '%@'", @"Contextual Menu Item to pop the selected stash ref"), targetRefName];
 	[items addObject:[NSMenuItem pb_itemWithTitle:stashPopTitle action:@selector(stashPop:) enabled:isCleanWorkingCopy]];
 
 	// apply
-	NSString *stashApplyTitle = [NSString stringWithFormat:NSLocalizedString(@"Apply %@", @"Contextual Menu Item to apply the selected stash ref"), targetRefName];
+	NSString *stashApplyTitle = [NSString stringWithFormat:NSLocalizedString(@"Apply '%@'", @"Contextual Menu Item to apply the selected stash ref"), targetRefName];
 	[items addObject:[NSMenuItem pb_itemWithTitle:stashApplyTitle action:@selector(stashApply:) enabled:YES]];
 
 	// view diff
@@ -1169,7 +1169,7 @@
 	[items addObject:[NSMenuItem separatorItem]];
 
 	// drop
-	NSString *stashDropTitle = [NSString stringWithFormat:NSLocalizedString(@"Drop %@", @"Contextual Menu Item to drop the selected stash ref"), targetRefName];
+	NSString *stashDropTitle = [NSString stringWithFormat:NSLocalizedString(@"Drop '%@'", @"Contextual Menu Item to drop the selected stash ref"), targetRefName];
 	[items addObject:[NSMenuItem pb_itemWithTitle:stashDropTitle action:@selector(stashDrop:) enabled:YES]];
 
 	for (NSMenuItem *item in items) {
@@ -1259,11 +1259,11 @@
 	NSString *reason = nil;
 
 	if (isHead)
-		reason = [NSString stringWithFormat:NSLocalizedString(@"“%@” is checked out here, and git checks a branch out in one worktree at a time", @"Contextual Menu Item tooltip for the branch already checked out in this worktree"), branch.shortName];
+		reason = [NSString stringWithFormat:NSLocalizedString(@"'%@' is checked out here, and git checks a branch out in one worktree at a time", @"Contextual Menu Item tooltip for the branch already checked out in this worktree"), branch.shortName];
 	else if (![PBGitBinary version:version isAtLeast:@PBGitWorktreeAddVersion])
 		reason = [PBGitBinary explanationForVersion:version belowRequired:@PBGitWorktreeAddVersion];
 
-	NSString *title = [NSString stringWithFormat:NSLocalizedString(@"Checkout “%@” in New Worktree…", @"Contextual Menu Item to check out the selected branch in a new worktree"), branch.shortName];
+	NSString *title = [NSString stringWithFormat:NSLocalizedString(@"Checkout '%@' in New Worktree…", @"Contextual Menu Item to check out the selected branch in a new worktree"), branch.shortName];
 	NSMenuItem *item = [NSMenuItem pb_itemWithTitle:title action:@selector(checkOutInNewWorktree:) enabled:!reason];
 	item.toolTip = reason;
 
@@ -1367,19 +1367,19 @@
 	PBGitWorktree *worktree = worktreePath ? [self.repository worktreeHoldingRef:ref] : nil;
 
 	// copy ref name
-	NSString *copyTitle = [NSString stringWithFormat:NSLocalizedString(@"Copy name “%@”", @"Contextual Menu Item to copy the selected ref's name to the clipboard"), refName];
+	NSString *copyTitle = [NSString stringWithFormat:NSLocalizedString(@"Copy name '%@'", @"Contextual Menu Item to copy the selected ref's name to the clipboard"), refName];
 	NSMenuItem *copyItem = [NSMenuItem pb_itemWithTitle:copyTitle action:@selector(copyRefName:) enabled:YES];
 
 	NSMutableArray *items = [NSMutableArray array];
 	if (!isRemote) {
 		if (worktreePath) {
-			NSString *openWorktreeTitle = [NSString stringWithFormat:NSLocalizedString(@"Open Worktree of Branch “%@”", @"Contextual Menu Item to open the worktree holding the selected branch"), refName];
+			NSString *openWorktreeTitle = [NSString stringWithFormat:NSLocalizedString(@"Open Worktree of Branch '%@'", @"Contextual Menu Item to open the worktree holding the selected branch"), refName];
 			NSMenuItem *openWorktreeItem = [NSMenuItem pb_itemWithTitle:openWorktreeTitle action:@selector(openWorktree:) enabled:YES];
 			openWorktreeItem.toolTip = worktreePath;
 			[items addObject:openWorktreeItem];
 		} else {
 			// checkout ref
-			NSString *checkoutTitle = [NSString stringWithFormat:NSLocalizedString(@"Checkout “%@”", @"Contextual Menu Item to check out the selected ref"), refName];
+			NSString *checkoutTitle = [NSString stringWithFormat:NSLocalizedString(@"Checkout '%@'", @"Contextual Menu Item to check out the selected ref"), refName];
 			[items addObject:[NSMenuItem pb_itemWithTitle:checkoutTitle action:@selector(checkout:) enabled:!isHead]];
 		}
 		[items addObject:copyItem];
@@ -1394,7 +1394,7 @@
 		}
 
 		// create branch
-		NSString *createBranchTitle = ref.isRemoteBranch ? [NSString stringWithFormat:NSLocalizedString(@"Create Branch tracking “%@”…", @"Contextual Menu Item to create a branch tracking the selected remote branch"), refName] : NSLocalizedString(@"Create Branch…", @"Contextual Menu Item to create a new branch at the selected ref");
+		NSString *createBranchTitle = ref.isRemoteBranch ? [NSString stringWithFormat:NSLocalizedString(@"Create Branch tracking '%@'…", @"Contextual Menu Item to create a branch tracking the selected remote branch"), refName] : NSLocalizedString(@"Create Branch…", @"Contextual Menu Item to create a new branch at the selected ref");
 		[items addObject:[NSMenuItem pb_itemWithTitle:createBranchTitle action:@selector(createBranch:) enabled:YES]];
 
 		// create tag
@@ -1406,22 +1406,22 @@
 		}
 
 		// Diff
-		NSString *diffTitle = [NSString stringWithFormat:NSLocalizedString(@"Diff with “%@”", @"Contextual Menu Item to view a diff between the selected ref and HEAD"), headRefName];
+		NSString *diffTitle = [NSString stringWithFormat:NSLocalizedString(@"Diff with '%@'", @"Contextual Menu Item to view a diff between the selected ref and HEAD"), headRefName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:diffTitle action:@selector(diffWithHEAD:) enabled:!isHead]];
 		[items addObject:[NSMenuItem separatorItem]];
 
 		// merge ref
-		NSString *mergeTitle = isOnHeadBranch ? NSLocalizedString(@"Merge", @"Inactive Contextual Menu Item for merging") : [NSString stringWithFormat:@"Merge %@ into %@", refName, headRefName];
+		NSString *mergeTitle = isOnHeadBranch ? NSLocalizedString(@"Merge", @"Inactive Contextual Menu Item for merging") : [NSString stringWithFormat:@"Merge '%@' into '%@'", refName, headRefName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:mergeTitle action:@selector(merge:) enabled:!isOnHeadBranch]];
 
 		// rebase
-		NSString *rebaseTitle = isOnHeadBranch ? NSLocalizedString(@"Rebase", @"Inactive Contextual Menu Item for rebasing") : [NSString stringWithFormat:NSLocalizedString(@"Rebase ”%@“ onto “%@”", @"Contextual Menu Item to rebase HEAD onto the selected ref"), headRefName, refName];
+		NSString *rebaseTitle = isOnHeadBranch ? NSLocalizedString(@"Rebase", @"Inactive Contextual Menu Item for rebasing") : [NSString stringWithFormat:NSLocalizedString(@"Rebase '%@' onto '%@'", @"Contextual Menu Item to rebase HEAD onto the selected ref"), headRefName, refName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:rebaseTitle action:@selector(rebaseHeadBranch:) enabled:!isOnHeadBranch]];
 
 		[items addObject:[NSMenuItem separatorItem]];
 
 		// reset
-		NSString *resetTitle = [NSString stringWithFormat:NSLocalizedString(@"Reset to “%@”", @"Contextual Menu Item to reset to the selected ref"), refName];
+		NSString *resetTitle = [NSString stringWithFormat:NSLocalizedString(@"Reset to '%@'", @"Contextual Menu Item to reset to the selected ref"), refName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:resetTitle action:@selector(resetSoft:) enabled:!isHead]];
 
 		[items addObject:[NSMenuItem separatorItem]];
@@ -1431,21 +1431,21 @@
 	}
 
 	// fetch
-	NSString *fetchTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Fetch “%@”", @"Contextual Menu Item to fetch the selected remote"), remoteName] : NSLocalizedString(@"Fetch", @"Inactive Contextual Menu Item for fetching");
+	NSString *fetchTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Fetch '%@'", @"Contextual Menu Item to fetch the selected remote"), remoteName] : NSLocalizedString(@"Fetch", @"Inactive Contextual Menu Item for fetching");
 	[items addObject:[NSMenuItem pb_itemWithTitle:fetchTitle action:@selector(fetchRemote:) enabled:hasRemote]];
 
 	// fetch and prune
-	NSString *fetchPruneTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Fetch “%@” and Prune", @"Contextual Menu Item to fetch the selected remote and prune deleted remote branches"), remoteName] : NSLocalizedString(@"Fetch and Prune", @"Inactive Contextual Menu Item for fetching with prune");
+	NSString *fetchPruneTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Fetch '%@' and Prune", @"Contextual Menu Item to fetch the selected remote and prune deleted remote branches"), remoteName] : NSLocalizedString(@"Fetch and Prune", @"Inactive Contextual Menu Item for fetching with prune");
 	[items addObject:[NSMenuItem pb_itemWithTitle:fetchPruneTitle action:@selector(fetchRemoteAndPrune:) enabled:hasRemote]];
 
 	// pull
-	NSString *pullTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Pull “%@” and Update “%@”", @"Contextual Menu Item to pull the remote and update the selected branch"), remoteName, headRefName] : NSLocalizedString(@"Pull", @"Inactive Contextual Menu Item for pulling");
+	NSString *pullTitle = hasRemote ? [NSString stringWithFormat:NSLocalizedString(@"Pull '%@' and Update '%@'", @"Contextual Menu Item to pull the remote and update the selected branch"), remoteName, headRefName] : NSLocalizedString(@"Pull", @"Inactive Contextual Menu Item for pulling");
 	[items addObject:[NSMenuItem pb_itemWithTitle:pullTitle action:@selector(pullRemote:) enabled:hasRemote]];
 
 	// push
 	if (isRemote || ref.isRemoteBranch) {
 		// push updates to remote
-		NSString *pushTitle = [NSString stringWithFormat:NSLocalizedString(@"Push Updates to “%@”", @"Contextual Menu Item to push updates of the selected ref to he named remote"), remoteName];
+		NSString *pushTitle = [NSString stringWithFormat:NSLocalizedString(@"Push Updates to '%@'", @"Contextual Menu Item to push updates of the selected ref to he named remote"), remoteName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:pushTitle action:@selector(pushUpdatesToRemote:) enabled:YES]];
 	} else if (isDetachedHead) {
 		[items addObject:[NSMenuItem pb_itemWithTitle:NSLocalizedString(@"Push", @"Inactive Contextual Menu Item for pushing") action:nil enabled:NO]];
@@ -1454,14 +1454,14 @@
 		BOOL hasDefaultRemote = NO;
 		if (!ref.isTag && hasRemote) {
 			hasDefaultRemote = YES;
-			NSString *pushTitle = [NSString stringWithFormat:NSLocalizedString(@"Push “%@” to “%@”", @"Contextual Menu Item to push a ref to a specific remote"), refName, remoteName];
+			NSString *pushTitle = [NSString stringWithFormat:NSLocalizedString(@"Push '%@' to '%@'", @"Contextual Menu Item to push a ref to a specific remote"), refName, remoteName];
 			[items addObject:[NSMenuItem pb_itemWithTitle:pushTitle action:@selector(pushDefaultRemoteForRef:) enabled:YES]];
 		}
 
 		// push to remotes submenu
 		NSArray *remoteNames = [self.repository remotes];
 		if ([remoteNames count] && !(hasDefaultRemote && ([remoteNames count] == 1))) {
-			NSString *pushToTitle = [NSString stringWithFormat:NSLocalizedString(@"Push “%@” to", @"Contextual Menu Submenu Item containing the remotes the selected ref can be pushed to"), refName];
+			NSString *pushToTitle = [NSString stringWithFormat:NSLocalizedString(@"Push '%@' to", @"Contextual Menu Submenu Item containing the remotes the selected ref can be pushed to"), refName];
 			NSMenuItem *pushToItem = [NSMenuItem pb_itemWithTitle:pushToTitle action:nil enabled:YES];
 			NSMenu *remotesMenu = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Remotes Menu", @"Menu listing the repository’s remotes")];
 			for (NSString *remote in remoteNames) {
@@ -1482,14 +1482,14 @@
 	if (isDeleteEnabled) {
 		NSString *deleteItemTitle = nil;
 		if (ref.isRemoteBranch) {
-			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Delete “%@” on “%@”…", @"Contextual Menu Item to delete the selected branch on its remote"), ref.remoteBranchName, remoteName];
+			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Delete '%@' on '%@'…", @"Contextual Menu Item to delete the selected branch on its remote"), ref.remoteBranchName, remoteName];
 		} else if (isRemote) {
-			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Delete “%@”…", @"Contextual Menu Item to delete a remote"), refName];
+			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Delete '%@'…", @"Contextual Menu Item to delete a remote"), refName];
 		} else {
-			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Remove “%@”…", @"Contextual Menu Item to remove a local ref (e.g. branch)"), refName];
+			deleteItemTitle = [NSString stringWithFormat:NSLocalizedString(@"Remove '%@'…", @"Contextual Menu Item to remove a local ref (e.g. branch)"), refName];
 		}
 		NSMenuItem *deleteItem = [NSMenuItem pb_itemWithTitle:deleteItemTitle action:@selector(deleteRef:) enabled:!worktreePath];
-		deleteItem.toolTip = worktreePath ? [NSString stringWithFormat:NSLocalizedString(@"Checked out in the worktree at %@", @"Contextual Menu Item tooltip for a branch that cannot be removed because a worktree holds it"), worktreePath] : nil;
+		deleteItem.toolTip = worktreePath ? [NSString stringWithFormat:NSLocalizedString(@"Checked out in the worktree at \"%@\"", @"Contextual Menu Item tooltip for a branch that cannot be removed because a worktree holds it"), worktreePath] : nil;
 		[items addObject:worktree ? [self removeMenuItemForWorktree:worktree] : deleteItem];
 	}
 
@@ -1516,7 +1516,7 @@
 	if (isSingleCommitSelection) {
 		NSString *subject = firstCommit.subject.length > 0 ? firstCommit.subject : NSLocalizedString(@"<empty message>", @"Placeholder shown in the Checkout Commit menu item for a commit with no subject");
 		NSString *truncatedSubject = [subject truncateToLength:43 mode:PBNSStringTruncateModeEnd indicator:@"..."];
-		NSString *checkoutCommitTitle = [NSString stringWithFormat:NSLocalizedString(@"Checkout Commit “%@”", @"Contextual Menu Item to check out the selected commit, %@ is the first part of its subject"), truncatedSubject];
+		NSString *checkoutCommitTitle = [NSString stringWithFormat:NSLocalizedString(@"Checkout Commit \"%@\"", @"Contextual Menu Item to check out the selected commit, %@ is the first part of its subject"), truncatedSubject];
 		[items addObject:[NSMenuItem pb_itemWithTitle:checkoutCommitTitle action:@selector(checkout:) enabled:YES]];
 		[items addObject:[NSMenuItem separatorItem]];
 
@@ -1530,20 +1530,20 @@
 	[items addObject:[NSMenuItem pb_itemWithTitle:NSLocalizedString(@"Copy Patch", @"Contextual Menu Item to copy the selected commits as patch(es)") action:@selector(copyPatch:) enabled:YES]];
 
 	if (isSingleCommitSelection) {
-		NSString *diffTitle = [NSString stringWithFormat:NSLocalizedString(@"Diff with “%@”", @"Contextual Menu Item to view a diff between the selected commit and HEAD"), headBranchName];
+		NSString *diffTitle = [NSString stringWithFormat:NSLocalizedString(@"Diff with '%@'", @"Contextual Menu Item to view a diff between the selected commit and HEAD"), headBranchName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:diffTitle action:@selector(diffWithHEAD:) enabled:!isHead]];
 		[items addObject:[NSMenuItem separatorItem]];
 
 		// merge commit
-		NSString *mergeTitle = isOnHeadBranch ? NSLocalizedString(@"Merge Commit", @"Inactive Contextual Menu Item for merging commits") : [NSString stringWithFormat:NSLocalizedString(@"Merge Commit into “%@”", @"Contextual Menu Item to merge the selected commit into HEAD"), headBranchName];
+		NSString *mergeTitle = isOnHeadBranch ? NSLocalizedString(@"Merge Commit", @"Inactive Contextual Menu Item for merging commits") : [NSString stringWithFormat:NSLocalizedString(@"Merge Commit into '%@'", @"Contextual Menu Item to merge the selected commit into HEAD"), headBranchName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:mergeTitle action:@selector(merge:) enabled:!isOnHeadBranch]];
 
 		// cherry pick
-		NSString *cherryPickTitle = isOnHeadBranch ? NSLocalizedString(@"Cherry Pick Commit", @"Inactive Contextual Menu Item for cherry-picking commits") : [NSString stringWithFormat:NSLocalizedString(@"Cherry Pick Commit to “%@”", @"Contextual Menu Item to cherry-pick the selected commit on top of HEAD"), headBranchName];
+		NSString *cherryPickTitle = isOnHeadBranch ? NSLocalizedString(@"Cherry Pick Commit", @"Inactive Contextual Menu Item for cherry-picking commits") : [NSString stringWithFormat:NSLocalizedString(@"Cherry Pick Commit to '%@'", @"Contextual Menu Item to cherry-pick the selected commit on top of HEAD"), headBranchName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:cherryPickTitle action:@selector(cherryPick:) enabled:!isOnHeadBranch]];
 
 		// rebase
-		NSString *rebaseTitle = isOnHeadBranch ? NSLocalizedString(@"Rebase Commit", @"Inactive Contextual Menu Item for rebasing onto commits") : [NSString stringWithFormat:NSLocalizedString(@"Rebase “%@” onto Commit", @"Contextual Menu Item to rebase the HEAD branch onto the selected commit"), headBranchName];
+		NSString *rebaseTitle = isOnHeadBranch ? NSLocalizedString(@"Rebase Commit", @"Inactive Contextual Menu Item for rebasing onto commits") : [NSString stringWithFormat:NSLocalizedString(@"Rebase '%@' onto Commit", @"Contextual Menu Item to rebase the HEAD branch onto the selected commit"), headBranchName];
 		[items addObject:[NSMenuItem pb_itemWithTitle:rebaseTitle action:@selector(rebaseHeadBranch:) enabled:!isOnHeadBranch]];
 
 		// reset

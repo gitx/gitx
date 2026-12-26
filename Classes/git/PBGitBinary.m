@@ -96,7 +96,7 @@ NSString *const PBGitBinaryVersionDidChangeNotification = @"PBGitBinaryVersionDi
 
 	alert.messageText = NSLocalizedString(@"Invalid git path", @"Error message for NSUserDefaults configured path to git binary that does not point to a git binary");
 	alert.informativeText = [NSString stringWithFormat:NSLocalizedString(
-														   @"The path „%@“, which is configured as a custom git path in the "
+														   @"The path \"%@\", which is configured as a custom git path in the "
 															"preferences window, is not a valid git v" MIN_GIT_VERSION " or higher binary. "
 															"Using the default search paths instead.",
 														   "Informative text for NSUserDefaults configured path to git binary that does not point to a git binary"),

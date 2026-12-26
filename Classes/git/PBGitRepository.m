@@ -81,7 +81,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	if (!_gtRepo) {
 		if (error) {
 			*error = [NSError pb_errorWithDescription:NSLocalizedString(@"Repository initialization failed", @"")
-										failureReason:[NSString stringWithFormat:NSLocalizedString(@"%@ does not appear to be a git repository.", @""), repositoryURL.path]
+										failureReason:[NSString stringWithFormat:NSLocalizedString(@"\"%@\" does not appear to be a git repository.", @""), repositoryURL.path]
 									  underlyingError:gtError];
 		}
 		return nil;
@@ -533,7 +533,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 			continue;
 
 		NSLog(@"Not repairing %@: %@ is the folder of the worktree at %@", worktree.path, path, other.path);
-		return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"%@ is already the folder of a worktree.", path], nil);
+		return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"\"%@\" is already the folder of a worktree.", path], nil);
 	}
 
 	if (![self changeWorktreesWithArguments:@[ @"repair", path ] failureTitle:@"Repair failed" error:error])
@@ -544,7 +544,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 			continue;
 
 		NSLog(@"git repair of %@ left the worktree at %@ where it was", path, worktree.path);
-		return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"%@ is not the folder of the worktree at %@.", path, worktree.path], nil);
+		return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"\"%@\" is not the folder of the worktree at \"%@\".", path, worktree.path], nil);
 	}
 
 	return YES;
@@ -574,7 +574,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 		return YES;
 
 	NSLog(@"git worktree repair left these links broken: %@", stillBroken);
-	return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"git could not reconnect %@.", [stillBroken componentsJoinedByString:@", "]], nil);
+	return PBReturnError(error, @"Repair failed", [NSString stringWithFormat:@"git could not reconnect \"%@\".", [stillBroken componentsJoinedByString:@"\", \""]], nil);
 }
 
 - (void)lazyReload
@@ -983,25 +983,25 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 
 	GTBranch *gtBranch = [self.gtRepo lookUpBranchWithName:branch.branchName type:GTBranchTypeLocal success:&success error:&gtError];
 	if (!success) {
-		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There was an error looking up the branch \"%@\"", @""), branch.shortName];
+		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There was an error looking up the branch '%@'", @""), branch.shortName];
 		PBReturnError(error, NSLocalizedString(@"Branch lookup failed", @""), failure, gtError);
 		return nil;
 	}
 	if (!gtBranch) {
-		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There doesn't seem to be a branch named \"%@\"", @""), branch.shortName];
+		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There doesn't seem to be a branch named '%@'", @""), branch.shortName];
 		PBReturnError(error, NSLocalizedString(@"Branch lookup failed", @""), failure, gtError);
 		return nil;
 	}
 
 	GTBranch *trackingBranch = [gtBranch trackingBranchWithError:&gtError success:&success];
 	if (!success) {
-		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There was an error finding the tracking branch of branch \"%@\"", @""), branch.shortName];
+		NSString *failure = [NSString stringWithFormat:NSLocalizedString(@"There was an error finding the tracking branch of branch '%@'", @""), branch.shortName];
 		PBReturnError(error, NSLocalizedString(@"Branch lookup failed", @""), failure, gtError);
 		return nil;
 	}
 	if (!trackingBranch) {
 		PBReturnErrorWithBuilder(error, ^{
-			NSString *info = [NSString stringWithFormat:@"There is no remote configured for branch \"%@\".", branch.shortName];
+			NSString *info = [NSString stringWithFormat:@"There is no remote configured for branch '%@'.", branch.shortName];
 			NSString *recovery = NSLocalizedString(@"Please select a branch from the popup menu, which has a corresponding remote tracking branch set up.\n\nYou can also use a contextual menu to choose a branch by right clicking on its label in the commit history list.", @"");
 
 			return [NSError pb_errorWithDescription:NSLocalizedString(@"No remote configured for branch", @"")
@@ -1135,7 +1135,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	BOOL success = [task launchTask:&taskError];
 	if (!success) {
 		NSString *desc = NSLocalizedString(@"Fetch failed", @"PBGitRepository - fetch error description");
-		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while fetching remote \"%@\".", @"PBGitRepostory - fetch error reason"), ref.remoteName];
+		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while fetching remote '%@'.", @"PBGitRepostory - fetch error reason"), ref.remoteName];
 		PBReturnError(error, desc, reason, taskError);
 	}
 
@@ -1169,7 +1169,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	BOOL success = [task launchTask:&taskError];
 	if (!success) {
 		NSString *desc = NSLocalizedString(@"Pull failed", @"PBGitRepository - pull error description");
-		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while pulling remote \"%@\" to \"%@\".", @"PBGitRepostory - pull error reason"), remoteName, branchRef.shortName];
+		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while pulling remote '%@' to '%@'.", @"PBGitRepostory - pull error reason"), remoteName, branchRef.shortName];
 		PBReturnError(error, desc, reason, taskError);
 	}
 
@@ -1225,14 +1225,16 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	[arguments addObject:remoteName];
 
 	NSString *branchName = nil;
+	NSString *pushedItem = nil;
 	if (!branchRef || branchRef.isRemote) {
-		branchName = @"all updates";
+		pushedItem = @"all updates";
 	} else if (branchRef.isTag) {
-		branchName = [NSString stringWithFormat:@"tag '%@'", [branchRef tagName]];
+		pushedItem = [NSString stringWithFormat:@"tag '%@'", [branchRef tagName]];
 		[arguments addObject:@"tag"];
 		[arguments addObject:[branchRef tagName]];
 	} else {
 		branchName = [branchRef shortName];
+		pushedItem = [NSString stringWithFormat:@"%@ '%@'", [branchRef refishType], branchName];
 		[arguments addObject:branchName];
 	}
 
@@ -1247,7 +1249,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	BOOL success = [task launchTask:&taskError];
 	if (!success) {
 		NSString *desc = NSLocalizedString(@"Push failed", @"PBGitRepository - push error description");
-		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while pushing %@ to \"%@\".", @"PBGitRepostory - push error reason"), branchName, remoteName];
+		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while pushing %@ to '%@'.", @"PBGitRepostory - push error reason"), pushedItem, remoteName];
 		PBReturnError(error, desc, reason, taskError);
 	}
 	dispatch_async(dispatch_get_main_queue(), ^{
@@ -1338,7 +1340,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	if (!output) {
 		NSString *title = @"Merge failed!";
 		NSString *headName = [[[self headRef] ref] shortName];
-		NSString *message = [NSString stringWithFormat:@"There was an error merging %@ into %@.", refName, headName];
+		NSString *message = [NSString stringWithFormat:@"There was an error merging '%@' into '%@'.", refName, headName];
 
 		return PBReturnError(error, title, message, gitError);
 	}
@@ -1484,7 +1486,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	NSString *output = [self outputOfTaskWithArguments:arguments error:&gitError];
 	if (!output) {
 		NSString *title = @"Delete remote failed!";
-		NSString *message = [NSString stringWithFormat:@"There was an error deleting the remote: %@\n\n", [ref remoteName]];
+		NSString *message = [NSString stringWithFormat:@"There was an error deleting the remote '%@'.\n\n", [ref remoteName]];
 		return PBReturnErrorWithUserInfo(error, title, message, @{NSUnderlyingErrorKey : gitError});
 	}
 
@@ -1519,7 +1521,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	BOOL success = [task launchTask:&taskError];
 	if (!success) {
 		NSString *desc = NSLocalizedString(@"Delete remote branch failed", @"PBGitRepository - delete remote branch error description");
-		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while deleting branch \"%@\" from remote \"%@\".", @"PBGitRepostory - delete remote branch error reason"), branchName, remoteName];
+		NSString *reason = [NSString stringWithFormat:NSLocalizedString(@"An error occurred while deleting branch '%@' from remote '%@'.", @"PBGitRepostory - delete remote branch error reason"), branchName, remoteName];
 		PBReturnError(error, desc, reason, taskError);
 	}
 
@@ -1574,8 +1576,8 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 
 	NSString *worktreePath = [self pathOfWorktreeHoldingRef:ref];
 	if (worktreePath) {
-		NSString *title = [NSString stringWithFormat:NSLocalizedString(@"Cannot remove “%@”", @"Delete refused because a worktree holds the ref - title"), ref.shortName];
-		NSString *message = [NSString stringWithFormat:NSLocalizedString(@"It is checked out in the worktree at %@, which would be left on a branch that no longer exists.", @"Delete refused because a worktree holds the ref - message"), worktreePath];
+		NSString *title = [NSString stringWithFormat:NSLocalizedString(@"Cannot remove '%@'", @"Delete refused because a worktree holds the ref - title"), ref.shortName];
+		NSString *message = [NSString stringWithFormat:NSLocalizedString(@"It is checked out in the worktree at \"%@\", which would be left on a branch that no longer exists.", @"Delete refused because a worktree holds the ref - message"), worktreePath];
 
 		return PBReturnError(error, title, message, nil);
 	}
@@ -1585,7 +1587,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	NSString *output = [self outputOfTaskWithArguments:arguments error:&gitError];
 	if (!output) {
 		NSString *title = @"Delete ref failed!";
-		NSString *message = [NSString stringWithFormat:@"There was an error deleting the ref: %@\n\n", [ref shortName]];
+		NSString *message = [NSString stringWithFormat:@"There was an error deleting the ref '%@'.\n\n", [ref shortName]];
 
 		return PBReturnErrorWithUserInfo(error, title, message, @{NSUnderlyingErrorKey : gitError});
 	}
@@ -1604,7 +1606,7 @@ NSString *const PBHookNameErrorKey = @"PBHookNameErrorKey";
 	BOOL success = [self launchTaskWithArguments:@[ @"update-ref", @"-mUpdate from GitX", ref.ref, newCommit.SHA ] error:&gitError];
 	if (!success) {
 		NSString *title = NSLocalizedString(@"Reference update failed", @"Reference update failure - error title");
-		NSString *message = NSLocalizedString(@"The reference %@ couldn't be update", @"Reference update failure - error message");
+		NSString *message = NSLocalizedString(@"The reference '%@' couldn't be update", @"Reference update failure - error message");
 		message = [NSString stringWithFormat:message, ref.shortName];
 
 		return PBReturnError(error, title, message, gitError);

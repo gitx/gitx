@@ -105,13 +105,13 @@
 		[menuItem setState:(contentController != _commitViewController) ? YES : NO];
 		return ![self.repository isBareRepository];
 	} else if (menuItem.action == @selector(fetchRemote:)) {
-		return [self validateMenuItem:menuItem remoteTitle:@"Fetch “%@”" plainTitle:@"Fetch"];
+		return [self validateMenuItem:menuItem remoteTitle:@"Fetch '%@'" plainTitle:@"Fetch"];
 	} else if (menuItem.action == @selector(fetchRemoteAndPrune:)) {
-		return [self validateMenuItem:menuItem remoteTitle:@"Fetch “%@” and Prune" plainTitle:@"Fetch and Prune"];
+		return [self validateMenuItem:menuItem remoteTitle:@"Fetch '%@' and Prune" plainTitle:@"Fetch and Prune"];
 	} else if (menuItem.action == @selector(pullRemote:)) {
-		return [self validateMenuItem:menuItem remoteTitle:@"Pull From “%@”" plainTitle:@"Pull"];
+		return [self validateMenuItem:menuItem remoteTitle:@"Pull From '%@'" plainTitle:@"Pull"];
 	} else if (menuItem.action == @selector(pullRebaseRemote:)) {
-		return [self validateMenuItem:menuItem remoteTitle:@"Pull From “%@” and Rebase" plainTitle:@"Pull and Rebase"];
+		return [self validateMenuItem:menuItem remoteTitle:@"Pull From '%@' and Rebase" plainTitle:@"Pull and Rebase"];
 	}
 
 	return YES;
@@ -314,9 +314,9 @@
 	if (ref == nil) {
 		desc = [NSString stringWithFormat:@"Fetching all remotes"];
 	} else if (ref.isRemote || ref.isRemoteBranch) {
-		desc = [NSString stringWithFormat:@"Fetching branches from remote %@", ref.remoteName];
+		desc = [NSString stringWithFormat:@"Fetching branches from remote '%@'", ref.remoteName];
 	} else {
-		desc = [NSString stringWithFormat:@"Fetching tracking branch for %@", ref.shortName];
+		desc = [NSString stringWithFormat:@"Fetching tracking branch for '%@'", ref.shortName];
 	}
 	if (forcePrune) {
 		desc = [desc stringByAppendingString:@", pruning deleted branches"];
@@ -345,11 +345,11 @@
 	if (!branchRef && !remoteRef) {
 		NSAssert(NO, @"Asked to pull no branch from no remote");
 	} else if (!branchRef) {
-		description = [NSString stringWithFormat:@"Pulling all tracking branches from %@", remoteRef.remoteName];
+		description = [NSString stringWithFormat:@"Pulling all tracking branches from '%@'", remoteRef.remoteName];
 	} else if (!remoteRef) {
-		description = [NSString stringWithFormat:@"Pulling default remote for branch %@", branchRef.shortName];
+		description = [NSString stringWithFormat:@"Pulling default remote for branch '%@'", branchRef.shortName];
 	} else {
-		description = [NSString stringWithFormat:@"Pulling branch %@ from remote %@", branchRef.shortName, remoteRef.remoteName];
+		description = [NSString stringWithFormat:@"Pulling branch '%@' from remote '%@'", branchRef.shortName, remoteRef.remoteName];
 	}
 
 	PBRemoteProgressSheet *progressSheet = [PBRemoteProgressSheet progressSheetWithTitle:@"Pulling remote…"
@@ -376,11 +376,11 @@
 
 	NSString *description = nil;
 	if (branchRef && remoteRef)
-		description = [NSString stringWithFormat:@"Push %@ '%@' to remote %@", branchRef.refishType, branchRef.shortName, remoteRef.remoteName];
+		description = [NSString stringWithFormat:@"Push %@ '%@' to remote '%@'", branchRef.refishType, branchRef.shortName, remoteRef.remoteName];
 	else if (branchRef)
 		description = [NSString stringWithFormat:@"Push %@ '%@' to default remote", branchRef.refishType, branchRef.shortName];
 	else
-		description = [NSString stringWithFormat:@"Push updates to remote %@", remoteRef.remoteName];
+		description = [NSString stringWithFormat:@"Push updates to remote '%@'", remoteRef.remoteName];
 
 	NSString *sdesc = [NSString stringWithFormat:@"p%@", [description substringFromIndex:1]];
 	NSAlert *alert = [[NSAlert alloc] init];
@@ -395,11 +395,11 @@
 					forAction:^{
 						NSString *description = nil;
 						if (branchRef && remoteRef)
-							description = [NSString stringWithFormat:@"Pushing %@ '%@' to remote %@", branchRef.refishType, branchRef.shortName, remoteRef.remoteName];
+							description = [NSString stringWithFormat:@"Pushing %@ '%@' to remote '%@'", branchRef.refishType, branchRef.shortName, remoteRef.remoteName];
 						else if (branchRef)
 							description = [NSString stringWithFormat:@"Pushing %@ '%@' to default remote", branchRef.refishType, branchRef.shortName];
 						else
-							description = [NSString stringWithFormat:@"Pushing updates to remote %@", remoteRef.remoteName];
+							description = [NSString stringWithFormat:@"Pushing updates to remote '%@'", remoteRef.remoteName];
 
 						PBRemoteProgressSheet *progressSheet = [PBRemoteProgressSheet progressSheetWithTitle:@"Pushing remote…"
 																								 description:description
@@ -429,7 +429,7 @@
 - (void)offerForcePushOfBranch:(PBGitRef *)branchRef toRemote:(PBGitRef *)remoteRef expectingRemoteSHA:(NSString *)expectedRemoteSHA
 {
 	NSAlert *alert = [[NSAlert alloc] init];
-	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Push of branch “%@” was rejected", @"Force push alert - message"), branchRef.shortName];
+	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Push of branch '%@' was rejected", @"Force push alert - message"), branchRef.shortName];
 	alert.informativeText = NSLocalizedString(@"The remote has commits this branch does not have. A force push replaces them, but only if the remote is still where GitX last saw it (git push --force-with-lease).", @"Force push alert - informative text");
 	[alert addButtonWithTitle:NSLocalizedString(@"Force Push (with Lease)", @"Force push alert - confirm button")];
 	[alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Force push alert - cancel and default button")];
@@ -471,8 +471,8 @@
 	NSString *remoteName = [ref remoteName];
 
 	NSAlert *alert = [[NSAlert alloc] init];
-	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Delete branch “%@” from remote “%@”?", @"Delete remote branch alert - message"), branchName, remoteName];
-	alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"This deletes the branch on remote “%@” for everyone using it. GitX cannot undo this.", @"Delete remote branch alert - informative text"), remoteName];
+	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Delete branch '%@' from remote '%@'?", @"Delete remote branch alert - message"), branchName, remoteName];
+	alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"This deletes the branch on remote '%@' for everyone using it. GitX cannot undo this.", @"Delete remote branch alert - informative text"), remoteName];
 	[alert addButtonWithTitle:NSLocalizedString(@"Delete", @"Delete remote branch alert - confirm button")];
 	[alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Delete remote branch alert - cancel and default button")];
 	[self makeCancelTheDefaultButtonForDestructiveAlert:alert];
@@ -482,7 +482,7 @@
 	[self confirmDialog:alert
 		suppressionIdentifier:nil
 					forAction:^{
-						NSString *description = [NSString stringWithFormat:@"Deleting branch '%@' from remote %@", branchName, remoteName];
+						NSString *description = [NSString stringWithFormat:@"Deleting branch '%@' from remote '%@'", branchName, remoteName];
 						PBRemoteProgressSheet *progressSheet = [PBRemoteProgressSheet progressSheetWithTitle:@"Deleting remote branch…"
 																								 description:description
 																							windowController:self];
@@ -603,7 +603,7 @@
 									   NSString *remoteName = addSheet.remoteName.stringValue;
 									   NSString *remoteURL = addSheet.remoteURL.stringValue;
 
-									   NSString *description = [NSString stringWithFormat:@"Adding remote \"%@\"", remoteName];
+									   NSString *description = [NSString stringWithFormat:@"Adding remote '%@'", remoteName];
 
 									   PBRemoteProgressSheet *progressSheet = [PBRemoteProgressSheet progressSheetWithTitle:@"Adding remote"
 																												description:description
@@ -819,8 +819,8 @@
 - (NSAlert *)alertForMissingFolderOfWorktree:(PBGitWorktree *)worktree gitVersion:(NSString *)version
 {
 	NSAlert *alert = [[NSAlert alloc] init];
-	alert.messageText = NSLocalizedString(@"The worktree’s folder is missing", @"Title of the sheet when a worktree's folder is not there");
-	alert.informativeText = worktree.isLocked ? [NSString stringWithFormat:NSLocalizedString(@"%@ is not there. The worktree is locked, which is how git is told a folder is on a disk that is not always connected: connect it and try again.", @"Explanation when a locked worktree's folder is not there"), worktree.path] : [NSString stringWithFormat:NSLocalizedString(@"%@ is not there. If it is on a disk that is not connected, connect it and try again. If it was deleted, Prune Worktrees… in the WORKTREES menu lets git forget it.", @"Explanation when a worktree's folder is not there"), worktree.path];
+	alert.messageText = NSLocalizedString(@"The worktree's folder is missing", @"Title of the sheet when a worktree's folder is not there");
+	alert.informativeText = worktree.isLocked ? [NSString stringWithFormat:NSLocalizedString(@"\"%@\" is not there. The worktree is locked, which is how git is told a folder is on a disk that is not always connected: connect it and try again.", @"Explanation when a locked worktree's folder is not there"), worktree.path] : [NSString stringWithFormat:NSLocalizedString(@"\"%@\" is not there. If it is on a disk that is not connected, connect it and try again. If it was deleted, Prune Worktrees… in the WORKTREES menu lets git forget it.", @"Explanation when a worktree's folder is not there"), worktree.path];
 	[alert addButtonWithTitle:NSLocalizedString(@"OK", @"OK")];
 
 	if ([PBGitBinary version:version isAtLeast:@PBGitWorktreeRepairVersion]) {
@@ -856,7 +856,7 @@
 	BOOL formerParentIsThere = [[NSFileManager defaultManager] fileExistsAtPath:formerParent];
 
 	NSOpenPanel *panel = [NSOpenPanel openPanel];
-	panel.message = [NSString stringWithFormat:NSLocalizedString(@"Choose the folder the worktree at %@ was moved to.", @"Message when choosing where a worktree's folder went"), worktree.path];
+	panel.message = [NSString stringWithFormat:NSLocalizedString(@"Choose the folder the worktree at \"%@\" was moved to.", @"Message when choosing where a worktree's folder went"), worktree.path];
 	panel.prompt = NSLocalizedString(@"Choose", @"Button that picks the folder a worktree was moved to");
 	panel.canChooseFiles = NO;
 	panel.canChooseDirectories = YES;
@@ -927,9 +927,9 @@
 	if (!canRepair)
 		explanation = [NSString stringWithFormat:NSLocalizedString(@"Reconnecting them needs git %@ or later, and GitX found git %@. Install a newer git, or choose one in Git Preferences…, then open this repository again.", @"Explanation on the broken worktree links sheet when git cannot repair them"), @PBGitWorktreeRepairVersion, version ?: @"?"];
 	else if (!canChooseStyle)
-		explanation = [NSString stringWithFormat:NSLocalizedString(@"GitX can reconnect them with “git worktree repair”, which writes the link of every worktree of this repository as an absolute path. Relative paths need git %@ or later, and GitX found git %@.", @"Explanation on the broken worktree links sheet when git can repair them only as absolute paths"), @PBGitWorktreeLinkStyleVersion, version];
+		explanation = [NSString stringWithFormat:NSLocalizedString(@"GitX can reconnect them with \"git worktree repair\", which writes the link of every worktree of this repository as an absolute path. Relative paths need git %@ or later, and GitX found git %@.", @"Explanation on the broken worktree links sheet when git can repair them only as absolute paths"), @PBGitWorktreeLinkStyleVersion, version];
 	else
-		explanation = NSLocalizedString(@"GitX can reconnect them with “git worktree repair”, which writes the link of every worktree of this repository in the style you choose.", @"Explanation on the broken worktree links sheet");
+		explanation = NSLocalizedString(@"GitX can reconnect them with \"git worktree repair\", which writes the link of every worktree of this repository in the style you choose.", @"Explanation on the broken worktree links sheet");
 
 	alert.informativeText = explanation;
 	alert.accessoryView = [PBGitWindowController listOfWorktrees:worktrees];
@@ -1040,7 +1040,7 @@
 	reasonField.frame = NSMakeRect(0, 0, 300, reasonField.intrinsicContentSize.height);
 
 	NSAlert *alert = [[NSAlert alloc] init];
-	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Lock the worktree at %@?", @"Title of the sheet that locks a worktree"), worktree.path];
+	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Lock the worktree at \"%@\"?", @"Title of the sheet that locks a worktree"), worktree.path];
 	alert.informativeText = NSLocalizedString(@"git will not prune, move or remove a locked worktree, and shows the reason to anyone who tries.", @"Explanation on the sheet that locks a worktree");
 	alert.accessoryView = reasonField;
 	[alert addButtonWithTitle:NSLocalizedString(@"Lock", @"Button that locks a worktree")];
@@ -1156,7 +1156,7 @@
 	PBGitRef *branch = (PBGitRef *)[self refishForSender:sender refishTypes:@[ kGitXBranchType ]];
 	if (!branch) return;
 
-	NSString *message = [NSString stringWithFormat:NSLocalizedString(@"Choose a folder for the worktree that checks out “%@”.", @"Message when choosing where to check a branch out in a new worktree"), branch.shortName];
+	NSString *message = [NSString stringWithFormat:NSLocalizedString(@"Choose a folder for the worktree that checks out '%@'.", @"Message when choosing where to check a branch out in a new worktree"), branch.shortName];
 	[self chooseFolderForWorktreeOnBranch:branch.shortName
 								  message:message
 									 then:^(NSString *path) {
@@ -1187,7 +1187,7 @@
 						  return;
 
 					  dispatch_async(dispatch_get_main_queue(), ^{
-						  NSString *message = [NSString stringWithFormat:NSLocalizedString(@"Choose a folder for the worktree on the new branch “%@”.", @"Message when choosing where a new worktree on a new branch goes"), name];
+						  NSString *message = [NSString stringWithFormat:NSLocalizedString(@"Choose a folder for the worktree on the new branch '%@'.", @"Message when choosing where a new worktree on a new branch goes"), name];
 						  [self chooseFolderForWorktreeOnBranch:name
 														message:message
 														   then:^(NSString *path) {
@@ -1205,8 +1205,8 @@
 	NSString *branchName = [worktree.branchRefName hasPrefix:@"refs/heads/"] ? [worktree.branchRefName substringFromIndex:[@"refs/heads/" length]] : nil;
 
 	NSAlert *alert = [[NSAlert alloc] init];
-	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Remove the worktree at %@?", @"Title of the sheet that removes a worktree"), worktree.path];
-	alert.informativeText = branchName ? [NSString stringWithFormat:NSLocalizedString(@"Its folder is deleted. The branch “%@” is kept.", @"Explanation on the sheet that removes a worktree on a branch"), branchName] : NSLocalizedString(@"Its folder is deleted.", @"Explanation on the sheet that removes a worktree with no branch");
+	alert.messageText = [NSString stringWithFormat:NSLocalizedString(@"Remove the worktree at \"%@\"?", @"Title of the sheet that removes a worktree"), worktree.path];
+	alert.informativeText = branchName ? [NSString stringWithFormat:NSLocalizedString(@"Its folder is deleted. The branch '%@' is kept.", @"Explanation on the sheet that removes a worktree on a branch"), branchName] : NSLocalizedString(@"Its folder is deleted.", @"Explanation on the sheet that removes a worktree with no branch");
 	[alert addButtonWithTitle:NSLocalizedString(@"Remove", @"Button that removes a worktree")].hasDestructiveAction = YES;
 	[alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel")];
 
@@ -1382,7 +1382,7 @@
 
 	NSAlert *alert = [NSAlert new];
 	alert.messageText = NSLocalizedString(@"Dropping stash", @"Stash drop alert - title");
-	alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"You're about to drop stash %@.", @"Stash drop alert - message"), [refish shortName]];
+	alert.informativeText = [NSString stringWithFormat:NSLocalizedString(@"You're about to drop stash '%@'.", @"Stash drop alert - message"), [refish shortName]];
 	[alert addButtonWithTitle:NSLocalizedString(@"Drop", @"Stash drop alert - default button")];
 	[alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Stash drop alert - cancel button")];
 
