@@ -251,6 +251,13 @@
 	XCTAssertFalse([PBTerminalUtil isVersion:nil supportedForHandler:@"com.mitchellh.ghostty"]);
 }
 
+// Ghostty nightly builds report a committing hash instead of a release number.
+- (void)testGhosttyNightlyCommitHashesAreAccepted
+{
+	XCTAssertTrue([PBTerminalUtil isVersion:@"0a1b2c3" supportedForHandler:@"com.mitchellh.ghostty"]);
+	XCTAssertTrue([PBTerminalUtil isVersion:@"deadbeef" supportedForHandler:@"com.mitchellh.ghostty"]);
+}
+
 - (void)testHandlersWithoutAMinimumVersionAcceptAnyInstalledBuild
 {
 	XCTAssertTrue([PBTerminalUtil isVersion:@"1.0" supportedForHandler:@"com.apple.Terminal"]);

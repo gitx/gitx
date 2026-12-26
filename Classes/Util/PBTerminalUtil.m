@@ -85,12 +85,25 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 
 + (BOOL)isVersion:(NSString *)version supportedForHandler:(NSString *)bundleIdentifier
 {
+	NSString *minimumVersion = [self minimumVersionForHandler:bundleIdentifier];
+	if (!minimumVersion) {
+		return YES;
+	}
+
 	if (!version) {
 		return NO;
 	}
 
-	NSString *minimumVersion = [self minimumVersionForHandler:bundleIdentifier];
-	if (!minimumVersion) {
+	// Ghostty nightly builds use a short commit hash for
+	// CFBundleShortVersionString rather than a dotted release version.
+	static NSRegularExpression *numericVersionPattern;
+	static dispatch_once_t onceToken;
+	dispatch_once(&onceToken, ^{
+		numericVersionPattern = [NSRegularExpression regularExpressionWithPattern:@"^[0-9]+(?:\\.[0-9]+)+$"
+																		  options:0
+																			error:nil];
+	});
+	if ([numericVersionPattern firstMatchInString:version options:0 range:NSMakeRange(0, version.length)] == nil) {
 		return YES;
 	}
 
