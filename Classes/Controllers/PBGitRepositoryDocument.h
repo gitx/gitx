@@ -20,6 +20,8 @@ extern NSString *PBGitRepositoryDocumentType;
 
 
 // Scripting Bridge
++ (NSArray<NSString *> *)openOptionsFromAppleEvent:(NSAppleEventDescriptor *)event;
+- (void)handleGitXScriptingArguments:(NSArray *)arguments;
 - (void)findInModeScriptCommand:(NSScriptCommand *)command;
 
 - (IBAction)showCommitView:(id)sender;

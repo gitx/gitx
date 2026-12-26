@@ -8,12 +8,7 @@
 #import "PBGitRepository.h"
 #import "PBGitHistoryList.h"
 #import "PBGitRevSpecifier.h"
-
-// The arguments of the gitx command line tool arrive by Apple Event, so the
-// test hands them to the method that event ends in.
-@interface PBGitRepositoryDocument (ScriptingArgumentsTesting)
-- (void)handleGitXScriptingArguments:(NSArray *)arguments;
-@end
+#import "GitXScriptingConstants.h"
 
 @interface PBGitRepositoryDocumentArgumentsTests : XCTestCase
 @property (nonatomic, strong) PBGitRepositoryDocument *document;
@@ -155,6 +150,42 @@
 
 	XCTAssertEqual(self.document.repository.currentBranchFilter, kGitXLocalRemoteBranchesFilter);
 	XCTAssertEqualObjects(self.document.repository.currentBranch, before);
+}
+
+- (NSAppleEventDescriptor *)openEventWithOptions:(NSAppleEventDescriptor *)options
+{
+	NSAppleEventDescriptor *event = [NSAppleEventDescriptor appleEventWithEventClass:kCoreEventClass
+																			 eventID:kAEOpenDocuments
+																	targetDescriptor:nil
+																			returnID:kAutoGenerateReturnID
+																	   transactionID:kAnyTransactionID];
+	if (options)
+		[event setParamDescriptor:options forKeyword:kGitXAEKeyOpenOptions];
+	return event;
+}
+
+// The first open event after a launch never becomes a script command, so the
+// options are read from the event itself.
+- (void)testTheOptionsAreReadFromTheOpenEvent
+{
+	NSAppleEventDescriptor *options = [NSAppleEventDescriptor listDescriptor];
+	[options insertDescriptor:[NSAppleEventDescriptor descriptorWithString:@"--all"] atIndex:1];
+	[options insertDescriptor:[NSAppleEventDescriptor descriptorWithString:@"branch_two"] atIndex:2];
+
+	XCTAssertEqualObjects([PBGitRepositoryDocument openOptionsFromAppleEvent:[self openEventWithOptions:options]], (@[ @"--all", @"branch_two" ]));
+}
+
+- (void)testASingleOptionNeedsNoList
+{
+	NSAppleEventDescriptor *option = [NSAppleEventDescriptor descriptorWithString:@"--commit"];
+
+	XCTAssertEqualObjects([PBGitRepositoryDocument openOptionsFromAppleEvent:[self openEventWithOptions:option]], @[ @"--commit" ]);
+}
+
+- (void)testAnOpenEventWithoutOptionsHasNone
+{
+	XCTAssertEqual([PBGitRepositoryDocument openOptionsFromAppleEvent:[self openEventWithOptions:nil]].count, 0);
+	XCTAssertEqual([PBGitRepositoryDocument openOptionsFromAppleEvent:nil].count, 0);
 }
 
 @end
