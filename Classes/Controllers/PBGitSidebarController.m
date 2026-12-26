@@ -48,6 +48,7 @@
 - (void)reloadPreservingSelection;
 - (void)updateActionMenu;
 - (void)updateRemoteControls;
+- (void)showHistoryOfItem:(PBSourceViewItem *)item;
 @end
 
 @implementation PBGitSidebarController
@@ -252,8 +253,16 @@
 		[self updateActionMenu];
 		[self updateRemoteControls];
 	} else {
-		[self.windowController.historyViewController selectCurrentBranchTip];
+		[self showHistoryOfItem:item];
 	}
+}
+
+- (void)showHistoryOfItem:(PBSourceViewItem *)item
+{
+	if (![self.repository.currentBranch isEqual:[item revSpecifier]])
+		self.repository.currentBranch = [item revSpecifier];
+
+	[self.windowController.historyViewController selectCurrentBranchTip];
 }
 
 - (PBSourceViewItem *)itemForRev:(PBGitRevSpecifier *)rev
@@ -371,10 +380,7 @@
 	if (![item revSpecifier])
 		return;
 
-	if (![self.repository.currentBranch isEqual:[item revSpecifier]])
-		self.repository.currentBranch = [item revSpecifier];
-
-	[self.windowController.historyViewController selectCurrentBranchTip];
+	[self showHistoryOfItem:item];
 }
 
 - (void)doubleClicked:(id)object

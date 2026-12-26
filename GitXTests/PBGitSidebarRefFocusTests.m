@@ -281,6 +281,15 @@
 	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
 }
 
+- (void)testClickingAHighlightedLabelUnderTheAllFilterFocusesIt
+{
+	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
+	[self clickLabelInCommitList:@"refs/tags/lightweight"];
+	self.repository.currentBranchFilter = kGitXAllBranchesFilter;
+
+	[self assertClickingLabelFocuses:@"refs/tags/lightweight"];
+}
+
 - (void)testClickingTheFocusedRefInTheSidebarShowsItsHistory
 {
 	self.repository.currentBranchFilter = kGitXSelectedBranchFilter;
