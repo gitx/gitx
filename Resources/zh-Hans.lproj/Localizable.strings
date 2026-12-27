@@ -12,7 +12,7 @@
 "Checkout files" = "检出这些文件";
 "Cherry Pick Commit" = "拣选提交";
 "Cherry Pick Commit to '%@'" = "将提交拣选到“%@”";
-"Clear Recent Searches" = "清除最近的搜索";
+"Clear Recent Searches" = "清除最近搜索";
 "Commit (pickaxe regex)" = "提交（pickaxe 正则表达式）";
 "Commit (pickaxe)" = "提交（pickaxe）";
 "Copy Patch" = "拷贝补丁";
@@ -27,12 +27,12 @@
 "Diff file with '%@'" = "与“%@”比较此文件的差异";
 "Diff files with '%@'" = "与“%@”比较这些文件的差异";
 "Diff with '%@'" = "与“%@”比较差异";
-"Discard" = "丢弃";
-"Discard changes to  %i Files" = "丢弃 %i 个文件的更改";
-"Discard changes to %i Files…" = "丢弃 %i 个文件的更改…";
-"Discard changes to '%@'" = "丢弃“%@”的更改";
-"Discard changes to '%@'…" = "丢弃“%@”的更改…";
-"Discard…" = "丢弃…";
+"Discard" = "放弃";
+"Discard changes to  %i Files" = "放弃 %i 个文件的更改";
+"Discard changes to %i Files…" = "放弃 %i 个文件的更改…";
+"Discard changes to '%@'" = "放弃“%@”的更改";
+"Discard changes to '%@'…" = "放弃“%@”的更改…";
+"Discard…" = "放弃…";
 "Drop '%@'" = "丢弃“%@”";
 "Every worktree still has its folder" = "每个工作树仍保留其文件夹";
 "Fetch" = "获取";
@@ -54,7 +54,7 @@
 "Move %i Files to Trash" = "将 %i 个文件移到废纸篓";
 "Move '%@' to Trash" = "将“%@”移到废纸篓";
 "Move to Trash" = "移到废纸篓";
-"No Recent Searches" = "无最近的搜索";
+"No Recent Searches" = "无最近搜索";
 "Not found" = "未找到";
 "Open" = "打开";
 "Open %i Files" = "打开 %i 个文件";
