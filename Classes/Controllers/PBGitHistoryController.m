@@ -976,16 +976,16 @@
 	return [[commit refs] objectAtIndex:index];
 }
 
-// Clicking a branch label is a statement about which branch you are looking at,
-// so let the sidebar follow it. Clicking anywhere else on the row leaves the
+// Clicking a branch or tag label is a statement about which ref you are looking
+// at, so let the sidebar follow it. Clicking anywhere else on the row leaves the
 // sidebar alone.
 - (void)didClickCommitList:(id)sender
 {
 	PBGitRef *ref = [self clickedRefInCommitList];
-	if (!(ref.isBranch || ref.isRemoteBranch))
+	if (!(ref.isBranch || ref.isRemoteBranch || ref.isTag))
 		return;
 
-	[self.windowController.sidebarViewController selectBranchForRef:ref];
+	[self.windowController.sidebarViewController selectAndRevealRef:ref];
 }
 
 - (void)didDoubleClickCommitList:(id)sender
