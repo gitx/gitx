@@ -10,6 +10,7 @@
 
 extern NSString *const PBTerminalHandlerTerminal;
 extern NSString *const PBTerminalHandleriTerm2;
+extern NSString *const PBTerminalHandlerGhostty;
 
 /*
  * Where GitX should put the session it is about to open.
@@ -44,6 +45,18 @@ typedef NS_ENUM(NSInteger, PBTerminalSessionPlan) {
  * Whether the handler is installed on this machine.
  */
 + (BOOL)isHandlerInstalled:(NSString *)bundleIdentifier;
+
+/*
+ * Whether the handler is installed and new enough for the scripting interface
+ * GitX uses.
+ */
++ (BOOL)isHandlerUsable:(NSString *)bundleIdentifier;
+
+/*
+ * Why a supported handler cannot be used, or nil when it can. Suitable for a
+ * tooltip in the preferences popup.
+ */
++ (nullable NSString *)unavailableReasonForHandler:(NSString *)bundleIdentifier;
 
 /*
  * The handler to use for a stored preference, falling back to Terminal for
