@@ -80,7 +80,7 @@
 "Rebase '%@' onto '%@'" = "将“%@”变基到“%@”";
 "Rebase '%@' onto Commit" = "将“%@”变基到此提交";
 "Rebase Commit" = "变基提交";
-"Recent Searches" = "最近的搜索";
+"Recent Searches" = "最近搜索";
 "Remotes Menu" = "远程仓库菜单";
 "Remove '%@'…" = "移除“%@”…";
 "Remove Worktree…" = "移除工作树…";

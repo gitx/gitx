@@ -1,0 +1,387 @@
+
+/* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
+"29.title" = "MainMenu";
+
+/* Class = "NSMenuItem"; title = "GitX"; ObjectID = "56"; */
+"56.title" = "GitX";
+
+/* Class = "NSMenu"; title = "GitX"; ObjectID = "57"; */
+"57.title" = "GitX";
+
+/* Class = "NSMenuItem"; title = "关于 GitX"; ObjectID = "58"; */
+"58.title" = "关于 GitX";
+
+/* Class = "NSMenuItem"; title = "打开…"; ObjectID = "72"; */
+"72.title" = "打开…";
+
+/* Class = "NSMenuItem"; title = "关闭"; ObjectID = "73"; */
+"73.title" = "关闭";
+
+/* Class = "NSMenuItem"; title = "页面设置…"; ObjectID = "77"; */
+"77.title" = "页面设置…";
+
+/* Class = "NSMenuItem"; title = "打印…"; ObjectID = "78"; */
+"78.title" = "打印…";
+
+/* Class = "NSMenu"; title = "文件"; ObjectID = "81"; */
+"81.title" = "文件";
+
+/* Class = "NSMenuItem"; title = "新建…"; ObjectID = "82"; */
+"82.title" = "新建…";
+
+/* Class = "NSMenuItem"; title = "文件"; ObjectID = "83"; */
+"83.title" = "文件";
+
+/* Class = "NSMenuItem"; title = "帮助"; ObjectID = "103"; */
+"103.title" = "帮助";
+
+/* Class = "NSMenu"; title = "帮助"; ObjectID = "106"; */
+"106.title" = "帮助";
+
+/* Class = "NSMenuItem"; title = "GitX 帮助"; ObjectID = "111"; */
+"111.title" = "GitX 帮助";
+
+/* Class = "NSMenuItem"; title = "打开最近使用"; ObjectID = "124"; */
+"124.title" = "打开最近使用";
+
+/* Class = "NSMenu"; title = "打开最近使用"; ObjectID = "125"; */
+"125.title" = "打开最近使用";
+
+/* Class = "NSMenuItem"; title = "清除菜单"; ObjectID = "126"; */
+"126.title" = "清除菜单";
+
+/* Class = "NSMenuItem"; title = "偏好设置…"; ObjectID = "129"; */
+"129.title" = "偏好设置…";
+
+/* Class = "NSMenu"; title = "服务"; ObjectID = "130"; */
+"130.title" = "服务";
+
+/* Class = "NSMenuItem"; title = "服务"; ObjectID = "131"; */
+"131.title" = "服务";
+
+/* Class = "NSMenuItem"; title = "隐藏 GitX"; ObjectID = "134"; */
+"134.title" = "隐藏 GitX";
+
+/* Class = "NSMenuItem"; title = "退出 GitX"; ObjectID = "136"; */
+"136.title" = "退出 GitX";
+
+/* Class = "NSMenuItem"; title = "隐藏其他"; ObjectID = "145"; */
+"145.title" = "隐藏其他";
+
+/* Class = "NSMenuItem"; title = "全部显示"; ObjectID = "150"; */
+"150.title" = "全部显示";
+
+/* Class = "NSMenuItem"; title = "查找…"; ObjectID = "154"; */
+"154.title" = "查找…";
+
+/* Class = "NSMenuItem"; title = "跳到所选内容"; ObjectID = "155"; */
+"155.title" = "跳到所选内容";
+
+/* Class = "NSMenuItem"; title = "拷贝"; ObjectID = "157"; */
+"157.title" = "拷贝";
+
+/* Class = "NSMenuItem"; title = "撤销"; ObjectID = "158"; */
+"158.title" = "撤销";
+
+/* Class = "NSMenu"; title = "查找"; ObjectID = "159"; */
+"159.title" = "查找";
+
+/* Class = "NSMenuItem"; title = "剪切"; ObjectID = "160"; */
+"160.title" = "剪切";
+
+/* Class = "NSMenuItem"; title = "用所选内容查找"; ObjectID = "161"; */
+"161.title" = "用所选内容查找";
+
+/* Class = "NSMenuItem"; title = "查找上一个"; ObjectID = "162"; */
+"162.title" = "查找上一个";
+
+/* Class = "NSMenuItem"; title = "编辑"; ObjectID = "163"; */
+"163.title" = "编辑";
+
+/* Class = "NSMenuItem"; title = "删除"; ObjectID = "164"; */
+"164.title" = "删除";
+
+/* Class = "NSMenuItem"; title = "查找下一个"; ObjectID = "167"; */
+"167.title" = "查找下一个";
+
+/* Class = "NSMenuItem"; title = "查找"; ObjectID = "168"; */
+"168.title" = "查找";
+
+/* Class = "NSMenu"; title = "编辑"; ObjectID = "169"; */
+"169.title" = "编辑";
+
+/* Class = "NSMenuItem"; title = "粘贴"; ObjectID = "171"; */
+"171.title" = "粘贴";
+
+/* Class = "NSMenuItem"; title = "全选"; ObjectID = "172"; */
+"172.title" = "全选";
+
+/* Class = "NSMenuItem"; title = "重做"; ObjectID = "173"; */
+"173.title" = "重做";
+
+/* Class = "NSMenuItem"; title = "语音"; ObjectID = "224"; */
+"224.title" = "语音";
+
+/* Class = "NSMenu"; title = "语音"; ObjectID = "225"; */
+"225.title" = "语音";
+
+/* Class = "NSMenuItem"; title = "开始朗读"; ObjectID = "227"; */
+"227.title" = "开始朗读";
+
+/* Class = "NSMenuItem"; title = "停止朗读"; ObjectID = "228"; */
+"228.title" = "停止朗读";
+
+/* Class = "NSMenuItem"; title = "窗口"; ObjectID = "241"; */
+"241.title" = "窗口";
+
+/* Class = "NSMenu"; title = "窗口"; ObjectID = "242"; */
+"242.title" = "窗口";
+
+/* Class = "NSMenuItem"; title = "缩放"; ObjectID = "244"; */
+"244.title" = "缩放";
+
+/* Class = "NSMenuItem"; title = "前置全部窗口"; ObjectID = "245"; */
+"245.title" = "前置全部窗口";
+
+/* Class = "NSMenuItem"; title = "最小化"; ObjectID = "246"; */
+"246.title" = "最小化";
+
+/* Class = "NSMenuItem"; title = "显示"; ObjectID = "338"; */
+"338.title" = "显示";
+
+/* Class = "NSMenu"; title = "显示"; ObjectID = "339"; */
+"339.title" = "显示";
+
+/* Class = "NSMenuItem"; title = "自定义工具栏…"; ObjectID = "340"; */
+"340.title" = "自定义工具栏…";
+
+/* Class = "NSMenuItem"; title = "显示工具栏"; ObjectID = "341"; */
+"341.title" = "显示工具栏";
+
+/* Class = "NSMenuItem"; title = "详细信息视图"; ObjectID = "848"; */
+"848.title" = "详细信息视图";
+
+/* Class = "NSMenuItem"; title = "树状视图"; ObjectID = "852"; */
+"852.title" = "树状视图";
+
+/* Class = "NSMenuItem"; title = "启用终端命令…"; ObjectID = "909"; */
+"909.title" = "启用终端命令…";
+
+/* Class = "NSMenuItem"; title = "刷新"; ObjectID = "915"; */
+"915.title" = "刷新";
+
+/* Class = "NSMenuItem"; title = "检查更新…"; ObjectID = "919"; */
+"919.title" = "检查更新…";
+
+/* Class = "NSMenuItem"; title = "历史"; ObjectID = "927"; */
+"927.title" = "历史";
+
+/* Class = "NSMenuItem"; title = "提交"; ObjectID = "928"; */
+"928.title" = "提交";
+
+/* Class = "NSMenuItem"; title = "仓库"; ObjectID = "936"; */
+"936.title" = "仓库";
+
+/* Class = "NSMenu"; title = "仓库"; ObjectID = "937"; */
+"937.title" = "仓库";
+
+/* Class = "NSMenuItem"; title = "创建分支…"; ObjectID = "938"; */
+"938.title" = "创建分支…";
+
+/* Class = "NSMenuItem"; title = "在终端中打开"; ObjectID = "942"; */
+"942.title" = "在终端中打开";
+
+/* Class = "NSMenuItem"; title = "在访达中显示"; ObjectID = "947"; */
+"947.title" = "在访达中显示";
+
+/* Class = "NSMenuItem"; title = "创建标签…"; ObjectID = "949"; */
+"949.title" = "创建标签…";
+
+/* Class = "NSMenuItem"; title = "添加远程仓库…"; ObjectID = "951"; */
+"951.title" = "添加远程仓库…";
+
+/* Class = "NSMenuItem"; title = "克隆到…"; ObjectID = "954"; */
+"954.title" = "克隆到…";
+
+/* Class = "NSMenuItem"; title = "克隆…"; ObjectID = "956"; */
+"956.title" = "克隆…";
+
+/* Class = "NSMenuItem"; title = "报告问题"; ObjectID = "969"; */
+"969.title" = "报告问题";
+
+/* Class = "NSMenuItem"; title = "讨论 GitX"; ObjectID = "972"; */
+"972.title" = "讨论 GitX";
+
+/* Class = "NSMenuItem"; title = "最新更改"; ObjectID = "974"; */
+"974.title" = "最新更改";
+
+/* Class = "NSMenuItem"; title = "补丁"; ObjectID = "1Lm-2I-i9S"; */
+"1Lm-2I-i9S.title" = "补丁";
+
+/* Class = "NSMenuItem"; title = "拷贝为"; ObjectID = "2CQ-ZD-RrO"; */
+"2CQ-ZD-RrO.title" = "拷贝为";
+
+/* Class = "NSMenuItem"; title = "贮藏更改"; ObjectID = "2gL-ib-nL8"; */
+"2gL-ib-nL8.title" = "贮藏更改";
+
+/* Class = "NSMenuItem"; title = "从默认远程仓库拉取并变基"; ObjectID = "3yY-A6-tCH"; */
+"3yY-A6-tCH.title" = "从默认远程仓库拉取并变基";
+
+/* Class = "NSMenuItem"; title = "Git 偏好设置…"; ObjectID = "6C1-Gp-Prf"; */
+"6C1-Gp-Prf.title" = "Git 偏好设置…";
+
+/* Class = "NSMenuItem"; title = "提交"; ObjectID = "6Eq-je-Hbg"; */
+"6Eq-je-Hbg.title" = "提交";
+
+/* Class = "NSMenuItem"; title = "智能链接"; ObjectID = "6xr-f1-tZa"; */
+"6xr-f1-tZa.title" = "智能链接";
+
+/* Class = "NSMenuItem"; title = "强制提交"; ObjectID = "7jt-v0-QYq"; */
+"7jt-v0-QYq.title" = "强制提交";
+
+/* Class = "NSMenu"; title = "暂存"; ObjectID = "9hl-o6-08g"; */
+"9hl-o6-08g.title" = "暂存";
+
+/* Class = "NSMenuItem"; title = "替换"; ObjectID = "Aee-X0-KXr"; */
+"Aee-X0-KXr.title" = "替换";
+
+/* Class = "NSMenuItem"; title = "深色"; ObjectID = "Apr-dk-itm"; */
+"Apr-dk-itm.title" = "深色";
+
+/* Class = "NSMenuItem"; title = "浅色"; ObjectID = "Apr-lt-itm"; */
+"Apr-lt-itm.title" = "浅色";
+
+/* Class = "NSMenuItem"; title = "外观"; ObjectID = "Apr-mn-itm"; */
+"Apr-mn-itm.title" = "外观";
+
+/* Class = "NSMenu"; title = "外观"; ObjectID = "Apr-mn-sub"; */
+"Apr-mn-sub.title" = "外观";
+
+/* Class = "NSMenuItem"; title = "跟随系统"; ObjectID = "Apr-sy-itm"; */
+"Apr-sy-itm.title" = "跟随系统";
+
+/* Class = "NSMenu"; title = "替换"; ObjectID = "Aw9-M7-xjt"; */
+"Aw9-M7-xjt.title" = "替换";
+
+/* Class = "NSMenuItem"; title = "智能拷贝/粘贴"; ObjectID = "Blu-z3-ZJ7"; */
+"Blu-z3-ZJ7.title" = "智能拷贝/粘贴";
+
+/* Class = "NSMenu"; title = "转换"; ObjectID = "CGj-U7-X6X"; */
+"CGj-U7-X6X.title" = "转换";
+
+/* Class = "NSMenu"; title = "拼写"; ObjectID = "CIU-Re-a37"; */
+"CIU-Re-a37.title" = "拼写";
+
+/* Class = "NSMenuItem"; title = "放弃更改"; ObjectID = "IVV-3d-PrA"; */
+"IVV-3d-PrA.title" = "放弃更改";
+
+/* Class = "NSMenuItem"; title = "移到废纸篓"; ObjectID = "KcT-Go-9If"; */
+"KcT-Go-9If.title" = "移到废纸篓";
+
+/* Class = "NSMenuItem"; title = "签署"; ObjectID = "Kf0-IT-iDP"; */
+"Kf0-IT-iDP.title" = "签署";
+
+/* Class = "NSMenuItem"; title = "取消暂存更改"; ObjectID = "L5a-nu-g7s"; */
+"L5a-nu-g7s.title" = "取消暂存更改";
+
+/* Class = "NSMenuItem"; title = "准备提交信息"; ObjectID = "LE6-ZD-UdB"; */
+"LE6-ZD-UdB.title" = "准备提交信息";
+
+/* Class = "NSMenuItem"; title = "变为大写"; ObjectID = "MpM-gC-kEx"; */
+"MpM-gC-kEx.title" = "变为大写";
+
+/* Class = "NSMenuItem"; title = "获取全部"; ObjectID = "OAK-L4-wE7"; */
+"OAK-L4-wE7.title" = "获取全部";
+
+/* Class = "NSMenuItem"; title = "获取并清理"; ObjectID = "Pr1-Fe-tch"; */
+"Pr1-Fe-tch.title" = "获取并清理";
+
+/* Class = "NSMenuItem"; title = "获取全部并清理"; ObjectID = "Pr3-Fe-tch"; */
+"Pr3-Fe-tch.title" = "获取全部并清理";
+
+/* Class = "NSMenu"; title = "拷贝为"; ObjectID = "RnK-23-C6S"; */
+"RnK-23-C6S.title" = "拷贝为";
+
+/* Class = "NSMenuItem"; title = "修改提交"; ObjectID = "W5p-JV-xeS"; */
+"W5p-JV-xeS.title" = "修改提交";
+
+/* Class = "NSMenuItem"; title = "转换"; ObjectID = "X4A-CZ-f6O"; */
+"X4A-CZ-f6O.title" = "转换";
+
+/* Class = "NSMenuItem"; title = "短 SHA"; ObjectID = "Z5d-Br-R3f"; */
+"Z5d-Br-R3f.title" = "短 SHA";
+
+/* Class = "NSMenuItem"; title = "立即检查文稿"; ObjectID = "Z6O-st-6YK"; */
+"Z6O-st-6YK.title" = "立即检查文稿";
+
+/* Class = "NSMenuItem"; title = "暂存"; ObjectID = "ZlE-C1-FcX"; */
+"ZlE-C1-FcX.title" = "暂存";
+
+/* Class = "NSMenuItem"; title = "暂存更改"; ObjectID = "det-Cq-XRQ"; */
+"det-Cq-XRQ.title" = "暂存更改";
+
+/* Class = "NSMenuItem"; title = "拼写和语法"; ObjectID = "g5R-gj-e6g"; */
+"g5R-gj-e6g.title" = "拼写和语法";
+
+/* Class = "NSMenuItem"; title = "完整 SHA"; ObjectID = "ga6-fl-0Fb"; */
+"ga6-fl-0Fb.title" = "完整 SHA";
+
+/* Class = "NSMenuItem"; title = "获取"; ObjectID = "hAa-UP-Llb"; */
+"hAa-UP-Llb.title" = "获取";
+
+/* Class = "NSMenuItem"; title = "检查拼写时一并检查语法"; ObjectID = "hFM-a8-b4r"; */
+"hFM-a8-b4r.title" = "检查拼写时一并检查语法";
+
+/* Class = "NSMenuItem"; title = "从默认远程仓库拉取"; ObjectID = "hpV-fp-aO8"; */
+"hpV-fp-aO8.title" = "从默认远程仓库拉取";
+
+/* Class = "NSMenuItem"; title = "文本替换"; ObjectID = "iDW-bd-2nT"; */
+"iDW-bd-2nT.title" = "文本替换";
+
+/* Class = "NSMenuItem"; title = "首字母大写"; ObjectID = "js7-tl-YT5"; */
+"js7-tl-YT5.title" = "首字母大写";
+
+/* Class = "NSMenuItem"; title = "智能引号"; ObjectID = "k8q-8x-I55"; */
+"k8q-8x-I55.title" = "智能引号";
+
+/* Class = "NSMenuItem"; title = "拉取"; ObjectID = "ka6-UF-ky7"; */
+"ka6-UF-ky7.title" = "拉取";
+
+/* Class = "NSMenuItem"; title = "显示替换"; ObjectID = "mLv-3P-9ZN"; */
+"mLv-3P-9ZN.title" = "显示替换";
+
+/* Class = "NSMenuItem"; title = "自动纠正拼写"; ObjectID = "mif-3Q-kpj"; */
+"mif-3Q-kpj.title" = "自动纠正拼写";
+
+/* Class = "NSMenuItem"; title = "智能破折号"; ObjectID = "mzs-oS-H6g"; */
+"mzs-oS-H6g.title" = "智能破折号";
+
+/* Class = "NSMenuItem"; title = "贮藏更改并保留暂存区"; ObjectID = "nNv-D1-3XH"; */
+"nNv-D1-3XH.title" = "贮藏更改并保留暂存区";
+
+/* Class = "NSMenuItem"; title = "应用贮藏"; ObjectID = "o86-xc-e8m"; */
+"o86-xc-e8m.title" = "应用贮藏";
+
+/* Class = "NSMenuItem"; title = "数据检测器"; ObjectID = "onx-bO-8mV"; */
+"onx-bO-8mV.title" = "数据检测器";
+
+/* Class = "NSMenuItem"; title = "放弃更改…"; ObjectID = "p3Q-13-2BQ"; */
+"p3Q-13-2BQ.title" = "放弃更改…";
+
+/* Class = "NSMenuItem"; title = "弹出贮藏"; ObjectID = "pKw-dO-def"; */
+"pKw-dO-def.title" = "弹出贮藏";
+
+/* Class = "NSMenuItem"; title = "显示拼写和语法"; ObjectID = "pqx-u6-h2o"; */
+"pqx-u6-h2o.title" = "显示拼写和语法";
+
+/* Class = "NSMenuItem"; title = "键入时检查拼写"; ObjectID = "sz1-DL-7sg"; */
+"sz1-DL-7sg.title" = "键入时检查拼写";
+
+/* Class = "NSMenuItem"; title = "打开文件"; ObjectID = "v0g-0H-6cS"; */
+"v0g-0H-6cS.title" = "打开文件";
+
+/* Class = "NSMenuItem"; title = "拉取并变基"; ObjectID = "voe-dZ-hNd"; */
+"voe-dZ-hNd.title" = "拉取并变基";
+
+/* Class = "NSMenuItem"; title = "变为小写"; ObjectID = "y5M-YX-moF"; */
+"y5M-YX-moF.title" = "变为小写";

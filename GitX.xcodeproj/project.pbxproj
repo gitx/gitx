@@ -706,8 +706,9 @@
 		4D3FB3E5198AEAAF000B4A58 /* PBGitRepositoryDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitRepositoryDocument.h; sourceTree = "<group>"; };
 		4D3FB3E6198AEAAF000B4A58 /* PBGitRepositoryDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitRepositoryDocument.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4D5AB87F2286DE58003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		4D5AB8802286DE59003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B01 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = zh-Hans; path = "../zh-Hans.lproj/MainMenu.xib"; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B06 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hans; path = "../zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		4D5AB8802286DE59003CD3CE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = ../Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B01 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hans; path = "../zh-Hans.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B03 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B04 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hans; path = "../zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4D5AB8812286DE5B003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = ../en.lproj/PBAddRemoteSheet.xib; sourceTree = "<group>"; };
@@ -2149,6 +2150,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				4D5AB87F2286DE58003CD3CE /* en */,
+				A1B2C3D4E5F60718293A4B06 /* zh-Hans */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -2156,7 +2158,7 @@
 		4A5D760514A9A99E00DF6C68 /* MainMenu.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
-				4D5AB8802286DE59003CD3CE /* en */,
+				4D5AB8802286DE59003CD3CE /* Base */,
 				A1B2C3D4E5F60718293A4B01 /* zh-Hans */,
 			);
 			name = MainMenu.xib;
