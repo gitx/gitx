@@ -213,7 +213,7 @@
 		9C4E1A72F08B4D3EA5176BD3 /* PBGitPrefsAutocrlfTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 3F6B08D14C9A47128EBD5A60 /* PBGitPrefsAutocrlfTests.m */; };
 		6D1F4A83B27C4E5090A1C3F7 /* PBFileChangesTableViewDragTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2B8E5C0947D14A6FB3E70D82 /* PBFileChangesTableViewDragTests.m */; };
 		643952771603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 643952761603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.m */; };
-		6C25810B1C2720E60080A89A /* GitXCommitCopier.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C25810A1C2720E60080A89A /* GitXCommitCopier.m */; };
+		A1B2C3D4E5F6478A9B0C1D22 /* GitXCommitCopier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6478A9B0C1D21 /* GitXCommitCopier.swift */; };
 		6C4855C81D57DCFC0027A7B4 /* PBTerminalUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C4855C71D57DCFC0027A7B4 /* PBTerminalUtil.m */; };
 		6C4855DA1D57E4FA0027A7B4 /* PBOpenShallowRepositoryErrorRecoveryAttempter.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C4855D91D57E4FA0027A7B4 /* PBOpenShallowRepositoryErrorRecoveryAttempter.m */; };
 		6C5244131E00C66E0051DE20 /* PBHistorySearchMode.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C5244121E00C66E0051DE20 /* PBHistorySearchMode.m */; };
@@ -811,7 +811,7 @@
 		3F6B08D14C9A47128EBD5A60 /* PBGitPrefsAutocrlfTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitPrefsAutocrlfTests.m; path = GitXTests/PBGitPrefsAutocrlfTests.m; sourceTree = "<group>"; };
 		2B8E5C0947D14A6FB3E70D82 /* PBFileChangesTableViewDragTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBFileChangesTableViewDragTests.m; path = GitXTests/PBFileChangesTableViewDragTests.m; sourceTree = "<group>"; };
 		6C2581091C2720E60080A89A /* GitXCommitCopier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GitXCommitCopier.h; sourceTree = "<group>"; };
-		6C25810A1C2720E60080A89A /* GitXCommitCopier.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GitXCommitCopier.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F6478A9B0C1D21 /* GitXCommitCopier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitXCommitCopier.swift; sourceTree = "<group>"; };
 		6C4855C61D57DCFC0027A7B4 /* PBTerminalUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBTerminalUtil.h; sourceTree = "<group>"; };
 		6C4855C71D57DCFC0027A7B4 /* PBTerminalUtil.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBTerminalUtil.m; sourceTree = "<group>"; };
 		6C4855D81D57E4FA0027A7B4 /* PBOpenShallowRepositoryErrorRecoveryAttempter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBOpenShallowRepositoryErrorRecoveryAttempter.h; sourceTree = "<group>"; };
@@ -1350,7 +1350,7 @@
 				4AB71FF614B7EDD400F1DFFC /* RJModalRepoSheet.h */,
 				4AB71FF714B7EDD400F1DFFC /* RJModalRepoSheet.m */,
 				6C2581091C2720E60080A89A /* GitXCommitCopier.h */,
-				6C25810A1C2720E60080A89A /* GitXCommitCopier.m */,
+				A1B2C3D4E5F6478A9B0C1D21 /* GitXCommitCopier.swift */,
 				4DECFBB01E662962004C3A6F /* ObjectiveGit+PBCategories.h */,
 				4DECFBB11E662962004C3A6F /* ObjectiveGit+PBCategories.m */,
 				4D843B1D1E5D27C3004C3A6F /* PBTask.h */,
@@ -2019,7 +2019,7 @@
 				4A5D76F214A9A9CC00DF6C68 /* PBWebDiffController.m in Sources */,
 				4A5D76F314A9A9CC00DF6C68 /* PBWebHistoryController.m in Sources */,
 				4A5D76F414A9A9CC00DF6C68 /* PBGitBinary.m in Sources */,
-				6C25810B1C2720E60080A89A /* GitXCommitCopier.m in Sources */,
+				A1B2C3D4E5F6478A9B0C1D22 /* GitXCommitCopier.swift in Sources */,
 				4A5D76F514A9A9CC00DF6C68 /* PBGitCommit.m in Sources */,
 				6C4855DA1D57E4FA0027A7B4 /* PBOpenShallowRepositoryErrorRecoveryAttempter.m in Sources */,
 				4A5D76F714A9A9CC00DF6C68 /* PBGitDefaults.m in Sources */,
