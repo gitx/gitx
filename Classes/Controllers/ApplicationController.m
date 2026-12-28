@@ -8,6 +8,7 @@
 
 #import "ApplicationController.h"
 #import "PBRepositoryDocumentController.h"
+#import "PBGitRepositoryDocument.h"
 #import "PBGitRevisionCell.h"
 #import "PBGitWindowController.h"
 #import "PBServicesController.h"
@@ -76,6 +77,8 @@ static OpenRecentController *recentsDialog = nil;
 - (void)application:(NSApplication *)sender openFiles:(NSArray<NSString *> *)filenames
 {
 	PBRepositoryDocumentController *controller = [PBRepositoryDocumentController sharedDocumentController];
+	NSAppleEventDescriptor *event = [[NSAppleEventManager sharedAppleEventManager] currentAppleEvent];
+	NSArray<NSString *> *openOptions = [PBGitRepositoryDocument openOptionsFromAppleEvent:event];
 
 	for (NSString *filename in filenames) {
 		NSURL *repository = [NSURL fileURLWithPath:filename];
@@ -87,6 +90,8 @@ static OpenRecentController *recentsDialog = nil;
 										[controller presentError:error];
 										[sender replyToOpenOrPrint:NSApplicationDelegateReplyFailure];
 									} else {
+										if ([document isKindOfClass:[PBGitRepositoryDocument class]])
+											[(PBGitRepositoryDocument *)document handleGitXScriptingArguments:openOptions];
 										[sender replyToOpenOrPrint:NSApplicationDelegateReplySuccess];
 									}
 								}];

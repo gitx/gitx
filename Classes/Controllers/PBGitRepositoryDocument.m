@@ -12,7 +12,6 @@
 #import "PBGitRevSpecifier.h"
 #import "PBGitBinary.h"
 #import "GitXScriptingConstants.h"
-#import "PBRepositoryFinder.h"
 #import "PBGitDefaults.h"
 #import "PBOpenShallowRepositoryErrorRecoveryAttempter.h"
 #import "PBError.h"
@@ -119,22 +118,6 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 
 - (void)showWindows
 {
-	NSScriptCommand *command = [NSScriptCommand currentCommand];
-
-	if (command) {
-		// Check if `gitx` has provided some arguments
-		NSURL *repoURL = [command directParameter];
-
-		// on app launch there may be many repositories opening, so double check that this is the right repo
-		if (repoURL && [repoURL isKindOfClass:[NSURL class]]) {
-			repoURL = [PBRepositoryFinder gitDirForURL:repoURL];
-			if ([repoURL isEqual:_repository.gitURL]) {
-				NSArray *arguments = command.arguments[@"openOptions"];
-				[self handleGitXScriptingArguments:arguments];
-			}
-		}
-	}
-
 	[[[self windowController] window] setTitle:[self displayName]];
 
 	[super showWindows];
@@ -142,6 +125,23 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 
 #pragma mark -
 #pragma mark AppleScript support
+
++ (NSArray<NSString *> *)openOptionsFromAppleEvent:(NSAppleEventDescriptor *)event
+{
+	NSAppleEventDescriptor *options = [event paramDescriptorForKeyword:kGitXAEKeyOpenOptions];
+	if (!options)
+		return @[];
+
+	NSAppleEventDescriptor *list = [options coerceToDescriptorType:typeAEList];
+	NSMutableArray<NSString *> *arguments = [NSMutableArray array];
+	for (NSInteger i = 1; i <= list.numberOfItems; i++) {
+		NSString *argument = [list descriptorAtIndex:i].stringValue;
+		if (argument)
+			[arguments addObject:argument];
+	}
+
+	return arguments;
+}
 
 - (void)handleRevListArguments:(NSArray *)arguments
 {
@@ -177,7 +177,7 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 
 	// treat any additional arguments as a rev-list specifier
 	if ([arguments count] > 1) {
-		arguments = [arguments subarrayWithRange:NSMakeRange(1, arguments.count)];
+		arguments = [arguments subarrayWithRange:NSMakeRange(1, arguments.count - 1)];
 		[self handleRevListArguments:arguments];
 	}
 }

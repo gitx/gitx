@@ -10,6 +10,7 @@
 
 
 #define kGitXAEKeyArgumentsList 'ARGS'
+#define kGitXAEKeyOpenOptions 'PDOp'
 
 #define kGitXCloneDestinationURLKey @"destinationURL"
 #define kGitXCloneIsBareKey @"isBare"
