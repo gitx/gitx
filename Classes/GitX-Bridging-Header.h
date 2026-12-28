@@ -27,3 +27,4 @@
 #import "PBGitHistoryController.h"
 #import "PBGitCommit.h"
 #import "PBGitRef.h"
+#import "PBGitDefaults.h"

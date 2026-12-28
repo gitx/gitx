@@ -7,6 +7,8 @@
 
 #import "PBGitDefaults.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 // Posted when the commit date preference changes, so lists already on screen can
 // redraw the dates they are showing.
 extern NSString *const PBGitCommitDateFormatDidChangeNotification;
@@ -22,7 +24,7 @@ extern const CGFloat PBDateColumnInset;
 // A setting the user cannot reach through the popup, and a custom format that is
 // empty or all spaces, both fall back to the long style rather than showing
 // nothing at all.
-+ (NSDateFormatter *)dateFormatterForSetting:(PBCommitDateFormatSetting)setting customFormat:(NSString *)customFormat;
++ (NSDateFormatter *)dateFormatterForSetting:(PBCommitDateFormatSetting)setting customFormat:(nullable NSString *)customFormat;
 
 + (NSDateFormatter *)currentDateFormatter;
 
@@ -31,6 +33,8 @@ extern const CGFloat PBDateColumnInset;
 // whatever font it is about to draw it in.
 + (NSString *)sizingDateString;
 
-+ (NSString *)sizingDateStringForSetting:(PBCommitDateFormatSetting)setting customFormat:(NSString *)customFormat;
++ (NSString *)sizingDateStringForSetting:(PBCommitDateFormatSetting)setting customFormat:(nullable NSString *)customFormat;
 
 @end
+
+NS_ASSUME_NONNULL_END
