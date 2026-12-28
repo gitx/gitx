@@ -4,6 +4,7 @@
 #import <Cocoa/Cocoa.h>
 @class PBGitRef;
 
+__attribute__((objc_runtime_name("_TtC4GitX17PBGitRevSpecifier")))
 @interface PBGitRevSpecifier : NSObject <NSCopying> {
 	NSString *description;
 	NSArray *parameters;
