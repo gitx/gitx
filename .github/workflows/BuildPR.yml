@@ -99,8 +99,7 @@ jobs:
         run: |
           brew unlink openssl@3
           
-      # The unit tests need no signing, no screenshot repo and no network, so
-      # unlike the screenshot pipeline below they can run on every build
+      # Unit tests run on both architectures without signing or screenshot setup.
       - name: Run unit tests
         id: run-unit-tests
         run: |
