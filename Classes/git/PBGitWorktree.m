@@ -7,6 +7,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@interface PBGitWorktreeReasonDecoder : NSObject
++ (NSString *)decode:(NSString *)value;
+@end
+
 @interface PBGitWorktree ()
 
 @property (nonatomic, copy) NSString *path;
@@ -32,52 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
 // describes, so the value cannot be taken as it stands.
 + (NSString *)reasonFromValue:(NSString *)value
 {
-	if (value.length < 2 || ![value hasPrefix:@"\""] || ![value hasSuffix:@"\""])
-		return value;
-
-	// The escapes stand for bytes of the UTF-8 encoding, so they are gathered as
-	// bytes and decoded once at the end rather than one character at a time.
-	NSString *body = [value substringWithRange:NSMakeRange(1, value.length - 2)];
-	const char *encoded = body.UTF8String;
-	NSUInteger length = strlen(encoded);
-	NSMutableData *bytes = [NSMutableData dataWithCapacity:length];
-	NSUInteger index = 0;
-
-	while (index < length) {
-		unsigned char character = (unsigned char)encoded[index++];
-
-		if (character != '\\' || index >= length) {
-			[bytes appendBytes:&character length:1];
-			continue;
-		}
-
-		unsigned char escaped = (unsigned char)encoded[index++];
-
-		if (escaped >= '0' && escaped <= '7') {
-			unsigned octal = escaped - '0';
-			for (int digits = 0; digits < 2 && index < length && encoded[index] >= '0' && encoded[index] <= '7'; digits++)
-				octal = octal * 8 + (unsigned)(encoded[index++] - '0');
-
-			unsigned char byte = (unsigned char)octal;
-			[bytes appendBytes:&byte length:1];
-			continue;
-		}
-
-		switch (escaped) {
-			case 'n': escaped = '\n'; break;
-			case 't': escaped = '\t'; break;
-			case 'r': escaped = '\r'; break;
-			case 'f': escaped = 0x0C; break;
-			case 'v': escaped = 0x0B; break;
-			case 'b': escaped = 0x08; break;
-			case 'a': escaped = 0x07; break;
-			default: break;
-		}
-
-		[bytes appendBytes:&escaped length:1];
-	}
-
-	return [[NSString alloc] initWithData:bytes encoding:NSUTF8StringEncoding] ?: value;
+	return [PBGitWorktreeReasonDecoder decode:value];
 }
 
 

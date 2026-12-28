@@ -144,6 +144,27 @@ static NSString *const kBarePorcelain =
 	XCTAssertEqualObjects(worktree.lockReason, @"caf\u00e9");
 }
 
+- (void)testQuotedReasonsHandleUnknownEscapesAndIncompleteOctal
+{
+	NSString *porcelain = @"worktree /repos/a\nlocked \"a\\q\\1x\\\\z\"\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.lockReason, @"aq\001x\\z");
+}
+
+- (void)testQuotedReasonWithInvalidUTF8FallsBackToOriginal
+{
+	NSString *porcelain = @"worktree /repos/a\nprunable \"bad\\377\"\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.prunableReason, @"\"bad\\377\"");
+}
+
+- (void)testUnquotedReasonRemainsUnchanged
+{
+	NSString *porcelain = @"worktree /repos/a\nlocked raw\\nreason\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.lockReason, @"raw\\nreason");
+}
+
 - (void)testOnlyTheWorktreeWeWereGivenIsTheCurrentOne
 {
 	NSArray<PBGitWorktree *> *worktrees = [PBGitWorktree worktreesFromPorcelain:kPorcelain currentWorktreeAtPath:@"/repos/gitx"];
