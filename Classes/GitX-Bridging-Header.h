@@ -28,3 +28,4 @@
 #import "PBGitCommit.h"
 #import "PBGitRef.h"
 #import "PBGitDefaults.h"
+#import "PBGitSidebarController.h"
