@@ -16,7 +16,6 @@
 // Note: these Swift twins are NOT compiled (absent from the Xcode target);
 // the .m/.h implementations remain authoritative.
 #import "NSAppearance+PBDarkMode.h"
-#import "NSColor+RGB.h"
 #import "NSSplitView+GitX.h"
 #import "GitXRelativeDateFormatter.h"
 
