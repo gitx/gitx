@@ -1,54 +1,34 @@
-//
-//  NSAppearance+PBDarkMode.swift
-//  GitX
-//
-//  Legacy Swift twin of NSAppearance+PBDarkMode.m. This file is NOT part of
-//  the Xcode target and is never compiled; keep it in sync with the .m or
-//  delete it.
-//
-
 import AppKit
+import ObjectiveC
 
-// Swift-side alias so Swift code can use the constant by name.
-// The authoritative definition lives in NSAppearance+PBDarkMode.m.
-let PBEffectiveAppearanceChanged: String = "PBEffectiveAppearanceChanged"
+private var appearanceObservationKey: UInt8 = 0
 
-// MARK: - NSAppearance
+private final class AppearanceObserver {
+    weak var observer: AnyObject?
+    var observation: NSKeyValueObservation?
+}
 
 extension NSAppearance {
-    /// Returns `true` when this appearance resolves to Dark Aqua.
-    @objc var isDarkMode: Bool {
+    @objc func isDarkMode() -> Bool {
         bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
     }
 }
 
-// MARK: - NSApplication
-
 extension NSApplication {
-    /// Returns `true` when the application's effective appearance is Dark Aqua.
-    @objc var isDarkMode: Bool {
-        effectiveAppearance.isDarkMode
+    @objc func isDarkMode() -> Bool {
+        effectiveAppearance.isDarkMode()
     }
 
-    /// Registers `observer` for KVO on `effectiveAppearance` and re-posts
-    /// `PBEffectiveAppearanceChanged` whenever it changes.
-    /// The observation token is retained on `self` (i.e. NSApp) so it lives
-    /// for the lifetime of the application — matching the original behaviour.
-    @objc func registerObserverForAppearanceChanges(_ observer: Any) {
-        let token = NSApp.observe(\.effectiveAppearance) { _, _ in
-            NotificationCenter.default.post(
-                name: Notification.Name(PBEffectiveAppearanceChanged),
-                object: observer
-            )
+    @objc func registerObserverForAppearanceChanges(_ observer: AnyObject?) {
+        let previous = objc_getAssociatedObject(self, &appearanceObservationKey) as? AppearanceObserver
+        previous?.observation?.invalidate()
+
+        let token = AppearanceObserver()
+        token.observer = observer
+        token.observation = observe(\.effectiveAppearance, options: []) { [weak token] _, _ in
+            guard let observer = token?.observer else { return }
+            NotificationCenter.default.post(name: Notification.Name("PBEffectiveAppearanceChanged"), object: observer)
         }
-        // Retain the token on NSApp so it lives for the lifetime of the app.
-        objc_setAssociatedObject(
-            self,
-            &NSApplication.appearanceObservationKey,
-            token,
-            .OBJC_ASSOCIATION_RETAIN_NONATOMIC
-        )
+        objc_setAssociatedObject(self, &appearanceObservationKey, token, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     }
-
-    private static var appearanceObservationKey: UInt8 = 0
 }

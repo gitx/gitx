@@ -12,11 +12,6 @@
 // ── System ───────────────────────────────────────────────────────────────────
 #import <Cocoa/Cocoa.h>
 
-// ── Converted files: headers kept so ObjC callers continue to compile ────────
-// Note: these Swift twins are NOT compiled (absent from the Xcode target);
-// the .m/.h implementations remain authoritative.
-#import "NSAppearance+PBDarkMode.h"
-
 // ── Add further headers below only when a Swift source file needs them ────────
 // PBCommitList.swift needs these:
 #import "PBMacros.h"
