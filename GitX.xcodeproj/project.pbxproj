@@ -24,10 +24,11 @@
 		0A6858C711F7EA8A00AC2BE4 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A6858C611F7EA8A00AC2BE4 /* CoreServices.framework */; };
 		2682AABB1929140E00271A4D /* GTOID+JavaScript.m in Sources */ = {isa = PBXBuildFile; fileRef = 2682AABA1929140E00271A4D /* GTOID+JavaScript.m */; };
 		2DE9B60629ABEB450097873A /* GitX.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 2DE9B60529ABEB450097873A /* GitX.xcconfig */; };
-		373F9A201EAF97A200A77B4C /* NSSplitView+GitX.m in Sources */ = {isa = PBXBuildFile; fileRef = 373F9A1F1EAF97A200A77B4C /* NSSplitView+GitX.m */; };
+		D0B1C2D3E4F5061728394A53 /* NSSplitView+GitX.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B1C2D3E4F5061728394A54 /* NSSplitView+GitX.swift */; };
 		37A5657D1EAD096300CA0332 /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 37A5657C1EAD096300CA0332 /* Quartz.framework */; };
 		4A1F4E6917AFE969004D51E9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29B97325FDCFA39411CA2CEA /* Foundation.framework */; };
 		C0A1B2C3D4E5F60718293A41 /* NSColorRGBTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A1B2C3D4E5F60718293A42 /* NSColorRGBTests.m */; };
+		D0B1C2D3E4F5061728394A51 /* NSSplitViewGitXTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0B1C2D3E4F5061728394A52 /* NSSplitViewGitXTests.m */; };
 		C0A1B2C3D4E5F60718293A43 /* NSColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */; };
 		4A40159714067B6300DB9C07 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159614067B6300DB9C07 /* CoreFoundation.framework */; };
 		4A40159914067B7A00DB9C07 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159814067B7A00DB9C07 /* AppKit.framework */; };
@@ -526,10 +527,11 @@
 		29B97325FDCFA39411CA2CEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		2DE9B60529ABEB450097873A /* GitX.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = GitX.xcconfig; sourceTree = "<group>"; };
 		373F9A1E1EAF97A200A77B4C /* NSSplitView+GitX.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSSplitView+GitX.h"; sourceTree = "<group>"; };
-		373F9A1F1EAF97A200A77B4C /* NSSplitView+GitX.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSSplitView+GitX.m"; sourceTree = "<group>"; };
+		D0B1C2D3E4F5061728394A54 /* NSSplitView+GitX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSSplitView+GitX.swift"; sourceTree = "<group>"; };
 		37A5657C1EAD096300CA0332 /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = System/Library/Frameworks/Quartz.framework; sourceTree = SDKROOT; };
 		4A2125A217C0C78A00B5B582 /* NSColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSColor+RGB.h"; sourceTree = "<group>"; };
 		C0A1B2C3D4E5F60718293A42 /* NSColorRGBTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = NSColorRGBTests.m; path = GitXTests/NSColorRGBTests.m; sourceTree = "<group>"; };
+		D0B1C2D3E4F5061728394A52 /* NSSplitViewGitXTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = NSSplitViewGitXTests.m; path = GitXTests/NSSplitViewGitXTests.m; sourceTree = "<group>"; };
 		C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSColor+RGB.swift"; sourceTree = "<group>"; };
 		4A40159614067B6300DB9C07 /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
 		4A40159814067B7A00DB9C07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
@@ -959,6 +961,7 @@
 				7A1B3C4D5E6F708192A3B4C0 /* PBSidebarBadgeRefreshTests.m */,
 				7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */,
 				C0A1B2C3D4E5F60718293A42 /* NSColorRGBTests.m */,
+				D0B1C2D3E4F5061728394A52 /* NSSplitViewGitXTests.m */,
 				69760FA8A15F4EA2AD3D034A /* NSStringTruncateTests.m */,
 				F32BB2FDCC9ED03109F98102 /* PBGitRevSpecifierTests.m */,
 				661EC20D32B74C04B2DA75E4 /* PBGitHistoryCommitMenuTests.m */,
@@ -1185,7 +1188,7 @@
 				4A2125A217C0C78A00B5B582 /* NSColor+RGB.h */,
 				C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */,
 				373F9A1E1EAF97A200A77B4C /* NSSplitView+GitX.h */,
-				373F9A1F1EAF97A200A77B4C /* NSSplitView+GitX.m */,
+				D0B1C2D3E4F5061728394A54 /* NSSplitView+GitX.swift */,
 				4A5D768C14A9A9CC00DF6C68 /* PBChangedFile.h */,
 				4A5D768D14A9A9CC00DF6C68 /* PBChangedFile.m */,
 				4A5D768E14A9A9CC00DF6C68 /* PBCLIProxy.h */,
@@ -1960,6 +1963,7 @@
 				7A1B3C4D5E6F708192A3B4C1 /* PBSidebarBadgeRefreshTests.m in Sources */,
 				7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */,
 				C0A1B2C3D4E5F60718293A41 /* NSColorRGBTests.m in Sources */,
+				D0B1C2D3E4F5061728394A51 /* NSSplitViewGitXTests.m in Sources */,
 				764739E2E065426C828C6A8D /* NSStringTruncateTests.m in Sources */,
 				BC458881A4C42BF0A51D1163 /* PBGitRevSpecifierTests.m in Sources */,
 				B2A4D09C712E438D9A6E5F04 /* PBEasyFSTests.m in Sources */,
@@ -2098,7 +2102,7 @@
 				4A5D773414A9A9CC00DF6C68 /* PBQLOutlineView.m in Sources */,
 				4A5D773514A9A9CC00DF6C68 /* PBQLTextView.m in Sources */,
 				4A5D773714A9A9CC00DF6C68 /* PBRemoteProgressSheet.m in Sources */,
-				373F9A201EAF97A200A77B4C /* NSSplitView+GitX.m in Sources */,
+				D0B1C2D3E4F5061728394A53 /* NSSplitView+GitX.swift in Sources */,
 				4A5D773914A9A9CC00DF6C68 /* PBSourceViewItem.m in Sources */,
 				4A5D777414A9AEB000DF6C68 /* PBSourceViewBadge.m in Sources */,
 				96A8B1C2D3E445F6A7B80911 /* PBGitRefLabelColors.swift in Sources */,
