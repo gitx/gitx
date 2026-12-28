@@ -119,7 +119,7 @@
 		4A5D771F14A9A9CC00DF6C68 /* NSOutlineViewExt.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76AA14A9A9CC00DF6C68 /* NSOutlineViewExt.m */; };
 		4A5D772114A9A9CC00DF6C68 /* NSString_Truncate.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76AE14A9A9CC00DF6C68 /* NSString_Truncate.m */; };
 		7F145A960CD9BEE903F225E0 /* NSString_Truncate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E199B6FFBB2A8C5D96E4A1 /* NSString_Truncate.swift */; };
-		4A5D772214A9A9CC00DF6C68 /* PBEasyFS.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76B014A9A9CC00DF6C68 /* PBEasyFS.m */; };
+		B2A4D09C712E438D9A6E5F02 /* PBEasyFS.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A4D09C712E438D9A6E5F01 /* PBEasyFS.swift */; };
 		4A5D772514A9A9CC00DF6C68 /* GLFileView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76B714A9A9CC00DF6C68 /* GLFileView.m */; };
 		4A5D772614A9A9CC00DF6C68 /* PBAddRemoteSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76B914A9A9CC00DF6C68 /* PBAddRemoteSheet.m */; };
 		5691FE0CD491549CA139B773 /* PBGitPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = D575BEA38C6E3AD3D04CF823 /* PBGitPrefsWindowController.m */; };
@@ -186,6 +186,7 @@
 		7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */; };
 		764739E2E065426C828C6A8D /* NSStringTruncateTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 69760FA8A15F4EA2AD3D034A /* NSStringTruncateTests.m */; };
 		BC458881A4C42BF0A51D1163 /* PBGitRevSpecifierTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F32BB2FDCC9ED03109F98102 /* PBGitRevSpecifierTests.m */; };
+		B2A4D09C712E438D9A6E5F04 /* PBEasyFSTests.m in Sources */ = {isa = PBXBuildFile; fileRef = B2A4D09C712E438D9A6E5F03 /* PBEasyFSTests.m */; };
 		7C837A4B980A48D1B91EDF98 /* PBGitHistoryCommitMenuTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 661EC20D32B74C04B2DA75E4 /* PBGitHistoryCommitMenuTests.m */; };
 		7C4D19A8E52B461AB3D80E70 /* GLFileViewContentCacheTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7C4D19A8E52B461AB3D80E71 /* GLFileViewContentCacheTests.m */; };
 		5E1B93C7D04A47F2A8C61B30 /* PBGitCommitControllerRefreshTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E1B93C7D04A47F2A8C61B31 /* PBGitCommitControllerRefreshTests.m */; };
@@ -665,7 +666,8 @@
 		4A5D76AE14A9A9CC00DF6C68 /* NSString_Truncate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSString_Truncate.m; sourceTree = "<group>"; };
 		A4E199B6FFBB2A8C5D96E4A1 /* NSString_Truncate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSString_Truncate.swift; sourceTree = "<group>"; };
 		4A5D76AF14A9A9CC00DF6C68 /* PBEasyFS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBEasyFS.h; sourceTree = "<group>"; };
-		4A5D76B014A9A9CC00DF6C68 /* PBEasyFS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBEasyFS.m; sourceTree = "<group>"; };
+		B2A4D09C712E438D9A6E5F01 /* PBEasyFS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBEasyFS.swift; sourceTree = "<group>"; };
+		B2A4D09C712E438D9A6E5F03 /* PBEasyFSTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = PBEasyFSTests.m; path = GitXTests/PBEasyFSTests.m; sourceTree = "<group>"; };
 		4A5D76B614A9A9CC00DF6C68 /* GLFileView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GLFileView.h; sourceTree = "<group>"; };
 		4A5D76B714A9A9CC00DF6C68 /* GLFileView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = GLFileView.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4A5D76B814A9A9CC00DF6C68 /* PBAddRemoteSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBAddRemoteSheet.h; sourceTree = "<group>"; };
@@ -938,6 +940,7 @@
 				983BC9964567491793972591 /* PBGitWorktreeManagementTests.m */,
 				2387DE092483427FA369F82A /* PBGitBinaryVersionTests.m */,
 				7A1C5E3B4D2F4A6E9B8C0D11 /* PBTaskTests.m */,
+				B2A4D09C712E438D9A6E5F03 /* PBEasyFSTests.m */,
 				8A1C64D2B3E7492FA0561D41 /* OpenRecentControllerErrorTests.m */,
 				5C0E7A2D9B4F4E1A8D3C6B71 /* OpenRecentControllerKeyboardTests.m */,
 				3D8A5F14C7E9420B96741C81 /* PBGitRepositoryIgnoreTests.m */,
@@ -1339,7 +1342,7 @@
 				4A5D76AE14A9A9CC00DF6C68 /* NSString_Truncate.m */,
 				A4E199B6FFBB2A8C5D96E4A1 /* NSString_Truncate.swift */,
 				4A5D76AF14A9A9CC00DF6C68 /* PBEasyFS.h */,
-				4A5D76B014A9A9CC00DF6C68 /* PBEasyFS.m */,
+				B2A4D09C712E438D9A6E5F01 /* PBEasyFS.swift */,
 				4A5D768114A9A9CC00DF6C68 /* PBError.h */,
 				4A5D768214A9A9CC00DF6C68 /* PBError.m */,
 				6C4855C61D57DCFC0027A7B4 /* PBTerminalUtil.h */,
@@ -1949,6 +1952,7 @@
 				7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */,
 				764739E2E065426C828C6A8D /* NSStringTruncateTests.m in Sources */,
 				BC458881A4C42BF0A51D1163 /* PBGitRevSpecifierTests.m in Sources */,
+				B2A4D09C712E438D9A6E5F04 /* PBEasyFSTests.m in Sources */,
 				7C837A4B980A48D1B91EDF98 /* PBGitHistoryCommitMenuTests.m in Sources */,
 				7C4D19A8E52B461AB3D80E70 /* GLFileViewContentCacheTests.m in Sources */,
 				5E1B93C7D04A47F2A8C61B30 /* PBGitCommitControllerRefreshTests.m in Sources */,
@@ -2063,7 +2067,7 @@
 				4A5D771F14A9A9CC00DF6C68 /* NSOutlineViewExt.m in Sources */,
 				4A5D772114A9A9CC00DF6C68 /* NSString_Truncate.m in Sources */,
 				7F145A960CD9BEE903F225E0 /* NSString_Truncate.swift in Sources */,
-				4A5D772214A9A9CC00DF6C68 /* PBEasyFS.m in Sources */,
+				B2A4D09C712E438D9A6E5F02 /* PBEasyFS.swift in Sources */,
 				4A5D772514A9A9CC00DF6C68 /* GLFileView.m in Sources */,
 				4A5D772614A9A9CC00DF6C68 /* PBAddRemoteSheet.m in Sources */,
 				4A5D772714A9A9CC00DF6C68 /* PBCloneRepositoryPanel.m in Sources */,
