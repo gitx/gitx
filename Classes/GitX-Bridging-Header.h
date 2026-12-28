@@ -29,3 +29,4 @@
 #import "PBGitRef.h"
 #import "PBGitDefaults.h"
 #import "PBGitSidebarController.h"
+#import "PBSourceViewItem.h"
