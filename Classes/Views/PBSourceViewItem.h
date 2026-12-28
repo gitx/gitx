@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)groupItemWithTitle:(NSString *)title;
 + (instancetype)itemWithRevSpec:(PBGitRevSpecifier *)revSpecifier;
-+ (instancetype)itemWithTitle:(NSString *)title;
++ (instancetype)itemWithTitle:(NSString *)title NS_SWIFT_NAME(makeItem(title:));
 
 - (instancetype)initWithTitle:(NSString *)title revSpecifier:(nullable PBGitRevSpecifier *)spec NS_DESIGNATED_INITIALIZER;
 
