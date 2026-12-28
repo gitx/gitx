@@ -4,17 +4,12 @@
 #import "PBSourceViewOtherRevItem.h"
 #import "PBGitRevSpecifier.h"
 
-
-@implementation PBSourceViewOtherRevItem
+// Objective-C allocation preserves factories called on Objective-C subclasses.
+@implementation PBSourceViewOtherRevItem (Factory)
 
 + (instancetype)otherItemWithRevSpec:(PBGitRevSpecifier *)revSpecifier
 {
 	return [[self alloc] initWithTitle:[revSpecifier title] revSpecifier:revSpecifier];
-}
-
-- (NSString *)iconName
-{
-	return @"BranchTemplate";
 }
 
 @end
