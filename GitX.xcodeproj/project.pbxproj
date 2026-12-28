@@ -43,6 +43,7 @@
 		A1B2C3D4E5F60718293A4B82 /* PBGitCommitDateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B83 /* PBGitCommitDateFormatter.swift */; };
 		A1B2C3D4E5F60718293A4B85 /* PBSidebarList.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B84 /* PBSidebarList.swift */; };
 		A1B2C3D4E5F60718293A4B86 /* PBGitGradientBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B87 /* PBGitGradientBarView.swift */; };
+		A1B2C3D4E5F60718293A4B89 /* PBSourceViewBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B90 /* PBSourceViewBadge.swift */; };
 		A1B2C3D4E5F60718293A4B78 /* PBQLTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B79 /* PBQLTextView.swift */; };
 		C0A1B2C3D4E5F60718293A43 /* NSColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */; };
 		4A40159714067B6300DB9C07 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159614067B6300DB9C07 /* CoreFoundation.framework */; };
@@ -149,7 +150,6 @@
 		4A5D773914A9A9CC00DF6C68 /* PBSourceViewItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76DF14A9A9CC00DF6C68 /* PBSourceViewItem.m */; };
 		4A5D773A14A9A9F600DF6C68 /* gitx.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768614A9A9CC00DF6C68 /* gitx.m */; };
 		4A5D773B14A9A9F900DF6C68 /* gitx_askpasswd_main.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768714A9A9CC00DF6C68 /* gitx_askpasswd_main.m */; };
-		4A5D777414A9AEB000DF6C68 /* PBSourceViewBadge.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D776F14A9AEB000DF6C68 /* PBSourceViewBadge.m */; };
 		96A8B1C2D3E445F6A7B80911 /* PBGitRefLabelColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A8B1C2D3E445F6A7B80912 /* PBGitRefLabelColors.swift */; };
 		96A8B1C2D3E445F6A7B80914 /* PBGitRefLabelColorsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96A8B1C2D3E445F6A7B80913 /* PBGitRefLabelColorsTests.m */; };
 		8D5A1C7E9B2F4A60C3D8E514 /* PBNSURLPathUserDefaultsTransfomerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D5A1C7E9B2F4A60C3D8E513 /* PBNSURLPathUserDefaultsTransfomerTests.m */; };
@@ -610,6 +610,7 @@
 		A1B2C3D4E5F60718293A4B83 /* PBGitCommitDateFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitCommitDateFormatter.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B84 /* PBSidebarList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBSidebarList.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B87 /* PBGitGradientBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitGradientBarView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B90 /* PBSourceViewBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBSourceViewBadge.swift; sourceTree = "<group>"; };
 		4A5D765514A9A9CC00DF6C68 /* PBGitDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitDefaults.m; sourceTree = "<group>"; };
 		4A5D765614A9A9CC00DF6C68 /* PBGitGrapher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitGrapher.h; sourceTree = "<group>"; };
 		4A5D765714A9A9CC00DF6C68 /* PBGitGrapher.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; lineEnding = 0; path = PBGitGrapher.mm; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -720,7 +721,6 @@
 		4A5D76DE14A9A9CC00DF6C68 /* PBSourceViewItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBSourceViewItem.h; sourceTree = "<group>"; };
 		4A5D76DF14A9A9CC00DF6C68 /* PBSourceViewItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBSourceViewItem.m; sourceTree = "<group>"; };
 		4A5D776E14A9AEB000DF6C68 /* PBSourceViewBadge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBSourceViewBadge.h; sourceTree = "<group>"; };
-		4A5D776F14A9AEB000DF6C68 /* PBSourceViewBadge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBSourceViewBadge.m; sourceTree = "<group>"; };
 		94915ED480AD4D678289B5AD /* PBGitRefLabelColors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitRefLabelColors.h; sourceTree = "<group>"; };
 		96A8B1C2D3E445F6A7B80912 /* PBGitRefLabelColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitRefLabelColors.swift; sourceTree = "<group>"; };
 		96A8B1C2D3E445F6A7B80913 /* PBGitRefLabelColorsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRefLabelColorsTests.m; path = GitXTests/PBGitRefLabelColorsTests.m; sourceTree = "<group>"; };
@@ -1432,7 +1432,7 @@
 				4A5D76DA14A9A9CC00DF6C68 /* PBRemoteProgressSheet.h */,
 				4A5D76DB14A9A9CC00DF6C68 /* PBRemoteProgressSheet.m */,
 				4A5D776E14A9AEB000DF6C68 /* PBSourceViewBadge.h */,
-				4A5D776F14A9AEB000DF6C68 /* PBSourceViewBadge.m */,
+				A1B2C3D4E5F60718293A4B90 /* PBSourceViewBadge.swift */,
 				94915ED480AD4D678289B5AD /* PBGitRefLabelColors.h */,
 				96A8B1C2D3E445F6A7B80912 /* PBGitRefLabelColors.swift */,
 				4A5D76DE14A9A9CC00DF6C68 /* PBSourceViewItem.h */,
@@ -2132,7 +2132,7 @@
 				4A5D773714A9A9CC00DF6C68 /* PBRemoteProgressSheet.m in Sources */,
 				D0B1C2D3E4F5061728394A53 /* NSSplitView+GitX.swift in Sources */,
 				4A5D773914A9A9CC00DF6C68 /* PBSourceViewItem.m in Sources */,
-				4A5D777414A9AEB000DF6C68 /* PBSourceViewBadge.m in Sources */,
+				A1B2C3D4E5F60718293A4B89 /* PBSourceViewBadge.swift in Sources */,
 				96A8B1C2D3E445F6A7B80911 /* PBGitRefLabelColors.swift in Sources */,
 				BF42F1331E025403004769FF /* GitXTextView.m in Sources */,
 				4AB71FF814B7EDD400F1DFFC /* RJModalRepoSheet.m in Sources */,
