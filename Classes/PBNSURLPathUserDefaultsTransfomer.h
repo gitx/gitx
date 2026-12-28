@@ -3,8 +3,10 @@
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBNSURLPathUserDefaultsTransfomer : NSValueTransformer {
-}
+@interface PBNSURLPathUserDefaultsTransfomer : NSValueTransformer
 
 @end
+
+NS_ASSUME_NONNULL_END
