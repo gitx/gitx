@@ -34,6 +34,8 @@
 		A1B2C3D4E5F60718293A4B70 /* PBUnsortableTableHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B71 /* PBUnsortableTableHeader.swift */; };
 		F0E1D2C3B4A5968778695A44 /* NSOutlineViewExtTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F0E1D2C3B4A5968778695A43 /* NSOutlineViewExtTests.m */; };
 		A1B2C3D4E5F60718293A4B72 /* NSOutlineViewExt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B73 /* NSOutlineViewExt.swift */; };
+		F0E1D2C3B4A5968778695A46 /* PBChangedFileTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F0E1D2C3B4A5968778695A45 /* PBChangedFileTests.m */; };
+		A1B2C3D4E5F60718293A4B74 /* PBChangedFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B75 /* PBChangedFile.swift */; };
 		C0A1B2C3D4E5F60718293A43 /* NSColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */; };
 		4A40159714067B6300DB9C07 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159614067B6300DB9C07 /* CoreFoundation.framework */; };
 		4A40159914067B7A00DB9C07 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159814067B7A00DB9C07 /* AppKit.framework */; };
@@ -115,7 +117,6 @@
 		4A5D770E14A9A9CC00DF6C68 /* PBGitXProtocol.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768414A9A9CC00DF6C68 /* PBGitXProtocol.m */; };
 		E1F2A3B4C5D60718293A4B63 /* GitXRelativeDateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D60718293A4B64 /* GitXRelativeDateFormatter.swift */; };
 		4A5D771214A9A9CC00DF6C68 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768B14A9A9CC00DF6C68 /* main.m */; };
-		4A5D771314A9A9CC00DF6C68 /* PBChangedFile.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768D14A9A9CC00DF6C68 /* PBChangedFile.m */; };
 		4A5D771414A9A9CC00DF6C68 /* PBCLIProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D768F14A9A9CC00DF6C68 /* PBCLIProxy.m */; };
 		4A5D771514A9A9CC00DF6C68 /* PBCommitList.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D769114A9A9CC00DF6C68 /* PBCommitList.m */; };
 		4A5D771614A9A9CC00DF6C68 /* PBGraphCellInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D769314A9A9CC00DF6C68 /* PBGraphCellInfo.m */; };
@@ -538,6 +539,7 @@
 		E1F2A3B4C5D60718293A4B62 /* GitXRelativeDateFormatterTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GitXRelativeDateFormatterTests.m; path = GitXTests/GitXRelativeDateFormatterTests.m; sourceTree = "<group>"; };
 		F0E1D2C3B4A5968778695A42 /* PBUnsortableTableHeaderTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBUnsortableTableHeaderTests.m; path = GitXTests/PBUnsortableTableHeaderTests.m; sourceTree = "<group>"; };
 		F0E1D2C3B4A5968778695A43 /* NSOutlineViewExtTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = NSOutlineViewExtTests.m; path = GitXTests/NSOutlineViewExtTests.m; sourceTree = "<group>"; };
+		F0E1D2C3B4A5968778695A45 /* PBChangedFileTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBChangedFileTests.m; path = GitXTests/PBChangedFileTests.m; sourceTree = "<group>"; };
 		C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSColor+RGB.swift"; sourceTree = "<group>"; };
 		4A40159614067B6300DB9C07 /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
 		4A40159814067B7A00DB9C07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
@@ -656,7 +658,7 @@
 		4A5D768A14A9A9CC00DF6C68 /* GitXScriptingConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GitXScriptingConstants.h; sourceTree = "<group>"; };
 		4A5D768B14A9A9CC00DF6C68 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		4A5D768C14A9A9CC00DF6C68 /* PBChangedFile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBChangedFile.h; sourceTree = "<group>"; };
-		4A5D768D14A9A9CC00DF6C68 /* PBChangedFile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBChangedFile.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B75 /* PBChangedFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBChangedFile.swift; sourceTree = "<group>"; };
 		4A5D768E14A9A9CC00DF6C68 /* PBCLIProxy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBCLIProxy.h; sourceTree = "<group>"; };
 		4A5D768F14A9A9CC00DF6C68 /* PBCLIProxy.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBCLIProxy.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4A5D769014A9A9CC00DF6C68 /* PBCommitList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBCommitList.h; sourceTree = "<group>"; };
@@ -971,6 +973,7 @@
 				E1F2A3B4C5D60718293A4B62 /* GitXRelativeDateFormatterTests.m */,
 				F0E1D2C3B4A5968778695A42 /* PBUnsortableTableHeaderTests.m */,
 				F0E1D2C3B4A5968778695A43 /* NSOutlineViewExtTests.m */,
+				F0E1D2C3B4A5968778695A45 /* PBChangedFileTests.m */,
 				69760FA8A15F4EA2AD3D034A /* NSStringTruncateTests.m */,
 				F32BB2FDCC9ED03109F98102 /* PBGitRevSpecifierTests.m */,
 				661EC20D32B74C04B2DA75E4 /* PBGitHistoryCommitMenuTests.m */,
@@ -1199,7 +1202,7 @@
 				373F9A1E1EAF97A200A77B4C /* NSSplitView+GitX.h */,
 				D0B1C2D3E4F5061728394A54 /* NSSplitView+GitX.swift */,
 				4A5D768C14A9A9CC00DF6C68 /* PBChangedFile.h */,
-				4A5D768D14A9A9CC00DF6C68 /* PBChangedFile.m */,
+				A1B2C3D4E5F60718293A4B75 /* PBChangedFile.swift */,
 				4A5D768E14A9A9CC00DF6C68 /* PBCLIProxy.h */,
 				4A5D768F14A9A9CC00DF6C68 /* PBCLIProxy.m */,
 				4A5D769014A9A9CC00DF6C68 /* PBCommitList.h */,
@@ -1976,6 +1979,7 @@
 				E1F2A3B4C5D60718293A4B61 /* GitXRelativeDateFormatterTests.m in Sources */,
 				F0E1D2C3B4A5968778695A41 /* PBUnsortableTableHeaderTests.m in Sources */,
 				F0E1D2C3B4A5968778695A44 /* NSOutlineViewExtTests.m in Sources */,
+				F0E1D2C3B4A5968778695A46 /* PBChangedFileTests.m in Sources */,
 				764739E2E065426C828C6A8D /* NSStringTruncateTests.m in Sources */,
 				BC458881A4C42BF0A51D1163 /* PBGitRevSpecifierTests.m in Sources */,
 				B2A4D09C712E438D9A6E5F04 /* PBEasyFSTests.m in Sources */,
@@ -2081,7 +2085,7 @@
 				E1F2A3B4C5D60718293A4B63 /* GitXRelativeDateFormatter.swift in Sources */,
 				4A5D771214A9A9CC00DF6C68 /* main.m in Sources */,
 				2682AABB1929140E00271A4D /* GTOID+JavaScript.m in Sources */,
-				4A5D771314A9A9CC00DF6C68 /* PBChangedFile.m in Sources */,
+				A1B2C3D4E5F60718293A4B74 /* PBChangedFile.swift in Sources */,
 				4A5D771414A9A9CC00DF6C68 /* PBCLIProxy.m in Sources */,
 				4D3FB3E7198AEAAF000B4A58 /* PBGitRepositoryDocument.m in Sources */,
 				4A5D771514A9A9CC00DF6C68 /* PBCommitList.m in Sources */,
