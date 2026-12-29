@@ -4,13 +4,7 @@
 #import <Cocoa/Cocoa.h>
 #import "PBGitGraphLine.h"
 
-@interface PBGraphCellInfo : NSObject {
-	struct PBGitGraphLine *lines;
-	long nLines;
-	long position;
-	long numColumns;
-	char sign;
-}
+@interface PBGraphCellInfo : NSObject
 
 @property struct PBGitGraphLine *lines;
 @property (assign) long nLines;

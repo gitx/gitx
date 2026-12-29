@@ -25,3 +25,13 @@
 #import "PBGitDefaults.h"
 #import "PBGitSidebarController.h"
 #import "PBSourceViewItem.h"
+// PBSourceViewGitStashItem.swift and PBSourceViewGitWorktreeItem.swift need these:
+#import "PBGitStash.h"
+#import "PBGitWorktree.h"
+// PBRepositoryDocumentController.swift needs these:
+#import "PBGitBinary.h"
+#import "PBGitRepositoryDocument.h"
+// PBDiffWindowController.swift needs this:
+#import "PBGitRepository.h"
+// PBGraphCellInfo.swift needs this:
+#import "PBGitGraphLine.h"
