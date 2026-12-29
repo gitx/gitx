@@ -23,7 +23,7 @@ typedef NS_ENUM(NSInteger, PBTerminalSessionPlan) {
  * Runs the given command in the terminal application the user has chosen,
  * at the given directory.
  */
-+ (void)runCommand:(NSString *)command inDirectory:(NSURL *)directory;
++ (void)runCommand:(NSString *)command inDirectory:(nullable NSURL *)directory;
 
 /*
  * Bundle identifiers of the terminal applications GitX can drive, in the

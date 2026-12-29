@@ -35,3 +35,5 @@
 #import "PBGitRepository.h"
 // PBGraphCellInfo.swift needs this:
 #import "PBGitGraphLine.h"
+// PBOpenShallowRepositoryErrorRecoveryAttempter.swift needs this:
+#import "PBTerminalUtil.h"
