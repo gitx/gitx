@@ -1,10 +1,5 @@
-//
 //  PBGitStash.m
 //  GitX
-//
-//  Created by Mathias Leppich on 8/1/13.
-//
-//
 
 #import "PBGitStash.h"
 #import "PBGitRef.h"

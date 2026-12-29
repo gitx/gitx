@@ -1,9 +1,5 @@
-//
 //  NSAppearance+PBDarkMode.h
 //  GitX
-//
-//  Created by Etienne on 18/11/2018.
-//
 
 #import <Cocoa/Cocoa.h>
 

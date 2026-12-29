@@ -1,10 +1,5 @@
-//
 //  NSSplitView+GitX.m
 //  GitX
-//
-//  Created by Kent Sutherland on 4/25/17.
-//
-//
 
 #import "NSSplitView+GitX.h"
 

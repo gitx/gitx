@@ -1,10 +1,5 @@
-//
 //  PBAddRemoteSheet.m
 //  GitX
-//
-//  Created by Nathan Kinsinger on 12/8/09.
-//  Copyright 2009 Nathan Kinsinger. All rights reserved.
-//
 
 #import "PBAddRemoteSheet.h"
 #import "PBGitWindowController.h"

@@ -1,9 +1,5 @@
-//
 //  PBSidebarList.m
 //  GitX
-//
-//  Created by Max Langer on 05.12.17.
-//
 
 #import "PBSidebarList.h"
 #import "PBGitSidebarController.h"

@@ -1,9 +1,5 @@
-//
 //  PBSidebarTableViewCell.h
 //  GitX
-//
-//  Created by Max Langer on 02.12.17.
-//
 
 #import <Cocoa/Cocoa.h>
 

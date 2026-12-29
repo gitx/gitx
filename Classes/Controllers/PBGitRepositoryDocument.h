@@ -1,10 +1,5 @@
-//
 //  PBGitRepositoryDocument.h
 //  GitX
-//
-//  Created by Etienne on 31/07/2014.
-//
-//
 
 #import <Cocoa/Cocoa.h>
 

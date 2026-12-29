@@ -1,10 +1,5 @@
-//
 //  PBCommitHookFailedSheet.h
 //  GitX
-//
-//  Created by Sebastian Staudt on 9/12/10.
-//  Copyright 2010 Sebastian Staudt. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 

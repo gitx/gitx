@@ -1,10 +1,5 @@
-//
 //  PBWebController.m
 //  GitX
-//
-//  Created by Pieter de Bie on 08-10-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import "PBWebController.h"
 #import "PBGitRepository.h"

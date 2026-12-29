@@ -1,10 +1,5 @@
-//
 //  PBTask.m
 //  GitX
-//
-//  Created by Etienne on 22/02/2017.
-//
-//
 
 #import "PBTask.h"
 

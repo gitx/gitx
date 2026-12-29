@@ -1,10 +1,5 @@
-//
 //  ObjectiveGit+PBCategories.h
 //  GitX
-//
-//  Created by Etienne on 28/02/2017.
-//
-//
 
 #import "ObjectiveGit+PBCategories.h"
 

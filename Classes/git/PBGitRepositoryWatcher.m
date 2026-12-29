@@ -1,10 +1,6 @@
-//
 //  PBGitRepositoryWatcher.m
 //  GitX
-//
-//  Created by Dave Grijalva on 1/26/09.
-//  Copyright 2009 __MyCompanyName__. All rights reserved.
-//
+
 #import <CoreServices/CoreServices.h>
 
 #import "PBGitRepositoryWatcher.h"

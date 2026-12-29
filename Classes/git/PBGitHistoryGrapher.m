@@ -1,10 +1,5 @@
-//
 //  PBGitHistoryGrapher.m
 //  GitX
-//
-//  Created by Nathan Kinsinger on 2/20/10.
-//  Copyright 2010 Nathan Kinsinger. All rights reserved.
-//
 
 #import "PBGitHistoryGrapher.h"
 #import "PBGitGrapher.h"

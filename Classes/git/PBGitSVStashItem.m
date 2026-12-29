@@ -1,10 +1,5 @@
-//
 //  PBSourceViewStash.m
 //  GitX
-//
-//  Created by Mathias Leppich on 8/1/13.
-//
-//
 
 #import "PBSourceViewGitStashItem.h"
 #import "PBGitRevSpecifier.h"

@@ -21,8 +21,6 @@
 
 	function Brush()
 	{
-		// Created by Peter Atoria @ http://iAtoria.com
-	
 		var inits 	 =  'class interface function package';
 	
 		var keywords =	'-Infinity ...rest Array as AS3 Boolean break case catch const continue Date decodeURI ' + 

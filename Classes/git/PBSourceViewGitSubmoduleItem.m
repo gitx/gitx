@@ -1,10 +1,5 @@
-//
 //  PBSourceViewGitSubmoduleItem.m
 //  GitX
-//
-//  Created by Seth Raphael on 9/14/12.
-//
-//
 
 #import "PBSourceViewGitSubmoduleItem.h"
 

@@ -2,9 +2,6 @@
  *  gitx_askpasswd_main.m
  *  GitX
  *
- *  Created by Uli Kusterer on 19.02.10.
- *  Copyright 2010 The Void Software. All rights reserved.
- *
  */
 
 #include <ApplicationServices/ApplicationServices.h>

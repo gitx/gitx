@@ -1,10 +1,5 @@
-//
 //  PBGitXMessageSheet.m
 //  GitX
-//
-//  Created by BrotherBard on 7/4/10.
-//  Copyright 2010 BrotherBard. All rights reserved.
-//
 
 #import "PBGitXMessageSheet.h"
 #import "PBTask.h"

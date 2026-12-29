@@ -1,10 +1,5 @@
-//
 //  GitXCommitCopier.m
 //  GitX
-//
-//  Created by Sven-S. Porst on 20.12.15.
-//
-//
 
 #import "GitXCommitCopier.h"
 

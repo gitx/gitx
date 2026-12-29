@@ -1,10 +1,5 @@
-//
 //  PBCreateBranchSheet.h
 //  GitX
-//
-//  Created by Nathan Kinsinger on 12/13/09.
-//  Copyright 2009 Nathan Kinsinger. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 

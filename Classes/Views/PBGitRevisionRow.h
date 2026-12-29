@@ -1,9 +1,5 @@
-//
 //  PBGitRevisionRow.h
 //  GitX
-//
-//  Created by Max Langer on 18.01.18.
-//
 
 #import <Cocoa/Cocoa.h>
 

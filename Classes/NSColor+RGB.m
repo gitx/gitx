@@ -1,10 +1,5 @@
-//
 //  NSColor+RGB.m
 //  GitX
-//
-//  Created by Rowan James on 18/08/13.
-//
-//
 
 #import "NSColor+RGB.h"
 
