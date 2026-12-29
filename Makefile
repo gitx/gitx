@@ -256,7 +256,8 @@ build: git-submodule-check framework-check ## Build the app for local use
 
 unit-test: git-submodule-check framework-check ## Run the unit tests, needing no signing, repo or network
 	$(XCODEBUILD) -destination "$(DESTINATION)" \
-		-only-testing:GitXTests $(TEST_SETTINGS) $(RESULT_BUNDLE_ARG) test; \
+		-only-testing:GitXTests $(TEST_SETTINGS) \
+		GITX_SCREENSHOT_REPO= $(RESULT_BUNDLE_ARG) test; \
 		$(CHECK_AGAIN)
 
 test: unit-test ## (alias)

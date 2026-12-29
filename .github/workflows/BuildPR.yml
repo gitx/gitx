@@ -15,6 +15,8 @@ concurrency:
 env:
   # Commit the screenshot UI tests check out as the repo they browse.
   FIXTURE_COMMIT: 52ff1051d0c8e5cf3ee5
+  # Raise to discard every cached screenshot baseline.
+  BASELINE_CACHE_VERSION: 2
 
 jobs:
   build-gitx:
@@ -177,13 +179,25 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No UI-relevant paths changed; skipping the screenshot baseline."
           fi
+      - name: Identify the rendering environment
+        id: ui-environment
+        if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' }}
+        run: |
+          macos=$(sw_vers -buildVersion)
+          xcode=$(xcodebuild -version | awk '/^Build version/ { print $3 }')
+          if [ -z "$macos" ] || [ -z "$xcode" ]; then
+            echo "::error::Could not read the macOS and Xcode builds (macOS '$macos', Xcode '$xcode')."
+            exit 1
+          fi
+          echo "id=macos$macos-xcode$xcode" >> "$GITHUB_OUTPUT"
+          echo "rendering environment: macOS $macos, Xcode $xcode"
       - name: Cache baseline screenshots
         id: baseline-cache
         if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' }}
         uses: actions/cache@v6
         with:
           path: scripts/baseline-screenshots-${{ matrix.abi }}
-          key: baseline-screenshots-${{ steps.baseline-ref.outputs.sha }}-${{ env.FIXTURE_COMMIT }}-${{ matrix.abi }}
+          key: baseline-screenshots-v${{ env.BASELINE_CACHE_VERSION }}-${{ steps.baseline-ref.outputs.sha }}-${{ env.FIXTURE_COMMIT }}-${{ matrix.abi }}-${{ steps.ui-environment.outputs.id }}
       - name: Checkout baseline commit
         if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' && steps.ui-paths.outputs.changed == 'true' && steps.baseline-cache.outputs.cache-hit != 'true' }}
         run: |
@@ -208,6 +222,8 @@ jobs:
           brew link --force --overwrite openssl@3
           make deps
           brew unlink openssl@3 || true
+          echo "Clearing the GitX preferences left by earlier test runs"
+          defaults delete net.phere.GitX || true
           make ui-test \
             ARCH=${{ matrix.abi }} \
             GITX_SCREENSHOT_REPO=/tmp/gitx-screenshot-repo \
@@ -267,6 +283,8 @@ jobs:
       - name: Run tests
         if: ${{ env.variableSet != '' && matrix.abi == 'arm64' && github.event_name == 'pull_request' }}
         run: |
+          echo "Clearing the GitX preferences left by earlier test runs"
+          defaults delete net.phere.GitX || true
           make ui-test \
             ARCH=${{ matrix.abi }} \
             GITX_SCREENSHOT_REPO=/tmp/gitx-screenshot-repo \
