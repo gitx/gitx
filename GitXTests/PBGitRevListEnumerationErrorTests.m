@@ -55,4 +55,19 @@
 										   generation:1]);
 }
 
+// A load holds neither its list nor its repository, so replacing it with a newer
+// one, or closing the window, can leave it without a repository.
+- (void)testALoadWhoseRepositoryIsGoneDoesNotRaise
+{
+	PBGitRevList *revList = [[PBGitRevList alloc] initWithRepository:nil rev:nil shouldGraph:NO];
+	XCTestExpectation *finished = [self expectationWithDescription:@"the load finishes"];
+
+	[revList loadRevisionsWithCompletionBlock:^{
+		[finished fulfill];
+	}];
+
+	[self waitForExpectations:@[ finished ] timeout:10];
+	XCTAssertEqual(revList.commits.count, 0u);
+}
+
 @end

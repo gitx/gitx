@@ -74,6 +74,10 @@
 		PBGitRepository *pbRepo = weakSelf.repository;
 		GTRepository *repo = pbRepo.gtRepo;
 
+		if (repo == nil) {
+			return;
+		}
+
 		NSError *error = nil;
 		GTEnumerator *enu = [[GTEnumerator alloc] initWithRepository:repo error:&error];
 
