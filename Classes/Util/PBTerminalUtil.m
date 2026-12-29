@@ -1,9 +1,5 @@
-//
 //  PBTerminalUtil.m
 //  GitX
-//
-//  Created by Sven on 07.08.16.
-//
 
 #import "PBTerminalUtil.h"
 #import "Terminal.h"

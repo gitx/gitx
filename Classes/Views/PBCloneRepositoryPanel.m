@@ -1,10 +1,5 @@
-//
 //  PBCloneRepositoryPanel.m
 //  GitX
-//
-//  Created by Nathan Kinsinger on 2/7/10.
-//  Copyright 2010 Nathan Kinsinger. All rights reserved.
-//
 
 #import "PBCloneRepositoryPanel.h"
 #import "PBRemoteProgressSheet.h"

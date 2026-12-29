@@ -1,9 +1,5 @@
-//
 //  GitXTextView.m
 //  GitX
-//
-//  Created by NanoTech on 2016-12-14.
-//
 
 #import "GitXTextView.h"
 

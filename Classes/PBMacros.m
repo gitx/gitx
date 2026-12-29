@@ -1,10 +1,5 @@
-//
 //  PBMacros.m
 //  GitX
-//
-//  Created by Etienne on 17/02/2017.
-//
-//
 
 #import "PBMacros.h"
 

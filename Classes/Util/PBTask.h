@@ -1,10 +1,5 @@
-//
 //  PBTask.h
 //  GitX
-//
-//  Created by Etienne on 22/02/2017.
-//
-//
 
 #import <Foundation/Foundation.h>
 

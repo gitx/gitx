@@ -1,9 +1,5 @@
-//
 //  PBOpenShallowRepositoryErrorRecoveryAttempter.m
 //  GitX
-//
-//  Created by Sven on 07.08.16.
-//
 
 #import "PBOpenShallowRepositoryErrorRecoveryAttempter.h"
 #import "PBTerminalUtil.h"

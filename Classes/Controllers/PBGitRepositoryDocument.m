@@ -1,10 +1,5 @@
-//
 //  PBGitRepositoryDocument.m
 //  GitX
-//
-//  Created by Etienne on 31/07/2014.
-//
-//
 
 #import "PBGitRepositoryDocument.h"
 #import "PBGitRepository.h"

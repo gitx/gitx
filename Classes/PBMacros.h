@@ -1,10 +1,5 @@
-//
 //  PBMacros.h
 //  GitX
-//
-//  Created by Etienne on 17/02/2017.
-//
-//
 
 #import <Cocoa/Cocoa.h>
 

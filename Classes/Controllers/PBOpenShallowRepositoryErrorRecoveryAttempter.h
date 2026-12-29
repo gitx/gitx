@@ -1,10 +1,5 @@
-//
 //  PBOpenShallowRepositoryErrorRecoveryAttempter.h
 //  GitX
-//
-//  Created by  Sven on 07.08.16.
-//
-//
 
 #import <Foundation/Foundation.h>
 

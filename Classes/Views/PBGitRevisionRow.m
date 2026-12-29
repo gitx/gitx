@@ -1,9 +1,5 @@
-//
 //  PBGitRevisionRow.m
 //  GitX
-//
-//  Created by Max Langer on 18.01.18.
-//
 
 #import "PBGitRevisionRow.h"
 #import "PBGitCommit.h"

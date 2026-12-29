@@ -1,9 +1,5 @@
-//
 //  PBSidebarTableViewCell.m
 //  GitX
-//
-//  Created by Max Langer on 02.12.17.
-//
 
 #import "PBSidebarTableViewCell.h"
 #import "PBSourceViewBadge.h"

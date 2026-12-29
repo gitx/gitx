@@ -1,10 +1,5 @@
-//
 //  PBGitStash.h
 //  GitX
-//
-//  Created by Mathias Leppich on 8/1/13.
-//
-//
 
 #import <Foundation/Foundation.h>
 #import <ObjectiveGit/ObjectiveGit.h>
