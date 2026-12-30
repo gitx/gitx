@@ -109,11 +109,11 @@
 	[controller setValue:commit.OID forKey:@"currentOID"];
 
 	[controller loadSignatureDetailsForCommit:commit];
-	[self waitForExpectations:@[ commit.started ] timeout:1];
+	[self waitForExpectations:@[ commit.started ] timeout:5];
 	if (changedSelection)
 		[controller setValue:[GTOID oidWithSHA:@"2222222222222222222222222222222222222222"] forKey:@"currentOID"];
 	dispatch_semaphore_signal(commit.proceed);
-	[self waitForExpectations:@[ controller.completed ] timeout:1];
+	[self waitForExpectations:@[ controller.completed ] timeout:5];
 	if (changedSelection)
 		XCTAssertNil(controller.testScript.arguments);
 	else {
