@@ -1081,19 +1081,21 @@
 	[self skipUnlessGitCanChooseLinkStyle];
 
 	[self addWorktreeAt:[self.repositoryURL URLByAppendingPathComponent:@"nested"].path branch:@"nested" relative:NO];
-	[self moveTheMainFolder];
+	NSURL *moved = [self moveTheMainFolder];
 	[self waitUntil:^BOOL {
 		return [self worktreeNamed:@"nested"].hasBrokenLink;
 	}];
 
 	NSError *error = nil;
 	XCTAssertTrue([self.repository repairWorktreeLinksInStyle:PBGitWorktreeLinkStyleAbsolute error:&error], @"%@", error);
+	NSString *expected = [moved URLByAppendingPathComponent:@"nested"].path.stringByResolvingSymlinksInPath;
 	[self waitUntil:^BOOL {
 		PBGitWorktree *nested = [self worktreeNamed:@"nested"];
-		return nested && !nested.hasBrokenLink && !nested.isPrunable;
+		return nested && !nested.hasBrokenLink && !nested.isPrunable &&
+			[nested.path.stringByResolvingSymlinksInPath isEqualToString:expected];
 	}];
 
-	XCTAssertTrue([[self worktreeNamed:@"nested"].path.stringByResolvingSymlinksInPath hasPrefix:self.repositoryURL.path.stringByResolvingSymlinksInPath]);
+	XCTAssertEqualObjects([self worktreeNamed:@"nested"].path.stringByResolvingSymlinksInPath, expected);
 }
 
 - (void)testPruneWaitsWhileAWorktreeMovedWithTheRepository
