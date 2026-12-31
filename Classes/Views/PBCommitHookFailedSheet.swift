@@ -7,7 +7,7 @@ class PBCommitHookFailedSheet: PBGitXMessageSheet {
 
     @objc(initWithWindowNibName:andController:)
     convenience init(windowNibName: String, andController controller: PBGitCommitController) {
-        self.init(windowNibName: windowNibName, windowController: controller.windowController)
+        self.init(windowNibName: windowNibName, windowController: controller.windowController!)
         commitController = controller
     }
 
