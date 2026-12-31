@@ -6,13 +6,13 @@ import Cocoa
 
 @objc(PBAddRemoteSheet)
 class PBAddRemoteSheet: RJModalRepoSheet {
-	@IBOutlet weak var remoteName: NSTextField!
-	@IBOutlet weak var remoteURL: NSTextField!
-	@IBOutlet weak var errorMessage: NSTextField!
+	@IBOutlet dynamic weak var remoteName: NSTextField!
+	@IBOutlet dynamic weak var remoteURL: NSTextField!
+	@IBOutlet dynamic weak var errorMessage: NSTextField!
 
-	@objc var browseSheet: NSOpenPanel?
+	@objc dynamic var browseSheet: NSOpenPanel?
 
-	@IBOutlet var browseAccessoryView: NSView!
+	@IBOutlet dynamic var browseAccessoryView: NSView!
 
 	@objc(beginSheetWithWindowController:completionHandler:)
 	class func beginSheet(withWindowController windowController: PBGitWindowController,

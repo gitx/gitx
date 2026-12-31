@@ -124,8 +124,10 @@
 
 - (PBAddRemoteSheetTestsSheet *)sheet
 {
-	return [[PBAddRemoteSheetTestsSheet alloc] initWithWindowNibName:@"PBAddRemoteSheet"
-													  windowController:self.windowController];
+	PBAddRemoteSheetTestsSheet *sheet = [[PBAddRemoteSheetTestsSheet alloc] initWithWindowNibName:@"PBAddRemoteSheet"
+																				 windowController:self.windowController];
+	XCTAssertNotNil(sheet.window);
+	return sheet;
 }
 
 // The xib names the sheet as its File's Owner and connects its outlets, so the
