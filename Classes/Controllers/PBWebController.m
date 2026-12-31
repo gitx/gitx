@@ -9,11 +9,16 @@
 
 #include <SystemConfiguration/SCNetworkReachability.h>
 
-@interface PBWebController () <WebUIDelegate, WebFrameLoadDelegate, WebResourceLoadDelegate>
-- (void)preferencesChangedWithNotification:(NSNotification *)theNotification;
+@interface PBWebControllerCompatibility () <WebUIDelegate, WebFrameLoadDelegate, WebResourceLoadDelegate>
 @end
 
-@implementation PBWebController
+@interface PBWebControllerCompatibility (PBWebNotifications)
+- (void)preferencesChangedWithNotification:(NSNotification *)theNotification;
+- (void)windowWillStartLiveResizeWithNotification:(NSNotification *)notification;
+- (void)windowDidEndLiveResizeWithNotification:(NSNotification *)notification;
+@end
+
+@implementation PBWebControllerCompatibility
 
 @synthesize startFile, repository;
 
@@ -77,25 +82,12 @@
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
-- (void)didLoad
+- (void)pb_markFinishedLoading
 {
+	finishedLoading = YES;
 }
 
 #pragma mark Delegate methods
-
-- (void)webView:(WebView *)sender didClearWindowObject:(WebScriptObject *)windowObject forFrame:(WebFrame *)frame
-{
-	id script = self.view.windowScriptObject;
-	[script setValue:self forKey:@"Controller"];
-}
-
-- (void)webView:(id)v didFinishLoadForFrame:(id)frame
-{
-	finishedLoading = YES;
-	if ([self respondsToSelector:@selector(didLoad)])
-		[self performSelector:@selector(didLoad)];
-	[self effectiveAppearanceDidChange:nil];
-}
 
 - (void)webView:(WebView *)webView addMessageToConsole:(NSDictionary *)dictionary
 {
@@ -118,28 +110,6 @@
 	}
 
 	return request;
-}
-
-- (void)webView:(WebView *)sender
-	decidePolicyForNavigationAction:(NSDictionary *)actionInformation
-							request:(NSURLRequest *)request
-							  frame:(WebFrame *)frame
-				   decisionListener:(id<WebPolicyDecisionListener>)listener
-{
-	NSString *scheme = [[request URL] scheme];
-	if ([scheme compare:@"http"] == NSOrderedSame ||
-		[scheme compare:@"https"] == NSOrderedSame) {
-		[listener ignore];
-		[[NSWorkspace sharedWorkspace] openURL:[request URL]];
-	} else {
-		[listener use];
-	}
-}
-
-- (NSUInteger)webView:(WebView *)webView
-	dragDestinationActionMaskForDraggingInfo:(id<NSDraggingInfo>)draggingInfo
-{
-	return NSDragOperationNone;
 }
 
 + (BOOL)isSelectorExcludedFromWebScript:(SEL)aSelector
@@ -178,20 +148,6 @@
 	return flags > 0;
 }
 
-- (BOOL)isFeatureEnabled:(NSString *)feature
-{
-	if ([feature isEqualToString:@"gravatar"])
-		return [PBGitDefaults isGravatarEnabled];
-	else if ([feature isEqualToString:@"gist"])
-		return [PBGitDefaults isGistEnabled];
-	else if ([feature isEqualToString:@"confirmGist"])
-		return [PBGitDefaults confirmPublicGists];
-	else if ([feature isEqualToString:@"publicGist"])
-		return [PBGitDefaults isGistPublic];
-	else
-		return YES;
-}
-
 #pragma mark Using async function from JS
 
 - (void)runCommand:(WebScriptObject *)arguments inRepository:(PBGitRepository *)repo callBack:(WebScriptObject *)callBack
@@ -226,25 +182,32 @@
 
 #pragma mark - Notifications
 
-- (void)preferencesChangedWithNotification:(NSNotification *)theNotification
-{
-	[self preferencesChanged];
-}
-
-- (void)windowWillStartLiveResizeWithNotification:(NSNotification *)theNotification
-{
-	self.view.autoresizingMask = NSViewMaxXMargin | NSViewMinYMargin | NSViewMaxYMargin | NSViewHeightSizable;
-}
-
-- (void)windowDidEndLiveResizeWithNotification:(NSNotification *)theNotification
-{
-	self.view.autoresizingMask = NSViewMinXMargin | NSViewMaxXMargin | NSViewMinYMargin | NSViewMaxYMargin | NSViewWidthSizable | NSViewHeightSizable;
-	self.view.frame = [self frameForWebView];
-}
-
 - (NSRect)frameForWebView
 {
 	return self.view.superview.bounds;
 }
 
 @end
+
+void PBWebControllerExposeToScript(PBWebControllerCompatibility *controller)
+{
+	id script = controller.view.windowScriptObject;
+	[script setValue:controller forKey:@"Controller"];
+}
+
+BOOL PBWebControllerIsExternalRequest(id request)
+{
+	NSString *scheme = [[request URL] scheme];
+	return [scheme compare:@"http"] == NSOrderedSame || [scheme compare:@"https"] == NSOrderedSame;
+}
+
+void PBWebControllerOpenExternalRequest(id listener, id request)
+{
+	[listener ignore];
+	[[NSWorkspace sharedWorkspace] openURL:[request URL]];
+}
+
+void PBWebControllerUseNavigation(id listener)
+{
+	[listener use];
+}
