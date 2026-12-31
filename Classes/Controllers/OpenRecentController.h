@@ -1,26 +1,22 @@
 //  OpenRecentController.h
 //  GitX
 
-#import <Cocoa/Cocoa.h>
+#import "OpenRecentControllerCompatibility.h"
 
+NS_ASSUME_NONNULL_BEGIN
 
-@interface OpenRecentController : NSWindowController <NSTableViewDataSource, NSTableViewDelegate> {
-	IBOutlet NSSearchField *searchField;
-	NSURL *selectedResult;
-	IBOutlet NSTableView *resultViewer;
-}
-
-@property (strong) NSMutableArray *currentResults;
-@property (strong) NSMutableArray *possibleResults;
+@interface OpenRecentController : PBOpenRecentControllerCompatibility <NSTableViewDataSource, NSTableViewDelegate>
 
 - (void)hide;
 - (void)show;
 - (void)openSelectedResult;
-- (void)reportFailureToOpen:(NSError *)error;
+- (void)reportFailureToOpen:(nullable NSError *)error;
 
-- (IBAction)doSearch:(id)sender;
-- (IBAction)changeSelection:(id)sender;
-- (IBAction)tableDoubleClick:(id)sender;
+- (IBAction)doSearch:(nullable id)sender;
+- (IBAction)changeSelection:(nullable id)sender;
+- (IBAction)tableDoubleClick:(nullable id)sender;
 
 
 @end
+
+NS_ASSUME_NONNULL_END

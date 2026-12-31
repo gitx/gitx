@@ -96,7 +96,8 @@
 		8F2162AB3C4D5E6F00112264 /* ApplicationControllerUpdaterFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112263 /* ApplicationControllerUpdaterFeed.swift */; };
 		8F2162AB3C4D5E6F00112268 /* DBPrefsWindowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112267 /* DBPrefsWindowLayout.swift */; };
 		4A5D76E214A9A9CC00DF6C68 /* DBPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762914A9A9CC00DF6C68 /* DBPrefsWindowController.m */; };
-		4A5D76E314A9A9CC00DF6C68 /* OpenRecentController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762B14A9A9CC00DF6C68 /* OpenRecentController.m */; };
+		4A5D76E314A9A9CC00DF6C68 /* OpenRecentControllerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762B14A9A9CC00DF6C68 /* OpenRecentControllerCompatibility.m */; };
+		8F2162AB3C4D5E6F0011226A /* OpenRecentController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112269 /* OpenRecentController.swift */; };
 		4A5D76E414A9A9CC00DF6C68 /* PBDiffWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762D14A9A9CC00DF6C68 /* PBDiffWindowController.swift */; };
 		4A5D76E514A9A9CC00DF6C68 /* PBGitCommitController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762F14A9A9CC00DF6C68 /* PBGitCommitController.m */; };
 		4A5D76E614A9A9CC00DF6C68 /* PBGitHistoryController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D763114A9A9CC00DF6C68 /* PBGitHistoryController.m */; };
@@ -625,7 +626,9 @@
 		4A5D762814A9A9CC00DF6C68 /* DBPrefsWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBPrefsWindowController.h; sourceTree = "<group>"; };
 		4A5D762914A9A9CC00DF6C68 /* DBPrefsWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DBPrefsWindowController.m; sourceTree = "<group>"; };
 		4A5D762A14A9A9CC00DF6C68 /* OpenRecentController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OpenRecentController.h; sourceTree = "<group>"; };
-		4A5D762B14A9A9CC00DF6C68 /* OpenRecentController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OpenRecentController.m; sourceTree = "<group>"; };
+		4A5D762B14A9A9CC00DF6C68 /* OpenRecentControllerCompatibility.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OpenRecentControllerCompatibility.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112269 /* OpenRecentController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRecentController.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F0011226B /* OpenRecentControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpenRecentControllerCompatibility.h; sourceTree = "<group>"; };
 		4A5D762C14A9A9CC00DF6C68 /* PBDiffWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBDiffWindowController.h; sourceTree = "<group>"; };
 		4A5D762D14A9A9CC00DF6C68 /* PBDiffWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBDiffWindowController.swift; sourceTree = "<group>"; };
 		4A5D762E14A9A9CC00DF6C68 /* PBGitCommitController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitCommitController.h; sourceTree = "<group>"; };
@@ -1393,7 +1396,9 @@
 				4A5D762814A9A9CC00DF6C68 /* DBPrefsWindowController.h */,
 				4A5D762914A9A9CC00DF6C68 /* DBPrefsWindowController.m */,
 				4A5D762A14A9A9CC00DF6C68 /* OpenRecentController.h */,
-				4A5D762B14A9A9CC00DF6C68 /* OpenRecentController.m */,
+				4A5D762B14A9A9CC00DF6C68 /* OpenRecentControllerCompatibility.m */,
+				8F2162AB3C4D5E6F00112269 /* OpenRecentController.swift */,
+				8F2162AB3C4D5E6F0011226B /* OpenRecentControllerCompatibility.h */,
 				4A5D762C14A9A9CC00DF6C68 /* PBDiffWindowController.h */,
 				4A5D762D14A9A9CC00DF6C68 /* PBDiffWindowController.swift */,
 				4A5D762E14A9A9CC00DF6C68 /* PBGitCommitController.h */,
@@ -2243,7 +2248,8 @@
 				8F2162AB3C4D5E6F00112268 /* DBPrefsWindowLayout.swift in Sources */,
 				4DF173E621A1A67C003CD3CE /* MAKVONotificationCenter.m in Sources */,
 				4A5D76E214A9A9CC00DF6C68 /* DBPrefsWindowController.m in Sources */,
-				4A5D76E314A9A9CC00DF6C68 /* OpenRecentController.m in Sources */,
+				4A5D76E314A9A9CC00DF6C68 /* OpenRecentControllerCompatibility.m in Sources */,
+				8F2162AB3C4D5E6F0011226A /* OpenRecentController.swift in Sources */,
 				4A5D76E414A9A9CC00DF6C68 /* PBDiffWindowController.swift in Sources */,
 				4A5D76E514A9A9CC00DF6C68 /* PBGitCommitController.m in Sources */,
 				4A5D76E614A9A9CC00DF6C68 /* PBGitHistoryController.m in Sources */,
