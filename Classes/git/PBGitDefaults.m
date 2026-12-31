@@ -33,18 +33,8 @@
 #define kCommitDateCustomFormat @"PBCommitDateCustomFormat"
 #define kDefaultCommitDateCustomFormat @"yyyy-MM-dd HH:mm"
 
-@implementation PBDialogWarning
-
-- (instancetype)initWithIdentifier:(NSString *)identifier title:(NSString *)title detail:(NSString *)detail
-{
-	if ((self = [super init])) {
-		_identifier = [identifier copy];
-		_title = [title copy];
-		_detail = [detail copy];
-	}
-	return self;
-}
-
+@interface PBDialogWarning (Initialization)
+- (instancetype)initWithIdentifier:(NSString *)identifier title:(NSString *)title detail:(NSString *)detail;
 @end
 
 @implementation PBGitDefaults

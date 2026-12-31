@@ -7,6 +7,20 @@
 #import "PBGitDefaults.h"
 #import "PBPrefsWindowController.h"
 
+@interface PBDialogWarning (Testing)
+- (instancetype)initWithIdentifier:(NSString *)identifier title:(NSString *)title detail:(NSString *)detail;
+@end
+
+@interface PBDialogWarningSubclass : PBDialogWarning
+@end
+
+@implementation PBDialogWarningSubclass
+- (NSString *)title
+{
+	return @"overridden";
+}
+@end
+
 @interface PBKeyViewRecordingWindow : NSWindow
 @property NSUInteger nextKeyViewRequests;
 @property NSUInteger previousKeyViewRequests;
@@ -117,6 +131,43 @@
 		XCTAssertFalse([seen containsObject:warning.identifier], @"%@ is registered twice", warning.identifier);
 		[seen addObject:warning.identifier];
 	}
+}
+
+- (void)testWarningCopiesItsInputsAndPreservesNil
+{
+	NSMutableString *identifier = [NSMutableString stringWithString:@"identifier"];
+	NSMutableString *title = [NSMutableString stringWithString:@"title"];
+	NSMutableString *detail = [NSMutableString stringWithString:@"detail"];
+	PBDialogWarning *warning = [[PBDialogWarning alloc] initWithIdentifier:identifier title:title detail:detail];
+	[identifier appendString:@" changed"];
+	[title appendString:@" changed"];
+	[detail appendString:@" changed"];
+
+	XCTAssertEqualObjects(warning.identifier, @"identifier");
+	XCTAssertEqualObjects(warning.title, @"title");
+	XCTAssertEqualObjects(warning.detail, @"detail");
+	XCTAssertEqualObjects([warning valueForKey:@"identifier"], @"identifier");
+
+	PBDialogWarning *empty = [[PBDialogWarning alloc] initWithIdentifier:nil title:nil detail:nil];
+	XCTAssertNil(empty.identifier);
+	XCTAssertNil(empty.title);
+	XCTAssertNil(empty.detail);
+	PBDialogWarning *defaultWarning = [PBDialogWarning new];
+	XCTAssertNil(defaultWarning.identifier);
+	XCTAssertNil(defaultWarning.title);
+	XCTAssertNil(defaultWarning.detail);
+}
+
+- (void)testWarningSupportsObjectiveCSubclassAndUTF16
+{
+	unichar surrogate = 0xD800;
+	NSString *identifier = [NSString stringWithCharacters:&surrogate length:1];
+	PBDialogWarning *warning = [[PBDialogWarningSubclass alloc] initWithIdentifier:identifier title:@"title" detail:@"detail"];
+	XCTAssertEqual(warning.identifier.length, 1u);
+	XCTAssertEqual([warning.identifier characterAtIndex:0], surrogate);
+	XCTAssertEqualObjects(warning.title, @"overridden");
+	XCTAssertEqualObjects([warning valueForKey:@"title"], @"overridden");
+	XCTAssertEqualObjects(warning.detail, @"detail");
 }
 
 - (void)testSuppressingAndUnsuppressingOneDialogLeavesTheOthers
