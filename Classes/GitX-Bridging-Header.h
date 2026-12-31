@@ -18,6 +18,7 @@
 #import "PBCommitList.h"
 #import "PBGitRevisionCell.h"
 #import "PBWebHistoryController.h"
+#import "PBWebDiffControllerCompatibility.h"
 #import "PBHistorySearchController.h"
 #import "PBGitHistoryController.h"
 #import "PBGitHistoryGrapherDelegate.h"

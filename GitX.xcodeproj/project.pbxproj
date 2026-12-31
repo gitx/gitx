@@ -104,6 +104,7 @@
 		4A5D76EB14A9A9CC00DF6C68 /* PBPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D763B14A9A9CC00DF6C68 /* PBPrefsWindowController.m */; };
 		4A5D76ED14A9A9CC00DF6C68 /* PBRepositoryDocumentController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D763F14A9A9CC00DF6C68 /* PBRepositoryDocumentController.swift */; };
 		4A5D76EE14A9A9CC00DF6C68 /* PBServicesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D764114A9A9CC00DF6C68 /* PBServicesController.swift */; };
+		D24F302E3A24460DA12D202A /* PBWebDiffController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D202B /* PBWebDiffController.swift */; };
 		4A5D76EF14A9A9CC00DF6C68 /* PBViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D764314A9A9CC00DF6C68 /* PBViewController.m */; };
 		4A5D76F014A9A9CC00DF6C68 /* PBWebChangesController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D764514A9A9CC00DF6C68 /* PBWebChangesController.m */; };
 		4A5D76F114A9A9CC00DF6C68 /* PBWebController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D764714A9A9CC00DF6C68 /* PBWebController.m */; };
@@ -198,6 +199,7 @@
 		4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */; };
 		4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */; };
 		7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */; };
+		D24F302E3A24460DA12D2028 /* PBWebDiffControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2029 /* PBWebDiffControllerTests.m */; };
 		D24F302E3A24460DA12D2023 /* PBGitStashTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2024 /* PBGitStashTests.m */; };
 		D24F302E3A24460DA12D2021 /* PBServicesControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */; };
 		7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */; };
@@ -628,6 +630,8 @@
 		4A5D764114A9A9CC00DF6C68 /* PBServicesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBServicesController.swift; sourceTree = "<group>"; };
 		4A5D764214A9A9CC00DF6C68 /* PBViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBViewController.h; sourceTree = "<group>"; };
 		4A5D764314A9A9CC00DF6C68 /* PBViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBViewController.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D202B /* PBWebDiffController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBWebDiffController.swift; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D202C /* PBWebDiffControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBWebDiffControllerCompatibility.h; sourceTree = "<group>"; };
 		4A5D764414A9A9CC00DF6C68 /* PBWebChangesController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBWebChangesController.h; sourceTree = "<group>"; };
 		4A5D764514A9A9CC00DF6C68 /* PBWebChangesController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBWebChangesController.m; sourceTree = "<group>"; };
 		4A5D764614A9A9CC00DF6C68 /* PBWebController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBWebController.h; sourceTree = "<group>"; };
@@ -834,6 +838,7 @@
 		4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBDialogWarningTests.m; path = GitXTests/PBDialogWarningTests.m; sourceTree = "<group>"; };
 		4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBTerminalHandlerPreferenceTests.m; path = GitXTests/PBTerminalHandlerPreferenceTests.m; sourceTree = "<group>"; };
 		7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryListCleanupTests.m; path = GitXTests/PBGitHistoryListCleanupTests.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2029 /* PBWebDiffControllerTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBWebDiffControllerTests.m; path = GitXTests/PBWebDiffControllerTests.m; sourceTree = "<group>"; };
 		D24F302E3A24460DA12D2024 /* PBGitStashTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitStashTests.m; path = GitXTests/PBGitStashTests.m; sourceTree = "<group>"; };
 		D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBServicesControllerTests.m; path = GitXTests/PBServicesControllerTests.m; sourceTree = "<group>"; };
 		7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryFetchArgumentsTests.m; path = GitXTests/PBGitRepositoryFetchArgumentsTests.m; sourceTree = "<group>"; };
@@ -1033,6 +1038,7 @@
 				4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */,
 				4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */,
 				7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */,
+				D24F302E3A24460DA12D2029 /* PBWebDiffControllerTests.m */,
 				D24F302E3A24460DA12D2024 /* PBGitStashTests.m */,
 				D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */,
 				7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */,
@@ -1372,6 +1378,8 @@
 				4A5D764114A9A9CC00DF6C68 /* PBServicesController.swift */,
 				4A5D764214A9A9CC00DF6C68 /* PBViewController.h */,
 				4A5D764314A9A9CC00DF6C68 /* PBViewController.m */,
+				D24F302E3A24460DA12D202B /* PBWebDiffController.swift */,
+				D24F302E3A24460DA12D202C /* PBWebDiffControllerCompatibility.h */,
 				4A5D764414A9A9CC00DF6C68 /* PBWebChangesController.h */,
 				4A5D764514A9A9CC00DF6C68 /* PBWebChangesController.m */,
 				4A5D764614A9A9CC00DF6C68 /* PBWebController.h */,
@@ -2083,6 +2091,7 @@
 				4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */,
 				4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */,
 				7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */,
+				D24F302E3A24460DA12D2028 /* PBWebDiffControllerTests.m in Sources */,
 				D24F302E3A24460DA12D2023 /* PBGitStashTests.m in Sources */,
 				D24F302E3A24460DA12D2021 /* PBServicesControllerTests.m in Sources */,
 				7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */,
@@ -2192,6 +2201,7 @@
 				6C4855C81D57DCFC0027A7B4 /* PBTerminalUtil.m in Sources */,
 				4A5D76ED14A9A9CC00DF6C68 /* PBRepositoryDocumentController.swift in Sources */,
 				4A5D76EE14A9A9CC00DF6C68 /* PBServicesController.swift in Sources */,
+				D24F302E3A24460DA12D202A /* PBWebDiffController.swift in Sources */,
 				4A5D76EF14A9A9CC00DF6C68 /* PBViewController.m in Sources */,
 				4A5D76F014A9A9CC00DF6C68 /* PBWebChangesController.m in Sources */,
 				4A5D76F114A9A9CC00DF6C68 /* PBWebController.m in Sources */,

@@ -2,38 +2,52 @@
 //  GitX
 
 #import "PBWebDiffController.h"
+#import "PBWebDiffControllerCompatibility.h"
 
+@interface PBWebController (PBWebDiffCompatibility)
+- (void)pb_prepareDiff;
+- (BOOL)pb_diffFinishedLoading;
+@end
 
-@implementation PBWebDiffController
-
-- (void)awakeFromNib
+@implementation PBWebController (PBWebDiffCompatibility)
+- (void)pb_prepareDiff
 {
 	startFile = @"diff";
-	[super awakeFromNib];
-	[diffController addObserver:self
+}
+- (BOOL)pb_diffFinishedLoading
+{
+	return finishedLoading;
+}
+@end
+
+void PBWebDiffPrepare(PBWebController *controller)
+{
+	[controller pb_prepareDiff];
+}
+
+BOOL PBWebDiffFinishedLoading(PBWebController *controller)
+{
+	return [controller pb_diffFinishedLoading];
+}
+
+void PBWebDiffObserve(PBWebController *controller, id diffController)
+{
+	[diffController addObserver:controller
 						keyPath:@"diff"
 						options:0
 						  block:^(MAKVONotification *notification) {
 							  PBDiffWindowController *target = notification.target;
-							  [notification.observer showDiff:target.diff];
+							  [(PBWebDiffController *)notification.observer showDiff:target.diff];
 						  }];
 }
 
-- (void)didLoad
+NSString *PBWebDiffCurrentDiff(id diffController)
 {
-	[self showDiff:diffController.diff];
+	return [diffController diff];
 }
 
-- (void)showDiff:(NSString *)diff
+void PBWebDiffCallScript(PBWebController *controller, NSString *method, NSString *argument)
 {
-	if (diff == nil || !finishedLoading)
-		return;
-
-	id script = self.view.windowScriptObject;
-	if ([diff length] == 0)
-		[script callWebScriptMethod:@"setMessage" withArguments:[NSArray arrayWithObject:@"There are no differences"]];
-	else
-		[script callWebScriptMethod:@"showDiff" withArguments:[NSArray arrayWithObject:diff]];
+	id script = controller.view.windowScriptObject;
+	[script callWebScriptMethod:method withArguments:@[ argument ]];
 }
-
-@end

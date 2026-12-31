@@ -5,9 +5,11 @@
 #import "PBWebController.h"
 #import "PBDiffWindowController.h"
 
-@interface PBWebDiffController : PBWebController {
-	IBOutlet PBDiffWindowController *diffController;
-}
+NS_ASSUME_NONNULL_BEGIN
 
-- (void)showDiff:(NSString *)diff;
+@interface PBWebDiffController : PBWebController
+
+- (void)showDiff:(nullable NSString *)diff;
 @end
+
+NS_ASSUME_NONNULL_END
