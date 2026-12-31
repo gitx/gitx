@@ -57,6 +57,8 @@
 		A1B2C3D4E5F60718293A4BB2 /* PBGraphCellInfoTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4BB1 /* PBGraphCellInfoTests.m */; };
 		61C8E3C096F91B9439791EFA /* PBOpenShallowRepositoryErrorRecoveryAttempterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 64370C77B8B456D558092987 /* PBOpenShallowRepositoryErrorRecoveryAttempterTests.m */; };
 		D8E2F4A6C1B39057482A1C6E /* PBAddRemoteSheetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D8E2F4A6C1B39057482A1C6D /* PBAddRemoteSheetTests.m */; };
+		A1B2C3D4E5F60718293A4BB4 /* PBGitXProtocolTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4BB3 /* PBGitXProtocolTests.m */; };
+		A1B2C3D4E5F60718293A4BB6 /* PBGitXProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4BB5 /* PBGitXProtocol.swift */; };
 		A1B2C3D4E5F60718293A4B78 /* PBQLTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B79 /* PBQLTextView.swift */; };
 		C0A1B2C3D4E5F60718293A43 /* NSColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1B2C3D4E5F60718293A44 /* NSColor+RGB.swift */; };
 		4A40159714067B6300DB9C07 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159614067B6300DB9C07 /* CoreFoundation.framework */; };
@@ -678,6 +680,8 @@
 		4A5D768214A9A9CC00DF6C68 /* PBError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBError.m; sourceTree = "<group>"; };
 		4A5D768314A9A9CC00DF6C68 /* PBGitXProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitXProtocol.h; sourceTree = "<group>"; };
 		4A5D768414A9A9CC00DF6C68 /* PBGitXProtocol.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitXProtocol.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4BB5 /* PBGitXProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitXProtocol.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4BB7 /* PBGitXProtocolCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitXProtocolCompatibility.h; sourceTree = "<group>"; };
 		4A5D768614A9A9CC00DF6C68 /* gitx.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = gitx.m; sourceTree = "<group>"; };
 		4A5D768714A9A9CC00DF6C68 /* gitx_askpasswd_main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = gitx_askpasswd_main.m; sourceTree = "<group>"; };
 		4A5D768814A9A9CC00DF6C68 /* GitXRelativeDateFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GitXRelativeDateFormatter.h; sourceTree = "<group>"; };
@@ -830,6 +834,7 @@
 		A1B2C3D4E5F60718293A4BB1 /* PBGraphCellInfoTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGraphCellInfoTests.m; path = GitXTests/PBGraphCellInfoTests.m; sourceTree = "<group>"; };
 		64370C77B8B456D558092987 /* PBOpenShallowRepositoryErrorRecoveryAttempterTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBOpenShallowRepositoryErrorRecoveryAttempterTests.m; path = GitXTests/PBOpenShallowRepositoryErrorRecoveryAttempterTests.m; sourceTree = "<group>"; };
 		D8E2F4A6C1B39057482A1C6D /* PBAddRemoteSheetTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBAddRemoteSheetTests.m; path = GitXTests/PBAddRemoteSheetTests.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4BB3 /* PBGitXProtocolTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitXProtocolTests.m; path = GitXTests/PBGitXProtocolTests.m; sourceTree = "<group>"; };
 		69760FA8A15F4EA2AD3D034A /* NSStringTruncateTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = NSStringTruncateTests.m; path = GitXTests/NSStringTruncateTests.m; sourceTree = "<group>"; };
 		F32BB2FDCC9ED03109F98102 /* PBGitRevSpecifierTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRevSpecifierTests.m; path = GitXTests/PBGitRevSpecifierTests.m; sourceTree = "<group>"; };
 		661EC20D32B74C04B2DA75E4 /* PBGitHistoryCommitMenuTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryCommitMenuTests.m; path = GitXTests/PBGitHistoryCommitMenuTests.m; sourceTree = "<group>"; };
@@ -1011,6 +1016,7 @@
 				A1B2C3D4E5F60718293A4BB1 /* PBGraphCellInfoTests.m */,
 				64370C77B8B456D558092987 /* PBOpenShallowRepositoryErrorRecoveryAttempterTests.m */,
 				D8E2F4A6C1B39057482A1C6D /* PBAddRemoteSheetTests.m */,
+				A1B2C3D4E5F60718293A4BB3 /* PBGitXProtocolTests.m */,
 				C0A1B2C3D4E5F60718293A42 /* NSColorRGBTests.m */,
 				D0B1C2D3E4F5061728394A52 /* NSSplitViewGitXTests.m */,
 				E1F2A3B4C5D60718293A4B62 /* GitXRelativeDateFormatterTests.m */,
@@ -1390,6 +1396,8 @@
 				4A5D768014A9A9CC00DF6C68 /* PBGitTree.m */,
 				4A5D768314A9A9CC00DF6C68 /* PBGitXProtocol.h */,
 				4A5D768414A9A9CC00DF6C68 /* PBGitXProtocol.m */,
+				A1B2C3D4E5F60718293A4BB5 /* PBGitXProtocol.swift */,
+				A1B2C3D4E5F60718293A4BB7 /* PBGitXProtocolCompatibility.h */,
 				A2F8D0DD17AAB32500580B84 /* PBGitStash.h */,
 				A2F8D0DE17AAB32500580B84 /* PBGitStash.m */,
 				643952751603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.h */,
@@ -2034,6 +2042,7 @@
 				A1B2C3D4E5F60718293A4BB2 /* PBGraphCellInfoTests.m in Sources */,
 				61C8E3C096F91B9439791EFA /* PBOpenShallowRepositoryErrorRecoveryAttempterTests.m in Sources */,
 				D8E2F4A6C1B39057482A1C6E /* PBAddRemoteSheetTests.m in Sources */,
+				A1B2C3D4E5F60718293A4BB4 /* PBGitXProtocolTests.m in Sources */,
 				C0A1B2C3D4E5F60718293A41 /* NSColorRGBTests.m in Sources */,
 				D0B1C2D3E4F5061728394A51 /* NSSplitViewGitXTests.m in Sources */,
 				E1F2A3B4C5D60718293A4B61 /* GitXRelativeDateFormatterTests.m in Sources */,
@@ -2149,6 +2158,7 @@
 				4A5D770C14A9A9CC00DF6C68 /* PBGitTree.m in Sources */,
 				4A5D770D14A9A9CC00DF6C68 /* PBError.m in Sources */,
 				4A5D770E14A9A9CC00DF6C68 /* PBGitXProtocol.m in Sources */,
+				A1B2C3D4E5F60718293A4BB6 /* PBGitXProtocol.swift in Sources */,
 				E1F2A3B4C5D60718293A4B63 /* GitXRelativeDateFormatter.swift in Sources */,
 				4A5D771214A9A9CC00DF6C68 /* main.m in Sources */,
 				2682AABB1929140E00271A4D /* GTOID+JavaScript.m in Sources */,
