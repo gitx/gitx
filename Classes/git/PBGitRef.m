@@ -15,6 +15,14 @@ NSString *const kGitXBranchRefPrefix = @"refs/heads/";
 NSString *const kGitXRemoteRefPrefix = @"refs/remotes/";
 NSString *const kGitXStashRefPrefix = @"refs/stash@";
 
+@interface PBGitRefClassifier : NSObject
++ (BOOL)isBranch:(nullable NSString *)ref;
++ (BOOL)isTag:(nullable NSString *)ref;
++ (BOOL)isRemote:(nullable NSString *)ref;
++ (BOOL)isStash:(nullable NSString *)ref;
++ (BOOL)hasRemoteBranchComponents:(nullable NSString *)ref;
+@end
+
 @interface PBGitRef ()
 
 @property (nonatomic, strong) NSString *ref;
@@ -90,17 +98,17 @@ NSString *const kGitXStashRefPrefix = @"refs/stash@";
 
 - (BOOL)isBranch
 {
-	return [self.ref hasPrefix:kGitXBranchRefPrefix];
+	return [PBGitRefClassifier isBranch:self.ref];
 }
 
 - (BOOL)isTag
 {
-	return [self.ref hasPrefix:kGitXTagRefPrefix];
+	return [PBGitRefClassifier isTag:self.ref];
 }
 
 - (BOOL)isRemote
 {
-	return [self.ref hasPrefix:kGitXRemoteRefPrefix];
+	return [PBGitRefClassifier isRemote:self.ref];
 }
 
 - (BOOL)isRemoteBranch
@@ -108,12 +116,12 @@ NSString *const kGitXStashRefPrefix = @"refs/stash@";
 	if (![self isRemote])
 		return NO;
 
-	return ([[self.ref componentsSeparatedByString:@"/"] count] > 3);
+	return [PBGitRefClassifier hasRemoteBranchComponents:self.ref];
 }
 
 - (BOOL)isStash
 {
-	return [self.ref hasPrefix:kGitXStashRefPrefix];
+	return [PBGitRefClassifier isStash:self.ref];
 }
 
 - (BOOL)isEqualToRef:(PBGitRef *)otherRef

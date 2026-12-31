@@ -123,6 +123,7 @@
 		4A5D76FC14A9A9CC00DF6C68 /* PBGitIndex.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765F14A9A9CC00DF6C68 /* PBGitIndex.m */; };
 		4A5D76FD14A9A9CC00DF6C68 /* PBGitLane.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D766114A9A9CC00DF6C68 /* PBGitLane.mm */; };
 		4A5D76FE14A9A9CC00DF6C68 /* PBGitRef.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D766314A9A9CC00DF6C68 /* PBGitRef.m */; };
+		D24F302E3A24460DA12D2003 /* PBGitRefClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2004 /* PBGitRefClassifier.swift */; };
 		AA01B1000000000000000301 /* PBGitWorktree.m in Sources */ = {isa = PBXBuildFile; fileRef = AA01B1000000000000000201 /* PBGitWorktree.m */; };
 		AA01B1000000000000000801 /* PBSourceViewGitWorktreeItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01B1000000000000000701 /* PBSourceViewGitWorktreeItem.swift */; };
 		4A5D76FF14A9A9CC00DF6C68 /* PBGitRepository.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D766614A9A9CC00DF6C68 /* PBGitRepository.m */; };
@@ -230,6 +231,7 @@
 		09EB95E6AD3341A38EFA5B2F /* PBGitHistoryWorktreeMenuTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 68477EB22B3146C5AAB4FEFA /* PBGitHistoryWorktreeMenuTests.m */; };
 		C71DBB31DC534C74A24F8AAE /* PBGitHistoryWorktreeDoubleClickTests.m in Sources */ = {isa = PBXBuildFile; fileRef = ABEEB20A12E1438085514553 /* PBGitHistoryWorktreeDoubleClickTests.m */; };
 		B3C36868A8854FF8A894C8A9 /* PBGitRefMenuCopyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 86408145151E4E8DA1107CD1 /* PBGitRefMenuCopyTests.m */; };
+		D24F302E3A24460DA12D2001 /* PBGitRefTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2002 /* PBGitRefTests.m */; };
 		D95DB968C64F4AC7B93EA89A /* PBGitRepositoryWorktreeTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C60E5F191BB343B19F63AFE9 /* PBGitRepositoryWorktreeTests.m */; };
 		AA01B1000000000000000501 /* PBGitWorktreeTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA01B1000000000000000401 /* PBGitWorktreeTests.m */; };
 		AA01B1000000000000001001 /* PBGitSidebarWorktreeGroupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA01B1000000000000000901 /* PBGitSidebarWorktreeGroupTests.m */; };
@@ -651,6 +653,7 @@
 		4A5D766114A9A9CC00DF6C68 /* PBGitLane.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PBGitLane.mm; sourceTree = "<group>"; };
 		4A5D766214A9A9CC00DF6C68 /* PBGitRef.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitRef.h; sourceTree = "<group>"; };
 		4A5D766314A9A9CC00DF6C68 /* PBGitRef.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitRef.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2004 /* PBGitRefClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitRefClassifier.swift; sourceTree = "<group>"; };
 		AA01B1000000000000000101 /* PBGitWorktree.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitWorktree.h; sourceTree = "<group>"; };
 		AA01B1000000000000000201 /* PBGitWorktree.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitWorktree.m; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4BA4 /* PBGitWorktreeReasonDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitWorktreeReasonDecoder.swift; sourceTree = "<group>"; };
@@ -862,6 +865,7 @@
 		68477EB22B3146C5AAB4FEFA /* PBGitHistoryWorktreeMenuTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryWorktreeMenuTests.m; path = GitXTests/PBGitHistoryWorktreeMenuTests.m; sourceTree = "<group>"; };
 		ABEEB20A12E1438085514553 /* PBGitHistoryWorktreeDoubleClickTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryWorktreeDoubleClickTests.m; path = GitXTests/PBGitHistoryWorktreeDoubleClickTests.m; sourceTree = "<group>"; };
 		86408145151E4E8DA1107CD1 /* PBGitRefMenuCopyTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRefMenuCopyTests.m; path = GitXTests/PBGitRefMenuCopyTests.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2002 /* PBGitRefTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRefTests.m; path = GitXTests/PBGitRefTests.m; sourceTree = "<group>"; };
 		C60E5F191BB343B19F63AFE9 /* PBGitRepositoryWorktreeTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryWorktreeTests.m; path = GitXTests/PBGitRepositoryWorktreeTests.m; sourceTree = "<group>"; };
 		AA01B1000000000000000401 /* PBGitWorktreeTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitWorktreeTests.m; path = GitXTests/PBGitWorktreeTests.m; sourceTree = "<group>"; };
 		AA01B1000000000000000901 /* PBGitSidebarWorktreeGroupTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitSidebarWorktreeGroupTests.m; path = GitXTests/PBGitSidebarWorktreeGroupTests.m; sourceTree = "<group>"; };
@@ -1056,6 +1060,7 @@
 				68477EB22B3146C5AAB4FEFA /* PBGitHistoryWorktreeMenuTests.m */,
 				ABEEB20A12E1438085514553 /* PBGitHistoryWorktreeDoubleClickTests.m */,
 				86408145151E4E8DA1107CD1 /* PBGitRefMenuCopyTests.m */,
+				D24F302E3A24460DA12D2002 /* PBGitRefTests.m */,
 				C60E5F191BB343B19F63AFE9 /* PBGitRepositoryWorktreeTests.m */,
 				AA01B1000000000000000401 /* PBGitWorktreeTests.m */,
 				AA01B1000000000000000901 /* PBGitSidebarWorktreeGroupTests.m */,
@@ -1380,6 +1385,7 @@
 				4A5D766114A9A9CC00DF6C68 /* PBGitLane.mm */,
 				4A5D766214A9A9CC00DF6C68 /* PBGitRef.h */,
 				4A5D766314A9A9CC00DF6C68 /* PBGitRef.m */,
+				D24F302E3A24460DA12D2004 /* PBGitRefClassifier.swift */,
 				AA01B1000000000000000101 /* PBGitWorktree.h */,
 				AA01B1000000000000000201 /* PBGitWorktree.m */,
 				A1B2C3D4E5F60718293A4BA4 /* PBGitWorktreeReasonDecoder.swift */,
@@ -2092,6 +2098,7 @@
 				09EB95E6AD3341A38EFA5B2F /* PBGitHistoryWorktreeMenuTests.m in Sources */,
 				C71DBB31DC534C74A24F8AAE /* PBGitHistoryWorktreeDoubleClickTests.m in Sources */,
 				B3C36868A8854FF8A894C8A9 /* PBGitRefMenuCopyTests.m in Sources */,
+				D24F302E3A24460DA12D2001 /* PBGitRefTests.m in Sources */,
 				D95DB968C64F4AC7B93EA89A /* PBGitRepositoryWorktreeTests.m in Sources */,
 				AA01B1000000000000000501 /* PBGitWorktreeTests.m in Sources */,
 				AA01B1000000000000001001 /* PBGitSidebarWorktreeGroupTests.m in Sources */,
@@ -2167,6 +2174,7 @@
 				4A5D76FC14A9A9CC00DF6C68 /* PBGitIndex.m in Sources */,
 				4A5D76FD14A9A9CC00DF6C68 /* PBGitLane.mm in Sources */,
 				4A5D76FE14A9A9CC00DF6C68 /* PBGitRef.m in Sources */,
+				D24F302E3A24460DA12D2003 /* PBGitRefClassifier.swift in Sources */,
 				AA01B1000000000000000301 /* PBGitWorktree.m in Sources */,
 				A1B2C3D4E5F60718293A4BA3 /* PBGitWorktreeReasonDecoder.swift in Sources */,
 				AB076A5F75DE4A839A3B9901 /* PBGitWorktreePorcelainParser.swift in Sources */,
