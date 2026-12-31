@@ -10,7 +10,7 @@ class PBSourceViewGitStashItem: PBSourceViewItem {
     @objc let stash: PBGitStash
 
     init(stash: PBGitStash) {
-        let title = "@{\(stash.index)}: \(stash.message)"
+        let title = "@{\(stash.index)}: \(stash.message ?? "(null)")"
         let spec = PBGitRevSpecifier(ref: stash.ref)
 
         self.stash = stash

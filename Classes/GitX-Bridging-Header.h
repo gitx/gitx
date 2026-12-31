@@ -26,8 +26,9 @@
 #import "PBGitDefaults.h"
 #import "PBGitSidebarController.h"
 #import "PBSourceViewItem.h"
-// PBSourceViewGitStashItem.swift and PBSourceViewGitWorktreeItem.swift need these:
-#import "PBGitStash.h"
+// PBGitStash.swift preserves Objective-C nil and exception behavior:
+#import "PBGitStashCompatibility.h"
+// PBSourceViewGitWorktreeItem.swift needs this:
 #import "PBGitWorktree.h"
 // PBRepositoryDocumentController.swift needs these:
 #import "PBGitBinary.h"

@@ -198,6 +198,7 @@
 		4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */; };
 		4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */; };
 		7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */; };
+		D24F302E3A24460DA12D2023 /* PBGitStashTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2024 /* PBGitStashTests.m */; };
 		D24F302E3A24460DA12D2021 /* PBServicesControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */; };
 		7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */; };
 		2F9D30A7C15B4E68B4720A50 /* PBGitBinarySearchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */; };
@@ -292,6 +293,7 @@
 		97CF01FA18A6C5BB00E30F2B /* empty_file.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 97CF01F718A6C5BB00E30F2B /* empty_file.pdf */; };
 		97CF01FB18A6C5BB00E30F2B /* new_file.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 97CF01F818A6C5BB00E30F2B /* new_file.pdf */; };
 		A2F8D0DF17AAB32500580B84 /* PBGitStash.m in Sources */ = {isa = PBXBuildFile; fileRef = A2F8D0DE17AAB32500580B84 /* PBGitStash.m */; };
+		D24F302E3A24460DA12D2025 /* PBGitStash.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2026 /* PBGitStash.swift */; };
 		A2F8D0EB17AAB95E00580B84 /* PBSourceViewGitStashItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F8D0EA17AAB95E00580B84 /* PBSourceViewGitStashItem.swift */; };
 		AABBCC0300000003 /* GitXSwift.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC0200000002 /* GitXSwift.swift */; };
 		BF42F1331E025403004769FF /* GitXTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = BF42F1321E025403004769FF /* GitXTextView.m */; };
@@ -832,6 +834,7 @@
 		4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBDialogWarningTests.m; path = GitXTests/PBDialogWarningTests.m; sourceTree = "<group>"; };
 		4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBTerminalHandlerPreferenceTests.m; path = GitXTests/PBTerminalHandlerPreferenceTests.m; sourceTree = "<group>"; };
 		7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitHistoryListCleanupTests.m; path = GitXTests/PBGitHistoryListCleanupTests.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2024 /* PBGitStashTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitStashTests.m; path = GitXTests/PBGitStashTests.m; sourceTree = "<group>"; };
 		D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBServicesControllerTests.m; path = GitXTests/PBServicesControllerTests.m; sourceTree = "<group>"; };
 		7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitRepositoryFetchArgumentsTests.m; path = GitXTests/PBGitRepositoryFetchArgumentsTests.m; sourceTree = "<group>"; };
 		2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitBinarySearchTests.m; path = GitXTests/PBGitBinarySearchTests.m; sourceTree = "<group>"; };
@@ -943,6 +946,8 @@
 		A1CE3C5CEB7C423189591B5A /* PBCommitList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PBCommitList.swift; sourceTree = "<group>"; };
 		A2F8D0DD17AAB32500580B84 /* PBGitStash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitStash.h; sourceTree = "<group>"; };
 		A2F8D0DE17AAB32500580B84 /* PBGitStash.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitStash.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2026 /* PBGitStash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitStash.swift; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2027 /* PBGitStashCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitStashCompatibility.h; sourceTree = "<group>"; };
 		A2F8D0E917AAB95E00580B84 /* PBSourceViewGitStashItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBSourceViewGitStashItem.h; sourceTree = "<group>"; };
 		A2F8D0EA17AAB95E00580B84 /* PBSourceViewGitStashItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBSourceViewGitStashItem.swift; sourceTree = "<group>"; };
 		AABBCC0100000001 /* GitX-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "GitX-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -1028,6 +1033,7 @@
 				4D3E9F40B12C63D5E7F80A02 /* PBDialogWarningTests.m */,
 				4D3E9F40B12C63D5E7F80902 /* PBTerminalHandlerPreferenceTests.m */,
 				7A1C4E2B0D3F58A9C6B41202 /* PBGitHistoryListCleanupTests.m */,
+				D24F302E3A24460DA12D2024 /* PBGitStashTests.m */,
 				D24F302E3A24460DA12D2022 /* PBServicesControllerTests.m */,
 				7A1C4E2B90D3F5A6C1B80012 /* PBGitRepositoryFetchArgumentsTests.m */,
 				2F9D30A7C15B4E68B4720A51 /* PBGitBinarySearchTests.m */,
@@ -1450,6 +1456,8 @@
 				A1B2C3D4E5F60718293A4BB7 /* PBGitXProtocolCompatibility.h */,
 				A2F8D0DD17AAB32500580B84 /* PBGitStash.h */,
 				A2F8D0DE17AAB32500580B84 /* PBGitStash.m */,
+				D24F302E3A24460DA12D2026 /* PBGitStash.swift */,
+				D24F302E3A24460DA12D2027 /* PBGitStashCompatibility.h */,
 				643952751603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.h */,
 				643952761603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.swift */,
 				4AB057E11652652000DE751D /* PBRepositoryFinder.h */,
@@ -2075,6 +2083,7 @@
 				4D3E9F40B12C63D5E7F80A01 /* PBDialogWarningTests.m in Sources */,
 				4D3E9F40B12C63D5E7F80901 /* PBTerminalHandlerPreferenceTests.m in Sources */,
 				7A1C4E2B0D3F58A9C6B41201 /* PBGitHistoryListCleanupTests.m in Sources */,
+				D24F302E3A24460DA12D2023 /* PBGitStashTests.m in Sources */,
 				D24F302E3A24460DA12D2021 /* PBServicesControllerTests.m in Sources */,
 				7A1C4E2B90D3F5A6C1B80011 /* PBGitRepositoryFetchArgumentsTests.m in Sources */,
 				2F9D30A7C15B4E68B4720A50 /* PBGitBinarySearchTests.m in Sources */,
@@ -2283,6 +2292,7 @@
 				A1B2C3D4E5F60718293A4B85 /* PBSidebarList.swift in Sources */,
 				C0A1B2C3D4E5F60718293A43 /* NSColor+RGB.swift in Sources */,
 				A2F8D0DF17AAB32500580B84 /* PBGitStash.m in Sources */,
+				D24F302E3A24460DA12D2025 /* PBGitStash.swift in Sources */,
 				A2F8D0EB17AAB95E00580B84 /* PBSourceViewGitStashItem.swift in Sources */,
 				AABBCC0300000003 /* GitXSwift.swift in Sources */,
 			);

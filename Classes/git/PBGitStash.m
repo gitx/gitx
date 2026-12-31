@@ -1,44 +1,27 @@
 //  PBGitStash.m
 //  GitX
 
-#import "PBGitStash.h"
-#import "PBGitRef.h"
+#import "PBGitStashCompatibility.h"
 #import "PBGitCommit.h"
 #import "PBGitRepository.h"
 
-@implementation PBGitStash
-
-- (id)initWithRepository:(PBGitRepository *)repo stashOID:(GTOID *)stashOID index:(NSInteger)index message:(NSString *)message
+GTCommit *PBGitStashLookupCommit(PBGitRepository *repo, GTOID *stashOID)
 {
-	self = [self init];
-	if (!self) return nil;
-
-	_index = index;
-	_message = message;
-
-	GTRepository *gtRepo = repo.gtRepo;
 	NSError *error = nil;
-	GTCommit *gtCommit = (GTCommit *)[gtRepo lookUpObjectByOID:stashOID objectType:GTObjectTypeCommit error:&error];
-	NSArray *parents = [gtCommit parents];
-	GTCommit *gtIndexCommit = [parents objectAtIndex:1];
-	GTCommit *gtAncestorCommit = [parents objectAtIndex:0];
-
-	_commit = [[PBGitCommit alloc] initWithRepository:repo andCommit:gtCommit];
-	_indexCommit = [[PBGitCommit alloc] initWithRepository:repo andCommit:gtIndexCommit];
-	_ancestorCommit = [[PBGitCommit alloc] initWithRepository:repo andCommit:gtAncestorCommit];
-
-	return self;
+	return (GTCommit *)[repo.gtRepo lookUpObjectByOID:stashOID objectType:GTObjectTypeCommit error:&error];
 }
 
-- (NSString *)description
+NSArray<GTCommit *> *PBGitStashParents(GTCommit *commit)
 {
-	return [NSString stringWithFormat:@"stash@{%zd}: %@", _index, _message];
+	return [commit parents];
 }
 
-- (PBGitRef *)ref
+GTCommit *PBGitStashParentCommit(NSArray<GTCommit *> *parents, NSUInteger index)
 {
-	NSString *refStr = [NSString stringWithFormat:@"refs/stash@{%zd}", _index];
-	return [[PBGitRef alloc] initWithString:refStr];
+	return [parents objectAtIndex:index];
 }
 
-@end
+PBGitCommit *PBGitStashWrapCommit(PBGitRepository *repo, GTCommit *commit)
+{
+	return [[PBGitCommit alloc] initWithRepository:repo andCommit:commit];
+}
