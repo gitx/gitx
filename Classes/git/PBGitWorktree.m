@@ -11,6 +11,26 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSString *)decode:(NSString *)value;
 @end
 
+@interface PBGitWorktreePorcelainRecord : NSObject
+@property (nonatomic, readonly) NSString *path;
+@property (nonatomic, readonly, nullable) NSString *head;
+@property (nonatomic, readonly, nullable) NSString *branchRefName;
+@property (nonatomic, readonly) BOOL bare;
+@property (nonatomic, readonly) BOOL detached;
+@property (nonatomic, readonly) BOOL current;
+@property (nonatomic, readonly) BOOL main;
+@property (nonatomic, readonly) BOOL locked;
+@property (nonatomic, readonly, nullable) NSString *lockReason;
+@property (nonatomic, readonly) BOOL prunable;
+@property (nonatomic, readonly, nullable) NSString *prunableReason;
+@end
+
+@interface PBGitWorktreePorcelainParser : NSObject
++ (NSArray<PBGitWorktreePorcelainRecord *> *)parse:(nullable NSString *)porcelain
+							 currentWorktreeAtPath:(nullable NSString *)currentPath
+									  decodeReason:(NSString * (^)(NSString *))decodeReason;
+@end
+
 @interface PBGitWorktree ()
 
 @property (nonatomic, copy) NSString *path;
@@ -43,43 +63,26 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSArray<PBGitWorktree *> *)worktreesFromPorcelain:(NSString *)porcelain currentWorktreeAtPath:(nullable NSString *)currentPath
 {
 	NSMutableArray<PBGitWorktree *> *worktrees = [NSMutableArray array];
-	NSString *standardizedCurrent = currentPath.stringByStandardizingPath;
-	PBGitWorktree *worktree = nil;
-
-	for (NSString *line in [porcelain componentsSeparatedByString:@"\n"]) {
-		if ([line hasPrefix:@"worktree "]) {
-			worktree = [[PBGitWorktree alloc] init];
-			worktree.path = [line substringFromIndex:[@"worktree " length]];
-			worktree.current = standardizedCurrent && [worktree.path.stringByStandardizingPath isEqualToString:standardizedCurrent];
-			worktree.main = worktrees.count == 0;
-			[worktrees addObject:worktree];
-			continue;
-		}
-
-		if (!worktree)
-			continue;
-
-		if (line.length == 0) {
-			worktree = nil;
-		} else if ([line isEqualToString:@"bare"]) {
-			worktree.bare = YES;
-		} else if ([line isEqualToString:@"detached"]) {
-			worktree.detached = YES;
-		} else if ([line hasPrefix:@"HEAD "]) {
-			worktree.HEAD = [line substringFromIndex:[@"HEAD " length]];
-		} else if ([line hasPrefix:@"branch "]) {
-			worktree.branchRefName = [line substringFromIndex:[@"branch " length]];
-		} else if ([line isEqualToString:@"locked"]) {
-			worktree.locked = YES;
-		} else if ([line hasPrefix:@"locked "]) {
-			worktree.locked = YES;
-			worktree.lockReason = [self reasonFromValue:[line substringFromIndex:[@"locked " length]]];
-		} else if ([line isEqualToString:@"prunable"]) {
-			worktree.prunable = YES;
-		} else if ([line hasPrefix:@"prunable "]) {
-			worktree.prunable = YES;
-			worktree.prunableReason = [self reasonFromValue:[line substringFromIndex:[@"prunable " length]]];
-		}
+	NSArray<PBGitWorktreePorcelainRecord *> *records =
+		[PBGitWorktreePorcelainParser parse:porcelain
+					  currentWorktreeAtPath:currentPath
+							   decodeReason:^NSString *(NSString *reason) {
+								   return [self reasonFromValue:reason];
+							   }];
+	for (PBGitWorktreePorcelainRecord *record in records) {
+		PBGitWorktree *worktree = [[PBGitWorktree alloc] init];
+		worktree.path = record.path;
+		worktree.HEAD = record.head;
+		worktree.branchRefName = record.branchRefName;
+		worktree.bare = record.bare;
+		worktree.detached = record.detached;
+		worktree.current = record.current;
+		worktree.main = record.main;
+		worktree.locked = record.locked;
+		worktree.lockReason = record.lockReason;
+		worktree.prunable = record.prunable;
+		worktree.prunableReason = record.prunableReason;
+		[worktrees addObject:worktree];
 	}
 
 	return worktrees;
