@@ -1,7 +1,11 @@
 #import <XCTest/XCTest.h>
 
 #import "GitXTextView.h"
-#import "PBCommitMessageView.h"
+
+@interface GitXTextViewProbe : GitXTextView
+@end
+@implementation GitXTextViewProbe
+@end
 
 @interface GitXTextViewTests : XCTestCase
 @property (nonatomic, copy) NSDictionary *savedDefaults;
@@ -12,13 +16,13 @@
 - (NSDictionary<NSString *, NSString *> *)preferenceKeys
 {
 	return @{
-		@"automaticDashSubstitutionEnabled": @"GitXTextViewAutomaticDashSubstitutionEnabled",
-		@"automaticDataDetectionEnabled": @"GitXTextViewAutomaticDataDetectionEnabled",
-		@"automaticLinkDetectionEnabled": @"GitXTextViewAutomaticLinkDetectionEnabled",
-		@"automaticQuoteSubstitutionEnabled": @"GitXTextViewAutomaticQuoteSubstitutionEnabled",
-		@"automaticSpellingCorrectionEnabled": @"GitXTextViewAutomaticSpellingCorrectionEnabled",
-		@"automaticTextReplacementEnabled": @"GitXTextViewAutomaticTextReplacementEnabled",
-		@"smartInsertDeleteEnabled": @"GitXTextViewSmartInsertDeleteEnabled",
+		@"automaticDashSubstitutionEnabled" : @"GitXTextViewAutomaticDashSubstitutionEnabled",
+		@"automaticDataDetectionEnabled" : @"GitXTextViewAutomaticDataDetectionEnabled",
+		@"automaticLinkDetectionEnabled" : @"GitXTextViewAutomaticLinkDetectionEnabled",
+		@"automaticQuoteSubstitutionEnabled" : @"GitXTextViewAutomaticQuoteSubstitutionEnabled",
+		@"automaticSpellingCorrectionEnabled" : @"GitXTextViewAutomaticSpellingCorrectionEnabled",
+		@"automaticTextReplacementEnabled" : @"GitXTextViewAutomaticTextReplacementEnabled",
+		@"smartInsertDeleteEnabled" : @"GitXTextViewSmartInsertDeleteEnabled",
 	};
 }
 
@@ -52,13 +56,13 @@
 - (void)testRegisteredDefaults
 {
 	NSDictionary *expected = @{
-		@"automaticDashSubstitutionEnabled": @NO,
-		@"automaticDataDetectionEnabled": @NO,
-		@"automaticLinkDetectionEnabled": @YES,
-		@"automaticQuoteSubstitutionEnabled": @NO,
-		@"automaticSpellingCorrectionEnabled": @NO,
-		@"automaticTextReplacementEnabled": @NO,
-		@"smartInsertDeleteEnabled": @YES,
+		@"automaticDashSubstitutionEnabled" : @NO,
+		@"automaticDataDetectionEnabled" : @NO,
+		@"automaticLinkDetectionEnabled" : @YES,
+		@"automaticQuoteSubstitutionEnabled" : @NO,
+		@"automaticSpellingCorrectionEnabled" : @NO,
+		@"automaticTextReplacementEnabled" : @NO,
+		@"smartInsertDeleteEnabled" : @YES,
 	};
 	NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
 	for (NSString *property in expected) {
@@ -95,7 +99,7 @@
 
 - (void)testObjectiveCSubclassLoadsAndPersistsPreferences
 {
-	PBCommitMessageView *view = [[PBCommitMessageView alloc] initWithFrame:NSZeroRect];
+	GitXTextViewProbe *view = [[GitXTextViewProbe alloc] initWithFrame:NSZeroRect];
 	NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
 	[defaults setBool:YES forKey:self.preferenceKeys[@"automaticDashSubstitutionEnabled"]];
 	[view awakeFromNib];
