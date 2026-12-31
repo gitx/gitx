@@ -118,7 +118,7 @@
 		D34F7A18C2E940B5A1D6F034 /* PBGitCommitSignatureTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D34F7A18C2E940B5A1D6F035 /* PBGitCommitSignatureTests.m */; };
 		4A5D76F814A9A9CC00DF6C68 /* PBGitGrapher.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765714A9A9CC00DF6C68 /* PBGitGrapher.mm */; };
 		4A5D76F914A9A9CC00DF6C68 /* PBGitGraphLine.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765914A9A9CC00DF6C68 /* PBGitGraphLine.m */; };
-		4A5D76FA14A9A9CC00DF6C68 /* PBGitHistoryGrapher.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.m */; };
+		4A5D76FA14A9A9CC00DF6C68 /* PBGitHistoryGrapher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.swift */; };
 		4A5D76FB14A9A9CC00DF6C68 /* PBGitHistoryList.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765D14A9A9CC00DF6C68 /* PBGitHistoryList.m */; };
 		4A5D76FC14A9A9CC00DF6C68 /* PBGitIndex.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D765F14A9A9CC00DF6C68 /* PBGitIndex.m */; };
 		4A5D76FD14A9A9CC00DF6C68 /* PBGitLane.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D766114A9A9CC00DF6C68 /* PBGitLane.mm */; };
@@ -650,7 +650,8 @@
 		4A5D765814A9A9CC00DF6C68 /* PBGitGraphLine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitGraphLine.h; sourceTree = "<group>"; };
 		4A5D765914A9A9CC00DF6C68 /* PBGitGraphLine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitGraphLine.m; sourceTree = "<group>"; };
 		4A5D765A14A9A9CC00DF6C68 /* PBGitHistoryGrapher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitHistoryGrapher.h; sourceTree = "<group>"; };
-		4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitHistoryGrapher.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
+		4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitHistoryGrapher.swift; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2020 /* PBGitHistoryGrapherDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitHistoryGrapherDelegate.h; sourceTree = "<group>"; };
 		4A5D765C14A9A9CC00DF6C68 /* PBGitHistoryList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = PBGitHistoryList.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		4A5D765D14A9A9CC00DF6C68 /* PBGitHistoryList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitHistoryList.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4A5D765E14A9A9CC00DF6C68 /* PBGitIndex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitIndex.h; sourceTree = "<group>"; };
@@ -1392,7 +1393,8 @@
 				4A5D765814A9A9CC00DF6C68 /* PBGitGraphLine.h */,
 				4A5D765914A9A9CC00DF6C68 /* PBGitGraphLine.m */,
 				4A5D765A14A9A9CC00DF6C68 /* PBGitHistoryGrapher.h */,
-				4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.m */,
+				4A5D765B14A9A9CC00DF6C68 /* PBGitHistoryGrapher.swift */,
+				D24F302E3A24460DA12D2020 /* PBGitHistoryGrapherDelegate.h */,
 				4A5D765C14A9A9CC00DF6C68 /* PBGitHistoryList.h */,
 				4A5D765D14A9A9CC00DF6C68 /* PBGitHistoryList.m */,
 				4A5D765E14A9A9CC00DF6C68 /* PBGitIndex.h */,
@@ -2192,7 +2194,7 @@
 				4A5D76F814A9A9CC00DF6C68 /* PBGitGrapher.mm in Sources */,
 				4A5D76F914A9A9CC00DF6C68 /* PBGitGraphLine.m in Sources */,
 				50DCC65A20111E4000999D3D /* PBGitRevisionRow.swift in Sources */,
-				4A5D76FA14A9A9CC00DF6C68 /* PBGitHistoryGrapher.m in Sources */,
+				4A5D76FA14A9A9CC00DF6C68 /* PBGitHistoryGrapher.swift in Sources */,
 				4A5D76FB14A9A9CC00DF6C68 /* PBGitHistoryList.m in Sources */,
 				4A5D76FC14A9A9CC00DF6C68 /* PBGitIndex.m in Sources */,
 				4A5D76FD14A9A9CC00DF6C68 /* PBGitLane.mm in Sources */,

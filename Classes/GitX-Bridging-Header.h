@@ -20,6 +20,7 @@
 #import "PBWebHistoryController.h"
 #import "PBHistorySearchController.h"
 #import "PBGitHistoryController.h"
+#import "PBGitHistoryGrapherDelegate.h"
 #import "PBGitCommit.h"
 #import "PBGitRef.h"
 #import "PBGitDefaults.h"

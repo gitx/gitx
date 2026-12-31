@@ -2,30 +2,18 @@
 //  GitX
 
 #import <Cocoa/Cocoa.h>
+#import "PBGitHistoryGrapherDelegate.h"
 
+@class GTOID;
+@class PBGitCommit;
 
-#define kCurrentQueueKey @"kCurrentQueueKey"
-#define kNewCommitsKey @"kNewCommitsKey"
+NS_ASSUME_NONNULL_BEGIN
 
+@interface PBGitHistoryGrapher : NSObject
 
-@class PBGitGrapher;
-
-@protocol PBGitHistoryGrapherDelegate <NSObject>
-- (void)updateCommitsFromGrapher:(NSDictionary *)commitData;
-- (void)finishedGraphing;
-@end
-
-
-@interface PBGitHistoryGrapher : NSObject {
-	__weak id<PBGitHistoryGrapherDelegate> delegate;
-	NSOperationQueue *currentQueue;
-
-	NSMutableSet *searchOIDs;
-	PBGitGrapher *grapher;
-	BOOL viewAllBranches;
-}
-
-- (instancetype)initWithBaseCommits:(NSSet *)commits viewAllBranches:(BOOL)viewAll queue:(NSOperationQueue *)queue delegate:(id<PBGitHistoryGrapherDelegate>)theDelegate;
-- (void)graphCommits:(NSArray *)revList;
+- (instancetype)initWithBaseCommits:(NSSet<GTOID *> *)commits viewAllBranches:(BOOL)viewAll queue:(NSOperationQueue *)queue delegate:(nullable id<PBGitHistoryGrapherDelegate>)theDelegate;
+- (void)graphCommits:(nullable NSArray<PBGitCommit *> *)revList;
 
 @end
+
+NS_ASSUME_NONNULL_END
