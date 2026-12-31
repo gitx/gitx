@@ -9,7 +9,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface PBGitRevisionRow : NSTableRowView
 
-@property (weak) PBGitHistoryController *controller;
+@property (weak, nullable) PBGitHistoryController *controller;
 
 @end
 

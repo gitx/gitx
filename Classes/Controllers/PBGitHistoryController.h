@@ -24,14 +24,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (readonly) NSArrayController *commitController;
 @property (readonly) NSTreeController *treeController;
-@property (readonly) PBHistorySearchController *searchController;
+@property (readonly, nullable) PBHistorySearchController *searchController;
 
 @property (assign) NSInteger selectedCommitDetailsIndex;
 @property PBGitTree *gitTree;
 @property NSArray<PBGitCommit *> *webCommits;
 @property NSArray<PBGitCommit *> *selectedCommits;
 
-@property (readonly) PBCommitList *commitList;
+@property (readonly, nullable) PBCommitList *commitList;
 @property (readonly) BOOL singleCommitSelected;
 @property (readonly) BOOL singleNonHeadCommitSelected;
 
