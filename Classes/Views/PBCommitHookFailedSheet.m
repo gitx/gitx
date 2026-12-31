@@ -2,17 +2,12 @@
 //  GitX
 
 #import "PBCommitHookFailedSheet.h"
-#import "PBGitWindowController.h"
+@interface PBCommitHookFailedSheet (FactoryInitializer)
+- (instancetype)initWithWindowNibName:(NSString *)windowNibName andController:(PBGitCommitController *)controller;
+@end
 
-
-@implementation PBCommitHookFailedSheet
-
-@synthesize commitController;
-
-#pragma mark -
-#pragma mark PBCommitHookFailedSheet
-
-
+// Objective-C allocation preserves factory dispatch to subclasses.
+@implementation PBCommitHookFailedSheet (Factory)
 + (void)beginWithMessageText:(NSString *)message
 					infoText:(NSString *)info
 			commitController:(PBGitCommitController *)controller
@@ -23,28 +18,6 @@
 	[sheet beginMessageSheetWithMessageText:message
 								   infoText:info
 						  completionHandler:handler];
-}
-
-- (id)initWithWindowNibName:(NSString *)windowNibName
-			  andController:(PBGitCommitController *)controller;
-{
-	self = [self initWithWindowNibName:windowNibName windowController:controller.windowController];
-	if (!self)
-		return nil;
-
-	self.commitController = controller;
-
-	return self;
-}
-
-- (IBAction)forceCommit:(id)sender
-{
-	[self acceptSheet:sender];
-}
-
-- (IBAction)closeMessageSheet:(id)sender
-{
-	[self cancelSheet:sender];
 }
 
 @end

@@ -43,3 +43,6 @@
 // PBAddRemoteSheet.swift needs these:
 #import "RJModalRepoSheet.h"
 #import "PBGitWindowController.h"
+// PBCommitHookFailedSheet.swift needs its Objective-C superclass and controller:
+#import "PBGitXMessageSheet.h"
+#import "PBGitCommitController.h"
