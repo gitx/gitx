@@ -37,3 +37,6 @@
 #import "PBGitGraphLine.h"
 // PBOpenShallowRepositoryErrorRecoveryAttempter.swift needs this:
 #import "PBTerminalUtil.h"
+// PBAddRemoteSheet.swift needs these:
+#import "RJModalRepoSheet.h"
+#import "PBGitWindowController.h"
