@@ -47,6 +47,64 @@
 
 @end
 
+@interface RJModalSheetWindowProbe : NSObject
+@property (nonatomic, copy) void (^completion)(NSModalResponse);
+@property NSModalResponse lastReturnCode;
+@end
+
+@implementation RJModalSheetWindowProbe
+- (void)beginSheet:(NSWindow *)sheet completionHandler:(void (^)(NSModalResponse))handler
+{
+	self.completion = handler;
+}
+- (void)endSheet:(NSWindow *)sheet returnCode:(NSModalResponse)returnCode
+{
+	self.lastReturnCode = returnCode;
+}
+@end
+
+@interface RJModalSheetControllerProbe : PBGitWindowController
+@property (nonatomic, strong) RJModalSheetWindowProbe *probe;
+@end
+
+@implementation RJModalSheetControllerProbe
+- (NSWindow *)window
+{
+	return (NSWindow *)self.probe;
+}
+@end
+
+@interface RJModalSheetProbe : RJModalRepoSheet
+@end
+
+@implementation RJModalSheetProbe
+- (NSWindow *)window
+{
+	return nil;
+}
+@end
+
+@interface RJModalRepoSheet (ModalSheetTesting)
+- (void)presentSheet;
+- (void)endSheetWithReturnCode:(NSModalResponse)returnCode;
+@end
+
+@interface RJModalSheetDispatchProbe : RJModalSheetProbe
+@property NSUInteger presentations;
+@property NSModalResponse lastReturnCode;
+@end
+
+@implementation RJModalSheetDispatchProbe
+- (void)presentSheet
+{
+	self.presentations++;
+}
+- (void)endSheetWithReturnCode:(NSModalResponse)returnCode
+{
+	self.lastReturnCode = returnCode;
+}
+@end
+
 // -acceptSheet: and -cancelSheet: end the sheet through the window controller's
 // window.  The tests record the hand-over instead, so -addRemote: and
 // -cancelOperation: can be asserted on without presenting anything.
@@ -128,6 +186,89 @@
 																				 windowController:self.windowController];
 	XCTAssertNotNil(sheet.window);
 	return sheet;
+}
+
+- (void)testModalSheetIgnoresTemporaryHideAndCompletesAfterShowingAgain
+{
+	RJModalSheetControllerProbe *controller = [RJModalSheetControllerProbe new];
+	controller.probe = [RJModalSheetWindowProbe new];
+	RJModalSheetProbe *sheet = [[RJModalSheetProbe alloc] initWithWindowNibName:@"unused" windowController:controller];
+	__block NSUInteger completionCount = 0;
+	__block id completedSheet = nil;
+	__block NSModalResponse completedResponse = 0;
+	[sheet beginSheetWithCompletionHandler:^(id finishedSheet, NSModalResponse response) {
+		completionCount++;
+		completedSheet = finishedSheet;
+		completedResponse = response;
+	}];
+	XCTAssertNotNil(controller.probe.completion);
+	[sheet hide];
+	XCTAssertEqual(controller.probe.lastReturnCode, NSModalResponseStop);
+	controller.probe.completion(NSModalResponseStop);
+	XCTAssertEqual(completionCount, 0u);
+	[sheet show];
+	controller.probe.completion(NSModalResponseOK);
+	XCTAssertEqual(completionCount, 1u);
+	XCTAssertEqual(completedSheet, sheet);
+	XCTAssertEqual(completedResponse, NSModalResponseOK);
+	controller.probe.completion = nil;
+}
+
+- (void)testModalSheetActionsSendTheExpectedReturnCodes
+{
+	RJModalSheetControllerProbe *controller = [RJModalSheetControllerProbe new];
+	controller.probe = [RJModalSheetWindowProbe new];
+	RJModalSheetProbe *sheet = [[RJModalSheetProbe alloc] initWithWindowNibName:@"unused" windowController:controller];
+	[sheet acceptSheet:nil];
+	XCTAssertEqual(controller.probe.lastReturnCode, NSModalResponseOK);
+	[sheet cancelSheet:nil];
+	XCTAssertEqual(controller.probe.lastReturnCode, NSModalResponseCancel);
+	[sheet dismiss];
+	XCTAssertEqual(controller.probe.lastReturnCode, NSModalResponseAbort);
+	[sheet cancelOperation:nil];
+	XCTAssertEqual(controller.probe.lastReturnCode, NSModalResponseCancel);
+}
+
+- (void)testModalSheetRejectsMissingWindowController
+{
+	XCTAssertThrows([[RJModalSheetProbe alloc] initWithWindowNibName:@"unused" windowController:nil]);
+	RJModalSheetControllerProbe *controller = [RJModalSheetControllerProbe new];
+	RJModalSheetProbe *sheet = [[RJModalSheetProbe alloc] initWithWindowNibName:@"unused" windowController:controller];
+	sheet.windowController = nil;
+	XCTAssertThrows([sheet beginSheetWithCompletionHandler:nil]);
+	XCTAssertThrows([sheet hide]);
+}
+
+- (void)testModalSheetActionsDispatchToSubclassOverrides
+{
+	RJModalSheetDispatchProbe *sheet = [[RJModalSheetDispatchProbe alloc] initWithWindowNibName:@"unused"];
+	[sheet beginSheetWithCompletionHandler:nil];
+	[sheet show];
+	XCTAssertEqual(sheet.presentations, 2u);
+	[sheet hide];
+	XCTAssertEqual(sheet.lastReturnCode, NSModalResponseStop);
+	[sheet cancelSheet:nil];
+	XCTAssertEqual(sheet.lastReturnCode, NSModalResponseCancel);
+	[sheet dismiss];
+	XCTAssertEqual(sheet.lastReturnCode, NSModalResponseAbort);
+}
+
+- (void)testModalSheetCompletionUsesTheCurrentHandler
+{
+	RJModalSheetControllerProbe *controller = [RJModalSheetControllerProbe new];
+	controller.probe = [RJModalSheetWindowProbe new];
+	RJModalSheetProbe *sheet = [[RJModalSheetProbe alloc] initWithWindowNibName:@"unused" windowController:controller];
+	__block NSUInteger firstCount = 0;
+	__block NSUInteger secondCount = 0;
+	[sheet beginSheetWithCompletionHandler:^(id finishedSheet, NSModalResponse response) { firstCount++; }];
+	void (^firstPresentation)(NSModalResponse) = controller.probe.completion;
+	[sheet beginSheetWithCompletionHandler:^(id finishedSheet, NSModalResponse response) { secondCount++; }];
+	firstPresentation(NSModalResponseOK);
+	XCTAssertEqual(firstCount, 0u);
+	XCTAssertEqual(secondCount, 1u);
+	[sheet beginSheetWithCompletionHandler:nil];
+	XCTAssertNoThrow(firstPresentation(NSModalResponseOK));
+	controller.probe.completion = nil;
 }
 
 // The xib names the sheet as its File's Owner and connects its outlets, so the

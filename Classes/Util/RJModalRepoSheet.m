@@ -1,21 +1,15 @@
-//  RJModalRepoSheet.m
-//  GitX
-
-#import "RJModalRepoSheet.h"
+#import "RJModalRepoSheetCompatibility.h"
 
 #import "PBGitRepository.h"
-#import "PBGitWindowController.h"
 #import "PBGitRepositoryDocument.h"
+#import "PBGitWindowController.h"
 
-@interface RJModalRepoSheet () {
+@interface RJModalRepoSheetCompatibility () {
 	BOOL _hasWindowController;
 }
-
-@property (copy) RJSheetCompletionHandler completionHandler;
-
 @end
 
-@implementation RJModalRepoSheet
+@implementation RJModalRepoSheetCompatibility
 
 @dynamic document;
 
@@ -24,16 +18,13 @@
 	return [super initWithWindowNibName:windowNibName];
 }
 
-- (instancetype)initWithWindowNibName:(NSString *)windowNibName windowController:(nonnull PBGitWindowController *)windowController
+- (instancetype)initWithWindowNibName:(NSString *)windowNibName windowController:(PBGitWindowController *)windowController
 {
 	NSParameterAssert(windowController != nil);
-
 	self = [super initWithWindowNibName:windowNibName owner:self];
 	if (!self) return nil;
-
 	_windowController = windowController;
 	_hasWindowController = YES;
-
 	return self;
 }
 
@@ -47,78 +38,41 @@
 	return self.document.repository;
 }
 
-- (void)beginSheetWithCompletionHandler:(RJSheetCompletionHandler)handler
+- (void)pb_presentWithCompletionHandler:(void (^)(NSModalResponse))handler
 {
-	// Stash the completion handler so we can setup this sheet again in -show
-	self.completionHandler = handler;
-
-	[self presentSheet];
-}
-
-- (void)presentSheet
-{
-	NSAssert(!_hasWindowController || self.windowController != nil, @"-beginSheetWithCompletionHandler: called with nil windowController");
-
-	void (^modalHandler)(NSModalResponse returnCode) = ^(NSModalResponse returnCode) {
-		if (returnCode == NSModalResponseStop) {
-			// Something called -hide on us, because it needed to display another sheet.
-			// Don't call our handler, because we're not actually done yet.
-			return;
-		}
-
-		if (self.completionHandler) {
-			self.completionHandler(self, returnCode);
-		}
-	};
-
+#ifndef NS_BLOCK_ASSERTIONS
+	if (_hasWindowController && !self.windowController) {
+		[[NSAssertionHandler currentHandler] handleFailureInMethod:@selector(presentSheet)
+															object:self
+															  file:[NSString stringWithUTF8String:__FILE__]
+														lineNumber:__LINE__
+													   description:@"-beginSheetWithCompletionHandler: called with nil windowController"];
+	}
+#endif
 	if (_hasWindowController) {
-		[self.windowController.window beginSheet:self.window completionHandler:modalHandler];
+		[self.windowController.window beginSheet:self.window completionHandler:handler];
 	} else {
-		NSInteger modalResponseMaybe = [NSApp runModalForWindow:self.window];
-		modalHandler(modalResponseMaybe);
+		NSInteger response = [NSApp runModalForWindow:self.window];
+		handler(response);
 	}
 }
 
-- (void)endSheetWithReturnCode:(NSModalResponse)returnCode
+- (void)pb_endWithReturnCode:(NSModalResponse)returnCode
 {
-	NSAssert(!_hasWindowController || self.windowController != nil, @"-endSheetWithReturnCode: called with nil windowController");
-
+#ifndef NS_BLOCK_ASSERTIONS
+	if (_hasWindowController && !self.windowController) {
+		[[NSAssertionHandler currentHandler] handleFailureInMethod:@selector(endSheetWithReturnCode:)
+															object:self
+															  file:[NSString stringWithUTF8String:__FILE__]
+														lineNumber:__LINE__
+													   description:@"-endSheetWithReturnCode: called with nil windowController"];
+	}
+#endif
 	if (_hasWindowController) {
 		[self.windowController.window endSheet:self.window returnCode:returnCode];
 	} else {
 		[NSApp endSheet:self.window returnCode:returnCode];
 	}
-}
-
-- (IBAction)acceptSheet:(id)sender
-{
-	[self endSheetWithReturnCode:NSModalResponseOK];
-}
-
-- (IBAction)cancelSheet:(id)sender
-{
-	[self endSheetWithReturnCode:NSModalResponseCancel];
-}
-
-- (void)show
-{
-	[self presentSheet];
-}
-
-- (void)hide
-{
-	[self endSheetWithReturnCode:NSModalResponseStop];
-}
-
-- (void)dismiss
-{
-	[self endSheetWithReturnCode:NSModalResponseAbort];
-}
-
-// For Cmd-. support
-- (IBAction)cancelOperation:(id)sender
-{
-	[self cancelSheet:self];
 }
 
 @end

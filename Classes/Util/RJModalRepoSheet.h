@@ -1,26 +1,11 @@
 //  RJModalRepoSheet.h
 //  GitX
 
-#import <Cocoa/Cocoa.h>
-
-@class PBGitRepository;
-@class PBGitWindowController;
-@class PBGitRepositoryDocument;
+#import "RJModalRepoSheetCompatibility.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface RJModalRepoSheet : NSWindowController
-
-@property (nonnull, strong) PBGitWindowController *windowController;
-@property (nonnull, assign) PBGitRepositoryDocument *document;
-@property (nonnull, readonly) PBGitRepository *repository;
-
-- (instancetype)initWithWindowNibName:(NSString *)windowNibName windowController:(PBGitWindowController *)windowController;
-- (instancetype)initWithWindowNibName:(NSString *)windowNibName;
-
-- (instancetype)init NS_UNAVAILABLE;
-
-typedef void (^RJSheetCompletionHandler)(id sheet, NSModalResponse returnCode);
+@interface RJModalRepoSheet : RJModalRepoSheetCompatibility
 
 - (void)beginSheetWithCompletionHandler:(nullable RJSheetCompletionHandler)handler;
 

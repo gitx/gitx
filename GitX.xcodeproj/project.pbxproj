@@ -189,6 +189,7 @@
 		4AB057E31652652000DE751D /* PBRepositoryFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB057E21652652000DE751D /* PBRepositoryFinder.swift */; };
 		4AB057E41652652000DE751D /* PBRepositoryFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB057E21652652000DE751D /* PBRepositoryFinder.swift */; };
 		4AB71FF814B7EDD400F1DFFC /* RJModalRepoSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4AB71FF714B7EDD400F1DFFC /* RJModalRepoSheet.m */; };
+		8F2162AB3C4D5E6F0011227C /* RJModalRepoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011227B /* RJModalRepoSheet.swift */; };
 		4AC42F7D16BFBADA007CCA3A /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159814067B7A00DB9C07 /* AppKit.framework */; };
 		CC00000EA00000E /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A40159814067B7A00DB9C07 /* AppKit.framework */; };
 		4D3FB3E7198AEAAF000B4A58 /* PBGitRepositoryDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3FB3E6198AEAAF000B4A58 /* PBGitRepositoryDocument.m */; };
@@ -821,6 +822,8 @@
 		4AB057E21652652000DE751D /* PBRepositoryFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBRepositoryFinder.swift; sourceTree = "<group>"; };
 		4AB71FF614B7EDD400F1DFFC /* RJModalRepoSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RJModalRepoSheet.h; sourceTree = "<group>"; };
 		4AB71FF714B7EDD400F1DFFC /* RJModalRepoSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RJModalRepoSheet.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F0011227B /* RJModalRepoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RJModalRepoSheet.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F0011227D /* RJModalRepoSheetCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RJModalRepoSheetCompatibility.h; sourceTree = "<group>"; };
 		4D3FB3E5198AEAAF000B4A58 /* PBGitRepositoryDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitRepositoryDocument.h; sourceTree = "<group>"; };
 		4D3FB3E6198AEAAF000B4A58 /* PBGitRepositoryDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitRepositoryDocument.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4D5AB87F2286DE58003CD3CE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1570,6 +1573,8 @@
 				6C4855C71D57DCFC0027A7B4 /* PBTerminalUtil.m */,
 				4AB71FF614B7EDD400F1DFFC /* RJModalRepoSheet.h */,
 				4AB71FF714B7EDD400F1DFFC /* RJModalRepoSheet.m */,
+				8F2162AB3C4D5E6F0011227B /* RJModalRepoSheet.swift */,
+				8F2162AB3C4D5E6F0011227D /* RJModalRepoSheetCompatibility.h */,
 				6C2581091C2720E60080A89A /* GitXCommitCopier.h */,
 				A1B2C3D4E5F6478A9B0C1D21 /* GitXCommitCopier.swift */,
 				4DECFBB01E662962004C3A6F /* ObjectiveGit+PBCategories.h */,
@@ -2397,6 +2402,7 @@
 				BF42F1331E025403004769FF /* GitXTextView.m in Sources */,
 				8F2162AB3C4D5E6F00112246 /* GitXTextView.swift in Sources */,
 				4AB71FF814B7EDD400F1DFFC /* RJModalRepoSheet.m in Sources */,
+				8F2162AB3C4D5E6F0011227C /* RJModalRepoSheet.swift in Sources */,
 				643952771603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.swift in Sources */,
 				4AB057E31652652000DE751D /* PBRepositoryFinder.swift in Sources */,
 				A1B2C3D4E5F60718293A4B85 /* PBSidebarList.swift in Sources */,
