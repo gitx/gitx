@@ -8,18 +8,23 @@
 
 @class PBGitRepository;
 
+NS_ASSUME_NONNULL_BEGIN
 
 @interface PBCreateTagSheet : RJModalRepoSheet
 
-+ (void)beginSheetWithRefish:(id<PBGitRefish>)refish windowController:(PBGitWindowController *)windowController completionHandler:(RJSheetCompletionHandler)handler;
+- (IBAction)createTag:(nullable id)sender;
+- (IBAction)closeCreateTagSheet:(nullable id)sender;
 
-- (IBAction)createTag:(id)sender;
-- (IBAction)closeCreateTagSheet:(id)sender;
+@property (nonatomic, strong, nullable) id<PBGitRefish> targetRefish;
 
-@property (nonatomic, strong) id<PBGitRefish> targetRefish;
-
-@property (nonatomic, weak) IBOutlet NSTextField *tagNameField;
-@property (nonatomic, strong) IBOutlet NSTextView *tagMessageText;
-@property (nonatomic, weak) IBOutlet NSTextField *errorMessageField;
+@property (nonatomic, weak, nullable) IBOutlet NSTextField *tagNameField;
+@property (nonatomic, strong, nullable) IBOutlet NSTextView *tagMessageText;
+@property (nonatomic, weak, nullable) IBOutlet NSTextField *errorMessageField;
 
 @end
+
+@interface PBCreateTagSheet (Factory)
++ (void)beginSheetWithRefish:(nullable id<PBGitRefish>)refish windowController:(PBGitWindowController *)windowController completionHandler:(nullable RJSheetCompletionHandler)handler;
+@end
+
+NS_ASSUME_NONNULL_END
