@@ -10,12 +10,17 @@
 #import "PBGitRevSpecifier.h"
 #import <stdatomic.h>
 
-@interface PBWebHistoryController ()
+@interface PBWebHistoryControllerCompatibility ()
 @property (nonatomic) atomic_ulong commitSummaryGeneration;
-@property (nonatomic) NSUInteger signatureDetailsGeneration;
 @end
 
-@implementation PBWebHistoryController
+@interface PBWebHistoryControllerCompatibility (PBWebHistorySwiftMethods)
+- (void)changeContentTo:(NSArray *)commits;
+- (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit;
+- (void)commitSummaryLoaded:(NSString *)summary forOID:(GTOID *)oid;
+@end
+
+@implementation PBWebHistoryControllerCompatibility
 
 @synthesize diff;
 
@@ -50,17 +55,24 @@
 	[self changeContentTo:historyController.webCommits];
 }
 
-- (void)changeContentTo:(NSArray<PBGitCommit *> *)commits
+- (BOOL)pb_matchesOID:(id)oid
 {
-	if (commits == nil || commits.count == 0 || !finishedLoading) {
-		return;
-	}
+	return [currentOID isEqual:oid];
+}
 
-	if (commits.count == 1) {
-		[self changeContentToCommit:commits.firstObject];
-	} else {
-		[self changeContentToMultipleSelectionMessage];
-	}
+- (BOOL)pb_finishedLoading
+{
+	return finishedLoading;
+}
+
+- (void)pb_showFirstCommit:(id)commits
+{
+	[self changeContentToCommit:[commits firstObject]];
+}
+
+- (void)pb_showMultipleSelection
+{
+	[self changeContentToMultipleSelectionMessage];
 }
 
 - (void)changeContentToMultipleSelectionMessage
@@ -182,32 +194,6 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 	});
 }
 
-- (void)loadSignatureDetailsForCommit:(PBGitCommit *)commit
-{
-	GTOID *oid = commit.OID;
-	NSUInteger generation = ++self.signatureDetailsGeneration;
-	static NSOperationQueue *queue;
-	static dispatch_once_t onceToken;
-	dispatch_once(&onceToken, ^{
-		queue = [[NSOperationQueue alloc] init];
-		queue.maxConcurrentOperationCount = 4;
-	});
-	[queue addOperationWithBlock:^{
-		__block BOOL stillSelected;
-		dispatch_sync(dispatch_get_main_queue(), ^{
-			stillSelected = generation == self.signatureDetailsGeneration && [self->currentOID isEqual:oid];
-		});
-		if (!stillSelected)
-			return;
-
-		NSString *details = commit.signatureDetails;
-		dispatch_async(dispatch_get_main_queue(), ^{
-			if (details && generation == self.signatureDetailsGeneration)
-				[self signatureDetailsLoaded:details forOID:oid];
-		});
-	}];
-}
-
 - (void)signaturesInvalidated:(NSNotification *)notification
 {
 	self.signatureDetailsGeneration++;
@@ -222,13 +208,6 @@ static NSUInteger reallyGetFileSize(GTRepository *repo, GTDiffFile *file)
 			self->currentOID = nil;
 		}
 	});
-}
-
-- (void)signatureDetailsLoaded:(NSString *)details forOID:(GTOID *)oid
-{
-	if ([currentOID isEqual:oid]) {
-		[[self script] callWebScriptMethod:@"loadSignatureDetails" withArguments:@[ details ]];
-	}
 }
 
 - (void)signatureStatusChanged:(NSNotification *)notification
@@ -333,16 +312,6 @@ static NSDictionary *loadCommitSummary(GTRepository *repo, GTCommit *commit, BOO
 	};
 }
 
-- (void)commitSummaryLoaded:(NSString *)summaryJSON forOID:(GTOID *)summaryOID
-{
-	if (![currentOID isEqual:summaryOID]) {
-		// a different summary finished loading late
-		return;
-	}
-
-	[self.view.windowScriptObject callWebScriptMethod:@"loadCommitDiff" withArguments:@[ summaryJSON ]];
-}
-
 - (void)selectCommit:(NSString *)sha
 {
 	[historyController selectCommit:[GTOID oidWithSHA:sha]];
@@ -415,11 +384,34 @@ static NSDictionary *loadCommitSummary(GTRepository *repo, GTCommit *commit, BOO
 }
 
 
-- (void)preferencesChanged
+@end
+
+NSUInteger PBWebHistoryCommitCount(id commits)
 {
-	dispatch_async(dispatch_get_main_queue(), ^{
-		[[self script] callWebScriptMethod:@"enableFeatures" withArguments:nil];
-	});
+	return [commits count];
 }
 
-@end
+NSObject *PBWebHistoryCommitOID(id commit)
+{
+	return [commit OID];
+}
+
+NSObject *PBWebHistorySignatureDetails(id commit)
+{
+	return [commit signatureDetails];
+}
+
+void PBWebHistoryShowSignatureDetails(PBWebHistoryControllerCompatibility *controller, id details)
+{
+	[[controller script] callWebScriptMethod:@"loadSignatureDetails" withArguments:@[ details ]];
+}
+
+void PBWebHistoryShowSummary(PBWebHistoryControllerCompatibility *controller, id summary)
+{
+	[controller.view.windowScriptObject callWebScriptMethod:@"loadCommitDiff" withArguments:@[ summary ]];
+}
+
+void PBWebHistoryEnableFeatures(PBWebHistoryControllerCompatibility *controller)
+{
+	[[controller script] callWebScriptMethod:@"enableFeatures" withArguments:nil];
+}
