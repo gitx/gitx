@@ -135,6 +135,15 @@ static CGFloat PBRelativeLuminance(NSColor *color)
 						  @"the lock should dim along with the checkmark when the window goes inactive");
 }
 
+- (void)testTheLockUpdatesWhenTheBackgroundStyleChanges
+{
+	NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 320, 240) styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
+	PBSidebarTableViewCell *cell = [self lockedCellEmphasized:NO inWindow:window];
+
+	cell.backgroundStyle = NSBackgroundStyleEmphasized;
+	XCTAssertEqualObjects([self lockTintOf:cell], [PBSourceViewBadge badgeColorForCell:cell]);
+}
+
 - (void)testEmphasizedRowInAMainWindowGivesTheCheckmarkTheHighlightColour
 {
 	NSTableCellView *cell = [self cellEmphasized:YES inMainWindow:YES];
