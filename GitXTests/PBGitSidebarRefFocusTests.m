@@ -19,6 +19,14 @@
 
 @interface PBGitSidebarController (RefFocusTesting)
 - (void)clicked:(id)sender;
+- (void)reloadPreservingSelection;
+- (id)outlineView:(NSOutlineView *)view child:(NSInteger)index ofItem:(id)item;
+- (NSInteger)outlineView:(NSOutlineView *)view numberOfChildrenOfItem:(id)item;
+- (BOOL)outlineView:(NSOutlineView *)view isItemExpandable:(id)item;
+- (BOOL)outlineView:(NSOutlineView *)view isGroupItem:(id)item;
+- (BOOL)outlineView:(NSOutlineView *)view shouldSelectItem:(id)item;
+- (BOOL)outlineView:(NSOutlineView *)view shouldShowOutlineCellForItem:(id)item;
+- (id)outlineView:(NSOutlineView *)view objectValueForTableColumn:(NSTableColumn *)column byItem:(id)item;
 @end
 
 @interface PBRefFocusStubClick : NSObject
@@ -202,6 +210,43 @@
 
 	XCTAssertEqualObjects([self selectedRefName], @"refs/heads/branch_099");
 	XCTAssertTrue([self selectedRowIsOnScreen], @"the selected row is scrolled out of view");
+}
+
+- (void)testSelectingAMissingRefDoesNotChangeTheSelection
+{
+	PBGitSidebarController *sidebar = self.windowController.sidebarViewController;
+	NSInteger selectedRow = sidebar.sourceView.selectedRow;
+	PBGitRevSpecifier *branch = self.repository.currentBranch;
+	[sidebar selectAndRevealRef:[PBGitRef refFromString:@"refs/heads/not-present"]];
+	XCTAssertEqual(sidebar.sourceView.selectedRow, selectedRow);
+	XCTAssertEqual(self.repository.currentBranch, branch);
+}
+
+- (void)testReloadPreservesTheSelectedItem
+{
+	PBGitSidebarController *sidebar = self.windowController.sidebarViewController;
+	[sidebar selectAndRevealRef:[PBGitRef refFromString:@"refs/heads/branch_050"]];
+	id selected = [sidebar.sourceView itemAtRow:sidebar.sourceView.selectedRow];
+	PBGitRevSpecifier *branch = self.repository.currentBranch;
+	[sidebar reloadPreservingSelection];
+	XCTAssertEqual([sidebar.sourceView itemAtRow:sidebar.sourceView.selectedRow], selected);
+	XCTAssertEqual(self.repository.currentBranch, branch);
+}
+
+- (void)testSidebarOutlineDataSourceHandlesRootsAndMissingItems
+{
+	PBGitSidebarController *sidebar = self.windowController.sidebarViewController;
+	PBSourceViewItem *group = sidebar.items.firstObject;
+	XCTAssertEqual([sidebar outlineView:nil numberOfChildrenOfItem:nil], sidebar.items.count);
+	XCTAssertEqual([sidebar outlineView:nil child:0 ofItem:nil], group);
+	XCTAssertEqual([sidebar outlineView:nil numberOfChildrenOfItem:group], group.sortedChildren.count);
+	XCTAssertEqual([sidebar outlineView:nil isItemExpandable:group], group.sortedChildren.count > 0);
+	XCTAssertTrue([sidebar outlineView:nil isGroupItem:group]);
+	XCTAssertFalse([sidebar outlineView:nil isGroupItem:nil]);
+	XCTAssertTrue([sidebar outlineView:nil shouldSelectItem:nil]);
+	XCTAssertTrue([sidebar outlineView:nil shouldShowOutlineCellForItem:nil]);
+	XCTAssertNil([sidebar outlineView:nil objectValueForTableColumn:nil byItem:nil]);
+	XCTAssertThrows([sidebar outlineView:nil child:-1 ofItem:nil]);
 }
 
 - (void)clickLabelInCommitList:(NSString *)refName
