@@ -8,6 +8,10 @@
 #import "NSFileHandleExt.h"
 #import "PBEasyFS.h"
 
+@interface PBGitTreeBinaryHeader : NSObject
++ (BOOL)containsNullIn:(nullable NSString *)contents;
+@end
+
 @implementation PBGitTree
 
 @synthesize sha, path, repository, leaf, parent;
@@ -60,13 +64,7 @@
 
 - (BOOL)hasBinaryHeader:(NSString *)contents
 {
-	if (!contents)
-		return NO;
-
-	return [contents rangeOfString:@"\0"
-						   options:0
-							 range:NSMakeRange(0, ([contents length] >= 8000) ? 7999 : [contents length])]
-			   .location != NSNotFound;
+	return [PBGitTreeBinaryHeader containsNullIn:contents];
 }
 
 - (BOOL)hasBinaryAttributes
