@@ -302,13 +302,63 @@
 												 error:NULL];
 
 	XCTAssertNil([PBRepositoryFinder gitDirForURL:outside]);
+	XCTAssertNil([PBRepositoryFinder workDirForURL:outside]);
+	XCTAssertNil([PBRepositoryFinder fileURLForURL:outside]);
 
 	[NSFileManager.defaultManager removeItemAtURL:outside error:NULL];
 }
 
 - (void)testReturnsNilForANonFileURL
 {
-	XCTAssertNil([PBRepositoryFinder gitDirForURL:[NSURL URLWithString:@"https://example.com/repo.git"]]);
+	NSURL *url = [NSURL URLWithString:@"https://example.com/repo.git"];
+	XCTAssertNil([PBRepositoryFinder gitDirForURL:url]);
+	XCTAssertNil([PBRepositoryFinder workDirForURL:url]);
+	XCTAssertNil([PBRepositoryFinder fileURLForURL:url]);
+}
+
+- (void)testReturnsNilForANilURL
+{
+	XCTAssertNil([PBRepositoryFinder gitDirForURL:nil]);
+	XCTAssertNil([PBRepositoryFinder workDirForURL:nil]);
+	XCTAssertNil([PBRepositoryFinder fileURLForURL:nil]);
+}
+
+- (void)testFindsWorkingDirectoryFromNestedDirectory
+{
+	NSURL *nested = [self.workDir URLByAppendingPathComponent:@"one/two" isDirectory:YES];
+	NSError *error = nil;
+	XCTAssertTrue([NSFileManager.defaultManager createDirectoryAtURL:nested
+									   withIntermediateDirectories:YES
+														attributes:nil
+															 error:&error], @"%@", error);
+	NSString *expected = self.workDir.URLByResolvingSymlinksInPath.path;
+	XCTAssertEqualObjects([PBRepositoryFinder workDirForURL:nested].URLByResolvingSymlinksInPath.path, expected);
+	XCTAssertEqualObjects([PBRepositoryFinder fileURLForURL:nested].URLByResolvingSymlinksInPath.path, expected);
+}
+
+- (void)testFindsBareRepository
+{
+	NSURL *bare = [self.workDir URLByAppendingPathComponent:@"bare.git" isDirectory:YES];
+	NSTask *task = [[NSTask alloc] init];
+	task.executableURL = [NSURL fileURLWithPath:@"/usr/bin/git"];
+	task.arguments = @[@"init", @"--quiet", @"--bare", bare.path];
+	task.environment = @{@"PATH" : @"/usr/bin:/bin",
+						 @"GIT_CONFIG_GLOBAL" : @"/dev/null",
+						 @"GIT_CONFIG_SYSTEM" : @"/dev/null"};
+	task.standardOutput = NSFileHandle.fileHandleWithNullDevice;
+	task.standardError = NSFileHandle.fileHandleWithNullDevice;
+	NSError *error = nil;
+	BOOL launched = [task launchAndReturnError:&error];
+	XCTAssertTrue(launched, @"%@", error);
+	if (!launched)
+		return;
+	[task waitUntilExit];
+	XCTAssertEqual(task.terminationStatus, 0);
+
+	NSString *expected = bare.URLByResolvingSymlinksInPath.path;
+	XCTAssertNil([PBRepositoryFinder workDirForURL:bare]);
+	XCTAssertEqualObjects([PBRepositoryFinder gitDirForURL:bare].URLByResolvingSymlinksInPath.path, expected);
+	XCTAssertEqualObjects([PBRepositoryFinder fileURLForURL:bare].URLByResolvingSymlinksInPath.path, expected);
 }
 
 @end
