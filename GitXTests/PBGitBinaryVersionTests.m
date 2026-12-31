@@ -89,6 +89,20 @@
 	XCTAssertTrue([PBGitBinary version:version isAtLeast:@PBGitWorktreeStateVersion]);
 }
 
+- (void)testVersionExtractionUsesTheFirstMatchingNumericPrefix
+{
+	XCTAssertEqualObjects([PBGitBinary extractGitVersion:@"prefix git version 2.45.0-rc1, git version 3.0"], @"2.45.0");
+	XCTAssertEqualObjects([PBGitBinary extractGitVersion:@"git version 2.50.1.windows.1"], @"2.50.1.");
+	XCTAssertEqualObjects([PBGitBinary extractGitVersion:@"\U0001F680 git version 2.40.0"], @"2.40.0");
+}
+
+- (void)testVersionExtractionRejectsMissingOrUnrecognizedOutput
+{
+	XCTAssertNil([PBGitBinary extractGitVersion:nil]);
+	XCTAssertNil([PBGitBinary extractGitVersion:@"Git version 2.45.0"]);
+	XCTAssertNil([PBGitBinary extractGitVersion:@"git version unknown"]);
+}
+
 - (void)testAnUnknownVersionMeetsNoMinimum
 {
 	XCTAssertFalse([PBGitBinary version:nil isAtLeast:@"1.0"], @"a git whose version could not be read cannot be trusted with anything newer");

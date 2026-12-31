@@ -4,6 +4,10 @@
 #import "PBGitBinary.h"
 #import "PBTask.h"
 
+@interface PBGitVersionParser : NSObject
++ (nullable NSString *)extractGitVersion:(nullable NSString *)versionString;
+@end
+
 @implementation PBGitBinary
 
 static NSString *gitPath = nil;
@@ -33,20 +37,7 @@ NSString *const PBGitBinaryVersionDidChangeNotification = @"PBGitBinaryVersionDi
 
 + (NSString *)extractGitVersion:(NSString *)versionString
 {
-	NSError *error;
-	NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"git version ([0-9.]+)"
-																		   options:0
-																			 error:&error];
-	if (!versionString)
-		return nil;
-
-	NSTextCheckingResult *result = [regex firstMatchInString:versionString
-													 options:0
-													   range:NSMakeRange(0, versionString.length)];
-	if (result != nil && result.numberOfRanges == 2) {
-		return [versionString substringWithRange:[result rangeAtIndex:1]];
-	}
-	return nil;
+	return [PBGitVersionParser extractGitVersion:versionString];
 }
 
 + (void)takeVersion:(NSString *)version
