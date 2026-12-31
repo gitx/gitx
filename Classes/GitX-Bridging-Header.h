@@ -43,6 +43,8 @@
 // PBAddRemoteSheet.swift needs these:
 #import "RJModalRepoSheet.h"
 #import "PBGitWindowController.h"
+// PBCreateBranchSheet.swift preserves Objective-C reference-type identity:
+#import "PBCreateBranchSheetCompatibility.h"
 // PBCommitHookFailedSheet.swift needs its Objective-C superclass and controller:
 #import "PBGitXMessageSheet.h"
 #import "PBGitCommitController.h"

@@ -18,12 +18,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)createBranch:(nullable id)sender;
 - (IBAction)closeCreateBranchSheet:(nullable id)sender;
 
-@property (nonatomic, strong) id<PBGitRefish> startRefish;
-@property (nonatomic, strong) PBGitRef *selectedRef;
+@property (nonatomic, strong, nullable) id<PBGitRefish> startRefish;
+@property (nonatomic, strong, nullable) PBGitRef *selectedRef;
 @property (nonatomic, assign) BOOL shouldCheckoutBranch;
 
-@property (nonatomic, assign) IBOutlet NSTextField *branchNameField;
-@property (nonatomic, assign) IBOutlet NSTextField *errorMessageField;
+@property (nonatomic, assign, nullable) IBOutlet NSTextField *branchNameField;
+@property (nonatomic, assign, nullable) IBOutlet NSTextField *errorMessageField;
 
 @end
 

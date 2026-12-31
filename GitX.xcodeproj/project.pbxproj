@@ -160,6 +160,7 @@
 		4A5D772A14A9A9CC00DF6C68 /* PBCommitHookFailedSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76C114A9A9CC00DF6C68 /* PBCommitHookFailedSheet.m */; };
 		4A5D772B14A9A9CC00DF6C68 /* PBCommitMessageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76C314A9A9CC00DF6C68 /* PBCommitMessageView.m */; };
 		4A5D772C14A9A9CC00DF6C68 /* PBCreateBranchSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76C514A9A9CC00DF6C68 /* PBCreateBranchSheet.m */; };
+		D24F302E3A24460DA12D2013 /* PBCreateBranchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2014 /* PBCreateBranchSheet.swift */; };
 		4A5D772D14A9A9CC00DF6C68 /* PBCreateTagSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76C714A9A9CC00DF6C68 /* PBCreateTagSheet.m */; };
 		4A5D773014A9A9CC00DF6C68 /* PBGitRevisionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76CD14A9A9CC00DF6C68 /* PBGitRevisionCell.m */; };
 		4A5D773114A9A9CC00DF6C68 /* PBGitXMessageSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76CF14A9A9CC00DF6C68 /* PBGitXMessageSheet.m */; };
@@ -218,6 +219,7 @@
 		8F2162AB3C4D5E6F00112242 /* PBRemoteProgressSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112241 /* PBRemoteProgressSheet.swift */; };
 		8F2162AB3C4D5E6F0011223E /* PBQLOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011223D /* PBQLOutlineView.swift */; };
 		8F2162AB3C4D5E6F0011223A /* PBCreateTagSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112239 /* PBCreateTagSheet.swift */; };
+		D24F302E3A24460DA12D2011 /* PBCreateBranchSheetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2012 /* PBCreateBranchSheetTests.m */; };
 		8F2162AB3C4D5E6F00112236 /* PBCommitHookFailedSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112235 /* PBCommitHookFailedSheet.swift */; };
 		7A1B3C4D5E6F708192A3B4C1 /* PBSidebarBadgeRefreshTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1B3C4D5E6F708192A3B4C0 /* PBSidebarBadgeRefreshTests.m */; };
 		7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */; };
@@ -738,6 +740,8 @@
 		4A5D76C314A9A9CC00DF6C68 /* PBCommitMessageView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBCommitMessageView.m; sourceTree = "<group>"; };
 		4A5D76C414A9A9CC00DF6C68 /* PBCreateBranchSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBCreateBranchSheet.h; sourceTree = "<group>"; };
 		4A5D76C514A9A9CC00DF6C68 /* PBCreateBranchSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBCreateBranchSheet.m; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2014 /* PBCreateBranchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBCreateBranchSheet.swift; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2015 /* PBCreateBranchSheetCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBCreateBranchSheetCompatibility.h; sourceTree = "<group>"; };
 		4A5D76C614A9A9CC00DF6C68 /* PBCreateTagSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBCreateTagSheet.h; sourceTree = "<group>"; };
 		4A5D76C714A9A9CC00DF6C68 /* PBCreateTagSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBCreateTagSheet.m; sourceTree = "<group>"; };
 		4A5D76C814A9A9CC00DF6C68 /* PBFileChangesTableView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBFileChangesTableView.h; sourceTree = "<group>"; };
@@ -843,6 +847,7 @@
 		8F2162AB3C4D5E6F00112241 /* PBRemoteProgressSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBRemoteProgressSheet.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011223D /* PBQLOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBQLOutlineView.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112239 /* PBCreateTagSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBCreateTagSheet.swift; sourceTree = "<group>"; };
+		D24F302E3A24460DA12D2012 /* PBCreateBranchSheetTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBCreateBranchSheetTests.m; path = GitXTests/PBCreateBranchSheetTests.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112235 /* PBCommitHookFailedSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBCommitHookFailedSheet.swift; sourceTree = "<group>"; };
 		7A1B3C4D5E6F708192A3B4C0 /* PBSidebarBadgeRefreshTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBSidebarBadgeRefreshTests.m; path = GitXTests/PBSidebarBadgeRefreshTests.m; sourceTree = "<group>"; };
 		7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBSourceViewBadgeColorTests.m; path = GitXTests/PBSourceViewBadgeColorTests.m; sourceTree = "<group>"; };
@@ -1031,6 +1036,7 @@
 				8F2162AB3C4D5E6F00112237 /* PBCreateTagSheetTests.m */,
 				8F2162AB3C4D5E6F0011223B /* PBQLOutlineViewTests.m */,
 				8F2162AB3C4D5E6F0011223F /* PBRemoteProgressSheetTests.m */,
+				D24F302E3A24460DA12D2012 /* PBCreateBranchSheetTests.m */,
 				7A1B3C4D5E6F708192A3B4C0 /* PBSidebarBadgeRefreshTests.m */,
 				7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */,
 				A1B2C3D4E5F60718293A4B91 /* PBSourceViewGitTagItemTests.m */,
@@ -1489,6 +1495,8 @@
 				4A5D76C314A9A9CC00DF6C68 /* PBCommitMessageView.m */,
 				4A5D76C414A9A9CC00DF6C68 /* PBCreateBranchSheet.h */,
 				4A5D76C514A9A9CC00DF6C68 /* PBCreateBranchSheet.m */,
+				D24F302E3A24460DA12D2014 /* PBCreateBranchSheet.swift */,
+				D24F302E3A24460DA12D2015 /* PBCreateBranchSheetCompatibility.h */,
 				4A5D76C614A9A9CC00DF6C68 /* PBCreateTagSheet.h */,
 				4A5D76C714A9A9CC00DF6C68 /* PBCreateTagSheet.m */,
 				8F2162AB3C4D5E6F00112239 /* PBCreateTagSheet.swift */,
@@ -2068,6 +2076,7 @@
 				8F2162AB3C4D5E6F00112238 /* PBCreateTagSheetTests.m in Sources */,
 				8F2162AB3C4D5E6F0011223C /* PBQLOutlineViewTests.m in Sources */,
 				8F2162AB3C4D5E6F00112240 /* PBRemoteProgressSheetTests.m in Sources */,
+				D24F302E3A24460DA12D2011 /* PBCreateBranchSheetTests.m in Sources */,
 				7A1B3C4D5E6F708192A3B4C1 /* PBSidebarBadgeRefreshTests.m in Sources */,
 				7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */,
 				A1B2C3D4E5F60718293A4B92 /* PBSourceViewGitTagItemTests.m in Sources */,
@@ -2225,6 +2234,7 @@
 				A1B2C3D4E5F60718293A4B76 /* PBGitCommitTableViewCell.swift in Sources */,
 				4A5D772B14A9A9CC00DF6C68 /* PBCommitMessageView.m in Sources */,
 				4A5D772C14A9A9CC00DF6C68 /* PBCreateBranchSheet.m in Sources */,
+				D24F302E3A24460DA12D2013 /* PBCreateBranchSheet.swift in Sources */,
 				4DF173E921A1D60A003CD3CE /* NSAppearance+PBDarkMode.m in Sources */,
 				A1B2C3D4E5F60718293A4BAB /* NSAppearance+PBDarkMode.swift in Sources */,
 				4A5D772D14A9A9CC00DF6C68 /* PBCreateTagSheet.m in Sources */,
