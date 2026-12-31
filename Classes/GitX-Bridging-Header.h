@@ -52,6 +52,7 @@
 #import "PBGitXMessageSheetCompatibility.h"
 #import "PBGitCommitController.h"
 #import "OpenRecentControllerCompatibility.h"
+#import "PBGitPrefsWindowControllerCompatibility.h"
 // Preserve AppKit's Objective-C handling of a nil progress description:
 void PBRemoteProgressSheetSetDescription(NSTextField *_Nullable field, NSString *_Nullable description);
 // Preserve the existing MAKVONotification observation and lifetime semantics:
