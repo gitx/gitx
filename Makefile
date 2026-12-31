@@ -288,6 +288,18 @@ build-project: archive ## (alias)
 app: archive ## Copy the app out of the archive to build/GitX.app
 	rm -rf $(APP)
 	cp -R $(ARCHIVE)/Products/Applications/GitX.app $(APP)
+ifneq (,$(filter app,$(MAKECMDGOALS)))
+	@codesign -dv --verbose=2 "$(APP)" 2>&1 | grep -q "flags=.*adhoc.*runtime" || { \
+		echo; \
+		if [ -e /Applications/GitX.app ]; then \
+			echo 'To replace the installed GitX with this development build, quit GitX and run'; \
+			echo 'this command, which moves the installed copy to the Trash:'; \
+			echo '  mv /Applications/GitX.app ~/.Trash/GitX-$$(date +%s).app && ditto "$(abspath $(APP))" /Applications/GitX.app'; \
+		else \
+			echo 'To install this development build, run this command:'; \
+			echo '  ditto "$(abspath $(APP))" /Applications/GitX.app'; \
+		fi; }
+endif
 
 # Covers what no test does: the Release build turns the hardened runtime on,
 # and library validation then refuses to map a framework whose team differs
