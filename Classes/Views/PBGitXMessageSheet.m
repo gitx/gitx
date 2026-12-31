@@ -8,21 +8,23 @@
 #define MaxScrollViewHeight 125.0f
 
 
-@interface PBGitXMessageSheet ()
+@interface PBGitXMessageSheetCompatibility ()
 
 - (void)setInfoString:(NSString *)info;
-- (void)resizeWindow;
 
 @end
 
-@implementation PBGitXMessageSheet
+void PBGitXMessageSheetSetMessage(id sheet, id message)
+{
+	[[sheet messageField] setStringValue:message];
+}
 
-@synthesize iconView;
-@synthesize messageField;
-@synthesize infoView;
-@synthesize scrollView;
+void PBGitXMessageSheetSetInfo(id sheet, id info)
+{
+	[sheet setInfoString:info];
+}
 
-
+@implementation PBGitXMessageSheet (Factory)
 #pragma mark -
 #pragma mark PBGitXMessageSheet
 
@@ -100,26 +102,14 @@
 						  completionHandler:handler];
 }
 
-- (IBAction)closeMessageSheet:(id)sender
-{
-	[self acceptSheet:sender];
-}
+@end
 
+@implementation PBGitXMessageSheetCompatibility
 
-#pragma mark Private
-
-- (void)beginMessageSheetWithMessageText:(NSString *)message
-								infoText:(NSString *)info
-					   completionHandler:(RJSheetCompletionHandler)handler;
-{
-	[self window];
-
-	[self.messageField setStringValue:message];
-	[self setInfoString:info];
-	[self resizeWindow];
-
-	[self beginSheetWithCompletionHandler:handler];
-}
+@synthesize iconView;
+@synthesize messageField;
+@synthesize infoView;
+@synthesize scrollView;
 
 
 - (void)setInfoString:(NSString *)info

@@ -49,7 +49,7 @@
 // PBCreateBranchSheet.swift preserves Objective-C reference-type identity:
 #import "PBCreateBranchSheetCompatibility.h"
 // PBCommitHookFailedSheet.swift needs its Objective-C superclass and controller:
-#import "PBGitXMessageSheet.h"
+#import "PBGitXMessageSheetCompatibility.h"
 #import "PBGitCommitController.h"
 #import "OpenRecentControllerCompatibility.h"
 // Preserve AppKit's Objective-C handling of a nil progress description:

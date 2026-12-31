@@ -169,6 +169,7 @@
 		4A5D772D14A9A9CC00DF6C68 /* PBCreateTagSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76C714A9A9CC00DF6C68 /* PBCreateTagSheet.m */; };
 		4A5D773014A9A9CC00DF6C68 /* PBGitRevisionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76CD14A9A9CC00DF6C68 /* PBGitRevisionCell.m */; };
 		4A5D773114A9A9CC00DF6C68 /* PBGitXMessageSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76CF14A9A9CC00DF6C68 /* PBGitXMessageSheet.m */; };
+		8F2162AB3C4D5E6F00112273 /* PBGitXMessageSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112272 /* PBGitXMessageSheet.swift */; };
 		4A5D773414A9A9CC00DF6C68 /* PBQLOutlineView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76D514A9A9CC00DF6C68 /* PBQLOutlineView.m */; };
 		4A5D773714A9A9CC00DF6C68 /* PBRemoteProgressSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76DB14A9A9CC00DF6C68 /* PBRemoteProgressSheet.m */; };
 		4A5D773914A9A9CC00DF6C68 /* PBSourceViewItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D76DF14A9A9CC00DF6C68 /* PBSourceViewItem.m */; };
@@ -215,6 +216,7 @@
 		8F2162AB3C4D5E6F00112262 /* ApplicationControllerUpdaterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112261 /* ApplicationControllerUpdaterTests.m */; };
 		8F2162AB3C4D5E6F00112266 /* DBPrefsWindowLayoutTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112265 /* DBPrefsWindowLayoutTests.m */; };
 		8F2162AB3C4D5E6F0011226D /* PBGitCommitSVNTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011226C /* PBGitCommitSVNTests.m */; };
+		8F2162AB3C4D5E6F00112271 /* PBGitXMessageSheetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112270 /* PBGitXMessageSheetTests.m */; };
 		7A1C5E3B4D2F4A6E9B8C0D12 /* PBTaskTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C5E3B4D2F4A6E9B8C0D11 /* PBTaskTests.m */; };
 		8A1C64D2B3E7492FA0561D40 /* OpenRecentControllerErrorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A1C64D2B3E7492FA0561D41 /* OpenRecentControllerErrorTests.m */; };
 		5C0E7A2D9B4F4E1A8D3C6B70 /* OpenRecentControllerKeyboardTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5C0E7A2D9B4F4E1A8D3C6B71 /* OpenRecentControllerKeyboardTests.m */; };
@@ -787,6 +789,8 @@
 		4A5D76CD14A9A9CC00DF6C68 /* PBGitRevisionCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = PBGitRevisionCell.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		4A5D76CE14A9A9CC00DF6C68 /* PBGitXMessageSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBGitXMessageSheet.h; sourceTree = "<group>"; };
 		4A5D76CF14A9A9CC00DF6C68 /* PBGitXMessageSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBGitXMessageSheet.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112272 /* PBGitXMessageSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitXMessageSheet.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112274 /* PBGitXMessageSheetCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitXMessageSheetCompatibility.h; sourceTree = "<group>"; };
 		4A5D76D414A9A9CC00DF6C68 /* PBQLOutlineView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBQLOutlineView.h; sourceTree = "<group>"; };
 		4A5D76D514A9A9CC00DF6C68 /* PBQLOutlineView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PBQLOutlineView.m; sourceTree = "<group>"; };
 		4A5D76D614A9A9CC00DF6C68 /* PBQLTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PBQLTextView.h; sourceTree = "<group>"; };
@@ -874,6 +878,7 @@
 		8F2162AB3C4D5E6F00112261 /* ApplicationControllerUpdaterTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = ApplicationControllerUpdaterTests.m; path = GitXTests/ApplicationControllerUpdaterTests.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112265 /* DBPrefsWindowLayoutTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DBPrefsWindowLayoutTests.m; path = GitXTests/DBPrefsWindowLayoutTests.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011226C /* PBGitCommitSVNTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitCommitSVNTests.m; path = GitXTests/PBGitCommitSVNTests.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112270 /* PBGitXMessageSheetTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBGitXMessageSheetTests.m; path = GitXTests/PBGitXMessageSheetTests.m; sourceTree = "<group>"; };
 		7A1C5E3B4D2F4A6E9B8C0D11 /* PBTaskTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBTaskTests.m; path = GitXTests/PBTaskTests.m; sourceTree = "<group>"; };
 		8A1C64D2B3E7492FA0561D41 /* OpenRecentControllerErrorTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = OpenRecentControllerErrorTests.m; path = GitXTests/OpenRecentControllerErrorTests.m; sourceTree = "<group>"; };
 		5C0E7A2D9B4F4E1A8D3C6B71 /* OpenRecentControllerKeyboardTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = OpenRecentControllerKeyboardTests.m; path = GitXTests/OpenRecentControllerKeyboardTests.m; sourceTree = "<group>"; };
@@ -1088,6 +1093,7 @@
 				8F2162AB3C4D5E6F00112261 /* ApplicationControllerUpdaterTests.m */,
 				8F2162AB3C4D5E6F00112265 /* DBPrefsWindowLayoutTests.m */,
 				8F2162AB3C4D5E6F0011226C /* PBGitCommitSVNTests.m */,
+				8F2162AB3C4D5E6F00112270 /* PBGitXMessageSheetTests.m */,
 				7A1C5E3B4D2F4A6E9B8C0D11 /* PBTaskTests.m */,
 				B2A4D09C712E438D9A6E5F03 /* PBEasyFSTests.m */,
 				8A1C64D2B3E7492FA0561D41 /* OpenRecentControllerErrorTests.m */,
@@ -1602,6 +1608,8 @@
 				50DCC65920111E4000999D3D /* PBGitRevisionRow.swift */,
 				4A5D76CE14A9A9CC00DF6C68 /* PBGitXMessageSheet.h */,
 				4A5D76CF14A9A9CC00DF6C68 /* PBGitXMessageSheet.m */,
+				8F2162AB3C4D5E6F00112272 /* PBGitXMessageSheet.swift */,
+				8F2162AB3C4D5E6F00112274 /* PBGitXMessageSheetCompatibility.h */,
 				5073673F1FD1F54E003F73E1 /* PBGitCommitTableViewCell.h */,
 				A1B2C3D4E5F60718293A4B77 /* PBGitCommitTableViewCell.swift */,
 				508E268B1FD317FC00CE9FE0 /* PBSidebarTableViewCell.h */,
@@ -2161,6 +2169,7 @@
 				8F2162AB3C4D5E6F00112262 /* ApplicationControllerUpdaterTests.m in Sources */,
 				8F2162AB3C4D5E6F00112266 /* DBPrefsWindowLayoutTests.m in Sources */,
 				8F2162AB3C4D5E6F0011226D /* PBGitCommitSVNTests.m in Sources */,
+				8F2162AB3C4D5E6F00112271 /* PBGitXMessageSheetTests.m in Sources */,
 				7A1C5E3B4D2F4A6E9B8C0D12 /* PBTaskTests.m in Sources */,
 				8A1C64D2B3E7492FA0561D40 /* OpenRecentControllerErrorTests.m in Sources */,
 				5C0E7A2D9B4F4E1A8D3C6B70 /* OpenRecentControllerKeyboardTests.m in Sources */,
@@ -2362,6 +2371,7 @@
 				A1B2C3D4E5F60718293A4B86 /* PBGitGradientBarView.swift in Sources */,
 				4A5D773014A9A9CC00DF6C68 /* PBGitRevisionCell.m in Sources */,
 				4A5D773114A9A9CC00DF6C68 /* PBGitXMessageSheet.m in Sources */,
+				8F2162AB3C4D5E6F00112273 /* PBGitXMessageSheet.swift in Sources */,
 				4D843B401E5E3939004C3A6F /* PBGitRepository_PBGitBinarySupport.m in Sources */,
 				4A5D773414A9A9CC00DF6C68 /* PBQLOutlineView.m in Sources */,
 				8F2162AB3C4D5E6F0011223E /* PBQLOutlineView.swift in Sources */,
