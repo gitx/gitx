@@ -14,6 +14,13 @@
 
 #import "PBError.h"
 
+@interface PBErrorInfoBuilder : NSObject
++ (void)addRequiredValuesTo:(NSMutableDictionary *)errorInfo
+				description:(NSString *)description
+			  failureReason:(NSString *)failureReason
+			underlyingError:(nullable NSError *)underlyingError;
+@end
+
 NSString *const PBGitXErrorDomain = @"PBGitXErrorDomain";
 
 @implementation NSError (PBError)
@@ -40,14 +47,7 @@ NSString *const PBGitXErrorDomain = @"PBGitXErrorDomain";
 
 	NSMutableDictionary *errorInfo = userInfo ? [userInfo mutableCopy] : [NSMutableDictionary dictionary];
 
-	[errorInfo addEntriesFromDictionary:@{
-		NSLocalizedDescriptionKey : description,
-		NSLocalizedFailureReasonErrorKey : failureReason,
-	}];
-
-	if (underError) {
-		[errorInfo addEntriesFromDictionary:@{NSUnderlyingErrorKey : underError}];
-	}
+	[PBErrorInfoBuilder addRequiredValuesTo:errorInfo description:description failureReason:failureReason underlyingError:underError];
 
 	return [NSError errorWithDomain:PBGitXErrorDomain code:0 userInfo:errorInfo];
 }
