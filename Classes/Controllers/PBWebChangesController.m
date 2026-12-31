@@ -8,6 +8,10 @@
 static void *const UnstagedFileSelectedContext = @"UnstagedFileSelectedContext";
 static void *const CachedFileSelectedContext = @"CachedFileSelectedContext";
 
+@interface PBWebChangesCopyText : NSObject
++ (void)appendLines:(NSArray<NSString *> *)lines toArray:(NSMutableArray<NSString *> *)array;
+@end
+
 @interface PBWebChangesController () <WebEditingDelegate, WebUIDelegate>
 @end
 
@@ -138,14 +142,7 @@ static void *const CachedFileSelectedContext = @"CachedFileSelectedContext";
 {
 	NSArray *lines = [text componentsSeparatedByString:@"\n"];
 	NSMutableArray *processedLines = [NSMutableArray arrayWithCapacity:lines.count - 1];
-	for (int i = 0; i < lines.count; i++) {
-		NSString *line = [lines objectAtIndex:i];
-		if (line.length > 0) {
-			[processedLines addObject:[line substringFromIndex:1]];
-		} else {
-			[processedLines addObject:line];
-		}
-	}
+	[PBWebChangesCopyText appendLines:lines toArray:processedLines];
 	NSString *result = [processedLines componentsJoinedByString:@"\n"];
 	[[NSPasteboard generalPasteboard] declareTypes:[NSArray arrayWithObject:NSPasteboardTypeString] owner:nil];
 	[[NSPasteboard generalPasteboard] setString:result forType:NSPasteboardTypeString];
