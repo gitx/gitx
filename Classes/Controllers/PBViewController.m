@@ -2,17 +2,12 @@
 //  GitX
 
 #import "PBViewController.h"
-#import "PBGitRepository.h"
 
-@interface PBViewController () {
-	BOOL _hasViewLoaded;
-}
+@interface PBViewController (CompatibilityProperties)
+- (void)initializeRepository:(nullable PBGitRepository *)repository windowController:(nullable PBGitWindowController *)windowController;
 @end
 
-@implementation PBViewController
-
-@synthesize repository = repository;
-@synthesize windowController = superController;
+@implementation PBViewController (CompatibilityInitializer)
 
 - (id)initWithRepository:(PBGitRepository *)theRepository superController:(PBGitWindowController *)controller
 {
@@ -20,37 +15,8 @@
 																			  withString:@"View"];
 	self = [self initWithNibName:nibName bundle:nil];
 	if (!self) return nil;
-
-	repository = theRepository;
-	superController = controller;
-
+	[self initializeRepository:theRepository windowController:controller];
 	return self;
-}
-
-- (void)closeView
-{
-	[self unbind:@"repository"];
-	if (_hasViewLoaded)
-		[[self view] removeFromSuperview];	// remove the current view
-}
-
-- (void)awakeFromNib
-{
-	_hasViewLoaded = YES;
-}
-
-- (NSResponder *)firstResponder;
-{
-	return nil;
-}
-
-- (IBAction)refresh:sender
-{
-}
-
-// The next methods should be implemented in the subclass if necessary
-- (void)updateView
-{
 }
 
 @end
