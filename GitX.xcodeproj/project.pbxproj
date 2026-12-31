@@ -216,6 +216,8 @@
 		8F2162AB3C4D5E6F00112238 /* PBCreateTagSheetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112237 /* PBCreateTagSheetTests.m */; };
 		8F2162AB3C4D5E6F0011223C /* PBQLOutlineViewTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011223B /* PBQLOutlineViewTests.m */; };
 		8F2162AB3C4D5E6F00112240 /* PBRemoteProgressSheetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011223F /* PBRemoteProgressSheetTests.m */; };
+		8F2162AB3C4D5E6F00112244 /* GitXTextViewTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112243 /* GitXTextViewTests.m */; };
+		8F2162AB3C4D5E6F00112246 /* GitXTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112245 /* GitXTextView.swift */; };
 		8F2162AB3C4D5E6F00112242 /* PBRemoteProgressSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112241 /* PBRemoteProgressSheet.swift */; };
 		8F2162AB3C4D5E6F0011223E /* PBQLOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011223D /* PBQLOutlineView.swift */; };
 		8F2162AB3C4D5E6F0011223A /* PBCreateTagSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112239 /* PBCreateTagSheet.swift */; };
@@ -844,6 +846,8 @@
 		8F2162AB3C4D5E6F00112237 /* PBCreateTagSheetTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBCreateTagSheetTests.m; path = GitXTests/PBCreateTagSheetTests.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011223B /* PBQLOutlineViewTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBQLOutlineViewTests.m; path = GitXTests/PBQLOutlineViewTests.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011223F /* PBRemoteProgressSheetTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PBRemoteProgressSheetTests.m; path = GitXTests/PBRemoteProgressSheetTests.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112243 /* GitXTextViewTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GitXTextViewTests.m; path = GitXTests/GitXTextViewTests.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112245 /* GitXTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitXTextView.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112241 /* PBRemoteProgressSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBRemoteProgressSheet.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011223D /* PBQLOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBQLOutlineView.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112239 /* PBCreateTagSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBCreateTagSheet.swift; sourceTree = "<group>"; };
@@ -1037,6 +1041,7 @@
 				8F2162AB3C4D5E6F0011223B /* PBQLOutlineViewTests.m */,
 				8F2162AB3C4D5E6F0011223F /* PBRemoteProgressSheetTests.m */,
 				D24F302E3A24460DA12D2012 /* PBCreateBranchSheetTests.m */,
+				8F2162AB3C4D5E6F00112243 /* GitXTextViewTests.m */,
 				7A1B3C4D5E6F708192A3B4C0 /* PBSidebarBadgeRefreshTests.m */,
 				7A1B3C4D5E6F708192A3B4C2 /* PBSourceViewBadgeColorTests.m */,
 				A1B2C3D4E5F60718293A4B91 /* PBSourceViewGitTagItemTests.m */,
@@ -1482,6 +1487,7 @@
 			children = (
 				BF42F1431E025411004769FF /* GitXTextView.h */,
 				BF42F1321E025403004769FF /* GitXTextView.m */,
+				8F2162AB3C4D5E6F00112245 /* GitXTextView.swift */,
 				4A5D76B614A9A9CC00DF6C68 /* GLFileView.h */,
 				4A5D76B714A9A9CC00DF6C68 /* GLFileView.m */,
 				4A5D76B814A9A9CC00DF6C68 /* PBAddRemoteSheet.h */,
@@ -2077,6 +2083,7 @@
 				8F2162AB3C4D5E6F0011223C /* PBQLOutlineViewTests.m in Sources */,
 				8F2162AB3C4D5E6F00112240 /* PBRemoteProgressSheetTests.m in Sources */,
 				D24F302E3A24460DA12D2011 /* PBCreateBranchSheetTests.m in Sources */,
+				8F2162AB3C4D5E6F00112244 /* GitXTextViewTests.m in Sources */,
 				7A1B3C4D5E6F708192A3B4C1 /* PBSidebarBadgeRefreshTests.m in Sources */,
 				7A1B3C4D5E6F708192A3B4C3 /* PBSourceViewBadgeColorTests.m in Sources */,
 				A1B2C3D4E5F60718293A4B92 /* PBSourceViewGitTagItemTests.m in Sources */,
@@ -2255,6 +2262,7 @@
 				A1B2C3D4E5F60718293A4B89 /* PBSourceViewBadge.swift in Sources */,
 				96A8B1C2D3E445F6A7B80911 /* PBGitRefLabelColors.swift in Sources */,
 				BF42F1331E025403004769FF /* GitXTextView.m in Sources */,
+				8F2162AB3C4D5E6F00112246 /* GitXTextView.swift in Sources */,
 				4AB71FF814B7EDD400F1DFFC /* RJModalRepoSheet.m in Sources */,
 				643952771603EF9B00BB7AFF /* PBSourceViewGitSubmoduleItem.swift in Sources */,
 				4AB057E31652652000DE751D /* PBRepositoryFinder.swift in Sources */,
