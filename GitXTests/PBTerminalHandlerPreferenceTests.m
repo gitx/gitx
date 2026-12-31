@@ -5,6 +5,7 @@
 
 #import <XCTest/XCTest.h>
 #import "PBTerminalUtil.h"
+#import "PBGitDefaults.h"
 #import "GhosttyGeneratedScriptingBridge.h"
 
 @interface PBTerminalUtil (PBGhosttyTesting)
@@ -16,6 +17,59 @@
 - (NSDictionary *)ghosttyConfigurationForInput:(NSString *)input inDirectory:(NSURL *)directory;
 - (nullable id)eventDidFail:(const AppleEvent *)event withError:(NSError *)error;
 + (BOOL)isVersion:(NSString *)version supportedForHandler:(NSString *)bundleIdentifier;
++ (NSString *)minimumVersionForHandler:(NSString *)bundleIdentifier;
+- (void)runCommand:(NSString *)command inDirectory:(NSURL *)directory;
+@end
+
+@interface PBTerminalVersionOverride : PBTerminalUtil
+@end
+
+@implementation PBTerminalVersionOverride
++ (NSString *)minimumVersionForHandler:(NSString *)bundleIdentifier
+{
+	return @"2.0";
+}
+@end
+
+@interface PBTerminalDispatchProbe : PBTerminalUtil
+@property (nonatomic, strong) NSMutableArray<NSString *> *calls;
+@property (nonatomic, strong) id receivedCommand;
+@property (nonatomic, strong) id receivedDirectory;
+@property BOOL handled;
+@end
+
+@implementation PBTerminalDispatchProbe
+- (BOOL)runiTerm2Command:(NSString *)command inDirectory:(NSURL *)directory
+{
+	[self.calls addObject:@"iTerm2"];
+	self.receivedCommand = command;
+	self.receivedDirectory = directory;
+	return self.handled;
+}
+- (BOOL)runGhosttyCommand:(NSString *)command inDirectory:(NSURL *)directory
+{
+	[self.calls addObject:@"Ghostty"];
+	self.receivedCommand = command;
+	self.receivedDirectory = directory;
+	return self.handled;
+}
+- (BOOL)runTerminalCommand:(NSString *)command inDirectory:(NSURL *)directory
+{
+	[self.calls addObject:@"Terminal"];
+	self.receivedCommand = command;
+	self.receivedDirectory = directory;
+	return YES;
+}
+@end
+
+@interface PBTerminalHandlersOverride : PBTerminalUtil
+@end
+
+@implementation PBTerminalHandlersOverride
++ (NSArray<NSString *> *)supportedHandlers
+{
+	return @[ @"example.custom" ];
+}
 @end
 
 @interface PBStubGhosttyTerminal : NSObject
@@ -117,6 +171,54 @@
 - (void)testAHandlerGitXCannotDriveHasNoName
 {
 	XCTAssertNil([PBTerminalUtil nameForHandler:@"com.example.someterminal"]);
+	XCTAssertNil([PBTerminalUtil nameForHandler:nil]);
+	unichar invalidIdentifier[] = { 'x', 0xD800 };
+	NSString *handler = [NSString stringWithCharacters:invalidIdentifier length:2];
+	XCTAssertNil([PBTerminalUtil nameForHandler:handler]);
+	XCTAssertFalse([PBTerminalUtil handlerSupportsTabs:handler]);
+}
+
+- (void)testVersionComparisonUsesSubclassMinimum
+{
+	XCTAssertFalse([PBTerminalVersionOverride isVersion:@"1.9" supportedForHandler:@"anything"]);
+	XCTAssertTrue([PBTerminalVersionOverride isVersion:@"2.0" supportedForHandler:@"anything"]);
+}
+
+- (void)testHandlerPreferenceUsesSubclassHandlerListAndPreservesIdentity
+{
+	NSMutableString *handler = [NSMutableString stringWithString:@"example.custom"];
+	XCTAssertEqual([PBTerminalHandlersOverride handlerForPreference:handler], handler);
+}
+
+- (void)testTerminalDispatchUsesRequestedHandlerAndFallsBackOnFailure
+{
+	NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+	id original = [defaults persistentDomainForName:NSBundle.mainBundle.bundleIdentifier][@"PBTerminalHandler"];
+	@try {
+		PBTerminalDispatchProbe *util = [PBTerminalDispatchProbe new];
+		util.calls = [NSMutableArray array];
+		NSMutableString *command = [NSMutableString stringWithString:@"git status"];
+		NSURL *directory = [NSURL fileURLWithPath:@"/tmp"];
+		[PBGitDefaults setTerminalHandler:@"com.googlecode.iterm2"];
+		util.handled = NO;
+		[util runCommand:command inDirectory:directory];
+		XCTAssertEqualObjects(util.calls, (@[ @"iTerm2", @"Terminal" ]));
+		XCTAssertEqual(util.receivedCommand, command);
+		XCTAssertEqual(util.receivedDirectory, directory);
+
+		[util.calls removeAllObjects];
+		[PBGitDefaults setTerminalHandler:@"com.mitchellh.ghostty"];
+		util.handled = YES;
+		[util runCommand:nil inDirectory:nil];
+		XCTAssertEqualObjects(util.calls, (@[ @"Ghostty" ]));
+		XCTAssertNil(util.receivedCommand);
+		XCTAssertNil(util.receivedDirectory);
+	} @finally {
+		if (original)
+			[defaults setObject:original forKey:@"PBTerminalHandler"];
+		else
+			[defaults removeObjectForKey:@"PBTerminalHandler"];
+	}
 }
 
 - (void)testASupportedPreferenceIsUsedAsItStands

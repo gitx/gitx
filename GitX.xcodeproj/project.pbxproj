@@ -197,6 +197,7 @@
 		4D843B1F1E5D27C3004C3A6F /* PBTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D843B1E1E5D27C3004C3A6F /* PBTask.m */; };
 		8F2162AB3C4D5E6F00112281 /* PBGitRepository_PBGitBinarySupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112280 /* PBGitRepository_PBGitBinarySupport.swift */; };
 		8F2162AB3C4D5E6F00112284 /* PBGitRepositoryBinaryCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112283 /* PBGitRepositoryBinaryCompatibility.m */; };
+		8F2162AB3C4D5E6F00112287 /* PBTerminalUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112286 /* PBTerminalUtil.swift */; };
 		4DECFBB21E662962004C3A6F /* ObjectiveGit+PBCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DECFBB11E662962004C3A6F /* ObjectiveGit+PBCategories.m */; };
 		D24F302E3A24460DA12D202F /* PBErrorInfoBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24F302E3A24460DA12D2030 /* PBErrorInfoBuilder.swift */; };
 		4DF173E621A1A67C003CD3CE /* MAKVONotificationCenter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DF173E521A1A67A003CD3CE /* MAKVONotificationCenter.m */; };
@@ -849,6 +850,8 @@
 		8F2162AB3C4D5E6F00112280 /* PBGitRepository_PBGitBinarySupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitRepository_PBGitBinarySupport.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112282 /* PBGitRepositoryBinaryCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitRepositoryBinaryCompatibility.h; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112283 /* PBGitRepositoryBinaryCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PBGitRepositoryBinaryCompatibility.m; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112286 /* PBTerminalUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBTerminalUtil.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112288 /* PBTerminalUtilCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBTerminalUtilCompatibility.h; sourceTree = "<group>"; };
 		4DC1853818E6F93200E8DB8F /* Info-gitx.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info-gitx.plist"; path = "../Resources/Info-gitx.plist"; sourceTree = "<group>"; };
 		4DE23D041CF31237004C3A6F /* src */ = {isa = PBXFileReference; lastKnownFileType = folder; name = src; path = "objective-git/External/libgit2/src"; sourceTree = "<group>"; };
 		4DE23D051CF31252004C3A6F /* include */ = {isa = PBXFileReference; lastKnownFileType = folder; name = include; path = "objective-git/External/libgit2/include"; sourceTree = "<group>"; };
@@ -1580,6 +1583,8 @@
 				4AB71FF714B7EDD400F1DFFC /* RJModalRepoSheet.m */,
 				8F2162AB3C4D5E6F0011227B /* RJModalRepoSheet.swift */,
 				8F2162AB3C4D5E6F0011227D /* RJModalRepoSheetCompatibility.h */,
+				8F2162AB3C4D5E6F00112286 /* PBTerminalUtil.swift */,
+				8F2162AB3C4D5E6F00112288 /* PBTerminalUtilCompatibility.h */,
 				6C2581091C2720E60080A89A /* GitXCommitCopier.h */,
 				A1B2C3D4E5F6478A9B0C1D21 /* GitXCommitCopier.swift */,
 				4DECFBB01E662962004C3A6F /* ObjectiveGit+PBCategories.h */,
@@ -2396,6 +2401,7 @@
 				8F2162AB3C4D5E6F00112273 /* PBGitXMessageSheet.swift in Sources */,
 				8F2162AB3C4D5E6F00112281 /* PBGitRepository_PBGitBinarySupport.swift in Sources */,
 				8F2162AB3C4D5E6F00112284 /* PBGitRepositoryBinaryCompatibility.m in Sources */,
+				8F2162AB3C4D5E6F00112287 /* PBTerminalUtil.swift in Sources */,
 				4A5D773414A9A9CC00DF6C68 /* PBQLOutlineView.m in Sources */,
 				8F2162AB3C4D5E6F0011223E /* PBQLOutlineView.swift in Sources */,
 				A1B2C3D4E5F60718293A4B78 /* PBQLTextView.swift in Sources */,
