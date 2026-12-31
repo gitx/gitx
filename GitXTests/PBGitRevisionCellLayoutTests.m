@@ -273,4 +273,33 @@ static const CGFloat kTextHeight = 14;
 						 @"a descender still reaches the capsule's border with nothing under it");
 }
 
+- (void)testRefLabelsAtTheExactRightEdgeFit
+{
+	PBGitRevisionCell *cell = [self cellWithRefs:@[ @"refs/heads/short" ] graphLine:NO];
+	NSSize size = [@"short" sizeWithAttributes:[cell attributesForRefLabel]];
+	NSRect bounds = NSMakeRect(0, 0, size.width + 8, kRowHeight);
+	NSArray<NSValue *> *rects = [cell rectsForRefsinRect:bounds];
+	XCTAssertEqual(rects.count, 1u);
+	XCTAssertEqualWithAccuracy(NSMaxX(rects.firstObject.rectValue), NSMaxX(bounds), 0.001);
+}
+
+- (void)testAnOversizedRefDoesNotPreventALaterShortRefFromFitting
+{
+	PBGitRevisionCell *cell = [self cellWithRefs:@[ @"refs/heads/an-extremely-long-branch-name", @"refs/heads/a" ] graphLine:NO];
+	NSSize size = [@"a" sizeWithAttributes:[cell attributesForRefLabel]];
+	NSRect bounds = NSMakeRect(0, 0, size.width + 8, kRowHeight);
+	NSArray<NSValue *> *rects = [cell rectsForRefsinRect:bounds];
+	XCTAssertEqual(rects.count, 1u);
+	XCTAssertEqualWithAccuracy(rects.firstObject.rectValue.size.width, size.width + 8, 0.001);
+}
+
+- (void)testRefLabelOriginAndVerticalCenterUseTheOriginalBounds
+{
+	PBGitRevisionCell *cell = [self cellWithRefs:@[ @"refs/heads/a" ] graphLine:NO];
+	NSRect bounds = NSMakeRect(2.6, 3.25, 100, 25);
+	NSRect label = [cell rectsForRefsinRect:bounds].firstObject.rectValue;
+	XCTAssertEqualWithAccuracy(label.origin.x, 3, 0.001);
+	XCTAssertEqualWithAccuracy(NSMidY(label), NSMidY(bounds), 0.001);
+}
+
 @end
