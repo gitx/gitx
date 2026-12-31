@@ -85,6 +85,16 @@
     [NSThread sleepForTimeInterval:0.5];
 }
 
+- (void)waitForHistoryToFinishLoadingInWindow:(XCUIElement *)window
+{
+	NSLog(@"[GitXScreenshotTests] Waiting for the loading spinner to disappear");
+	XCTNSPredicateExpectation *idle = [[XCTNSPredicateExpectation alloc]
+		initWithPredicate:[NSPredicate predicateWithFormat:@"count == 0"]
+				   object:window.activityIndicators];
+	XCTAssertEqual([XCTWaiter waitForExpectations:@[ idle ] timeout:30], XCTWaiterResultCompleted,
+				   @"The history should finish loading before it is captured");
+}
+
 - (void)saveScreenshotNamed:(NSString *)name {
     XCUIScreenshot *screenshot = [[XCUIScreen mainScreen] screenshot];
     XCTAttachment *attachment = [XCTAttachment attachmentWithScreenshot:screenshot];
@@ -263,6 +273,7 @@
 
     // Let the history list fully load
     [NSThread sleepForTimeInterval:1.0];
+	[self waitForHistoryToFinishLoadingInWindow:window];
 
     XCUIElement *firstRow = [table.tableRows elementBoundByIndex:0];
     if (!firstRow.exists) {
