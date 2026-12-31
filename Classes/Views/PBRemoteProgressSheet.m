@@ -3,17 +3,19 @@
 
 #import "PBRemoteProgressSheet.h"
 
-@interface PBRemoteProgressSheet ()
+void PBRemoteProgressSheetSetDescription(NSTextField *field, NSString *description)
+{
+	[field setStringValue:description];
+}
 
-@property (weak) IBOutlet NSTextField *descriptionField;
-@property (weak) IBOutlet NSProgressIndicator *progressIndicator;
+@interface PBRemoteProgressSheet (CompatibilityInitializer)
 
-@property NSString *title;
-@property NSString *progressDescription;
+- (instancetype)initWithTitle:(NSString *)title description:(NSString *)description windowController:(nullable PBGitWindowController *)windowController;
 
 @end
 
-@implementation PBRemoteProgressSheet
+// Keep subclass allocation and the existing asynchronous completion ordering.
+@implementation PBRemoteProgressSheet (Compatibility)
 
 + (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description windowController:(PBGitWindowController *)windowController
 {
@@ -23,21 +25,6 @@
 + (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description
 {
 	return [[self alloc] initWithTitle:title description:description windowController:nil];
-}
-
-- (instancetype)initWithTitle:(NSString *)title description:(NSString *)description windowController:(PBGitWindowController *)windowController
-{
-	if (windowController) {
-		self = [self initWithWindowNibName:@"PBRemoteProgressSheet" windowController:windowController];
-	} else {
-		self = [self initWithWindowNibName:@"PBRemoteProgressSheet"];
-	}
-	if (!self) return nil;
-
-	_title = title;
-	_progressDescription = description;
-
-	return self;
 }
 
 - (void)beginProgressSheetForBlock:(PBProgressSheetExecutionHandler)executionBlock completionHandler:(void (^)(NSError *))completionHandler
@@ -56,29 +43,6 @@
 	[self beginSheetWithCompletionHandler:^(id sheet, NSModalResponse returnCode) {
 		completionHandler(executionError);
 	}];
-}
-
-- (void)awakeFromNib
-{
-	[self window]; // loads the window (if it wasn't already)
-
-	// resize window if the description is larger than the default text field
-	NSRect originalFrame = self.descriptionField.frame;
-	self.descriptionField.stringValue = self.progressDescription;
-
-	NSAttributedString *attributedTitle = self.descriptionField.attributedStringValue;
-	NSSize boundingSize = originalFrame.size;
-	boundingSize.height = 0.0f;
-	NSRect boundingRect = [attributedTitle boundingRectWithSize:boundingSize
-														options:NSStringDrawingUsesLineFragmentOrigin];
-	CGFloat heightDelta = boundingRect.size.height - originalFrame.size.height;
-	if (heightDelta > 0.0f) {
-		NSRect windowFrame = [[self window] frame];
-		windowFrame.size.height += heightDelta;
-		[[self window] setFrame:windowFrame display:NO];
-	}
-
-	[self.progressIndicator startAnimation:nil];
 }
 
 @end

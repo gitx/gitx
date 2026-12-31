@@ -13,10 +13,14 @@ typedef NSError *_Nullable (^PBProgressSheetExecutionHandler)(void);
 
 @interface PBRemoteProgressSheet : RJModalRepoSheet
 
-+ (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description windowController:(PBGitWindowController *)windowController;
+@end
+
+@interface PBRemoteProgressSheet (Compatibility)
+
++ (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description windowController:(nullable PBGitWindowController *)windowController;
 + (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description;
 
-- (void)beginProgressSheetForBlock:(PBProgressSheetExecutionHandler)executionBlock completionHandler:(void (^)(NSError *))completionHandler;
+- (void)beginProgressSheetForBlock:(PBProgressSheetExecutionHandler)executionBlock completionHandler:(void (^)(NSError *_Nullable))completionHandler;
 
 @end
 

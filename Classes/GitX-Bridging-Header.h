@@ -46,3 +46,5 @@
 // PBCommitHookFailedSheet.swift needs its Objective-C superclass and controller:
 #import "PBGitXMessageSheet.h"
 #import "PBGitCommitController.h"
+// Preserve AppKit's Objective-C handling of a nil progress description:
+void PBRemoteProgressSheetSetDescription(NSTextField *_Nullable field, NSString *_Nullable description);
