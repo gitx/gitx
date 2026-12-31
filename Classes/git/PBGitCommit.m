@@ -16,6 +16,10 @@ NSString *const PBGitCommitSignatureStatusDidChangeNotification = @"PBGitCommitS
 NSString *const PBGitCommitSignaturesInvalidatedNotification = @"PBGitCommitSignaturesInvalidatedNotification";
 static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
+@interface PBGitCommitSVNRevision : NSObject
++ (nullable NSString *)revisionFromMessage:(nullable NSString *)message;
+@end
+
 @interface PBGitCommit ()
 
 @property (nonatomic, weak) PBGitRepository *repository;
@@ -304,25 +308,9 @@ static NSString *const PBGitCommitSignatureStatusLoading = @"Loading…";
 
 - (NSString *)SVNRevision
 {
-	NSString *result = nil;
-	if ([self.repository hasSVNRemote]) {
-		// get the git-svn-id from the message
-		NSArray *matches = nil;
-		NSString *string = self.gtCommit.message;
-		NSError *error = nil;
-		// Regular expression for pulling out the SVN revision from the git log
-		NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"^git-svn-id: .*@(\\d+) .*$" options:NSRegularExpressionAnchorsMatchLines error:&error];
-
-		if (string) {
-			matches = [regex matchesInString:string options:0 range:NSMakeRange(0, [string length])];
-			for (NSTextCheckingResult *match in matches) {
-				NSRange matchRange = [match rangeAtIndex:1];
-				NSString *matchString = [string substringWithRange:matchRange];
-				result = matchString;
-			}
-		}
-	}
-	return result;
+	if (![self.repository hasSVNRemote])
+		return nil;
+	return [PBGitCommitSVNRevision revisionFromMessage:self.gtCommit.message];
 }
 
 - (GTOID *)OID
