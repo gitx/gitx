@@ -14,6 +14,10 @@
 
 #import <ObjectiveGit/GTOID.h>
 
+@interface PBGitRevListParameters : NSObject
++ (BOOL)removeParameter:(NSString *)name from:(nullable NSMutableArray *)parameters;
+@end
+
 @interface PBGitRevList ()
 
 @property (nonatomic, assign) BOOL isGraphing;
@@ -109,17 +113,6 @@
 	[self didChange:NSKeyValueChangeInsertion valuesAtIndexes:indexes forKey:@"commits"];
 }
 
-static BOOL hasParameter(NSMutableArray *parameters, NSString *paramName)
-{
-	NSUInteger index = NSNotFound;
-
-	index = [parameters indexOfObject:paramName];
-	if (index == NSNotFound) return NO;
-
-	[parameters removeObjectAtIndex:index];
-	return YES;
-}
-
 - (void)setupEnumerator:(GTEnumerator *)enumerator
 			 forRevspec:(PBGitRevSpecifier *)rev
 {
@@ -140,9 +133,9 @@ static BOOL hasParameter(NSMutableArray *parameters, NSString *paramName)
 	}
 
 	NSMutableArray *parameters = [rev.parameters mutableCopy];
-	BOOL addBranches = hasParameter(parameters, @"--branches");
-	BOOL addRemotes = hasParameter(parameters, @"--remotes");
-	BOOL addTags = hasParameter(parameters, @"--tags");
+	BOOL addBranches = [PBGitRevListParameters removeParameter:@"--branches" from:parameters];
+	BOOL addRemotes = [PBGitRevListParameters removeParameter:@"--remotes" from:parameters];
+	BOOL addTags = [PBGitRevListParameters removeParameter:@"--tags" from:parameters];
 
 	NSArray *allRefs = [repo referenceNamesWithError:&error];
 
