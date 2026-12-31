@@ -13,9 +13,7 @@
 #import "PBGitCommit.h"
 #import "PBError.h"
 
-@interface PBHistorySearchController ()
-
-- (void)selectNextResultInDirection:(NSInteger)direction;
+@interface PBHistorySearchControllerCompatibility ()
 
 - (void)updateUI;
 - (void)setupSearchMenuTemplate;
@@ -28,9 +26,11 @@
 
 @end
 
-
-#define kGitXSearchDirectionNext 1
-#define kGitXSearchDirectionPrevious -1
+@interface PBHistorySearchControllerCompatibility (PBHistorySearchSwiftMethods)
+- (BOOL)isRowInSearchResults:(NSInteger)rowIndex;
+- (void)selectSearchMode:(id)sender;
+- (void)selectNextResult;
+@end
 
 #define kGitXBasicSearchLabel NSLocalizedString(@"Subject, Author, SHA", @"Option in Search menu to search for subject, author or SHA")
 #define kGitXPickaxeSearchLabel NSLocalizedString(@"Commit (pickaxe)", @"Option in Search menu to use the pickaxe search")
@@ -38,7 +38,7 @@
 #define kGitXPathSearchLabel NSLocalizedString(@"File path", @"Option in Search menu to search for file paths in the commit")
 #define kGitXRawSearchLabel NSLocalizedString(@"Raw", @"Option in Search menu to search for raw git log options")
 
-@implementation PBHistorySearchController
+@implementation PBHistorySearchControllerCompatibility
 
 @synthesize historyController;
 @synthesize commitController;
@@ -52,42 +52,6 @@
 #pragma mark -
 #pragma mark Public methods
 
-- (BOOL)isRowInSearchResults:(NSInteger)rowIndex
-{
-	return [results containsIndex:rowIndex];
-}
-
-- (BOOL)hasSearchResults
-{
-	return ([results count] > 0);
-}
-
-- (void)selectSearchMode:(id)sender
-{
-	[self setSearchMode:PBSearchModeForInteger([(NSView *)sender tag])];
-	[self updateSearch:self];
-}
-
-- (void)selectNextResult
-{
-	[self selectNextResultInDirection:kGitXSearchDirectionNext];
-}
-
-- (void)selectPreviousResult
-{
-	[self selectNextResultInDirection:kGitXSearchDirectionPrevious];
-}
-
-- (IBAction)stepperPressed:(id)sender
-{
-	NSInteger selectedSegment = [sender selectedSegment];
-
-	if (selectedSegment == 0)
-		[self selectPreviousResult];
-	else
-		[self selectNextResult];
-}
-
 - (void)clearSearch
 {
 	[searchField setStringValue:@""];
@@ -96,24 +60,6 @@
 		[historyController.commitList reloadData];
 	}
 	[self updateUI];
-}
-
-- (IBAction)updateSearch:(id)sender
-{
-	if (self.searchMode == PBHistorySearchModeBasic)
-		[self startBasicSearch];
-	else
-		[self startBackgroundSearch];
-}
-
-- (void)setHistorySearch:(NSString *)searchString mode:(PBHistorySearchMode)mode
-{
-	if (searchString && ![searchString isEqualToString:@""]) {
-		self.searchMode = mode;
-		[searchField setStringValue:searchString];
-		// use performClick: so that the search field will save it as a recent search
-		[searchField performClick:self];
-	}
 }
 
 - (void)awakeFromNib
@@ -135,41 +81,46 @@
 #pragma mark -
 #pragma mark Private methods
 
+- (NSUInteger)pb_resultCount
+{
+	return [results count];
+}
+- (BOOL)pb_containsResult:(NSUInteger)index
+{
+	return [results containsIndex:index];
+}
+- (NSUInteger)pb_selectedRow
+{
+	return [historyController.commitList selectedRow];
+}
+- (NSUInteger)pb_firstResult
+{
+	return [results firstIndex];
+}
+- (NSUInteger)pb_lastResult
+{
+	return [results lastIndex];
+}
+- (NSUInteger)pb_resultAfter:(NSUInteger)index
+{
+	return [results indexGreaterThanIndex:index];
+}
+- (NSUInteger)pb_resultBefore:(NSUInteger)index
+{
+	return [results indexLessThanIndex:index];
+}
+- (void)pb_setSearchStringAndClick:(id)searchString
+{
+	[searchField setStringValue:searchString];
+	[searchField performClick:self];
+}
+
 - (void)selectIndex:(NSUInteger)index
 {
 	if ([[commitController arrangedObjects] count] > index) {
 		PBGitCommit *commit = [[commitController arrangedObjects] objectAtIndex:index];
 		[historyController selectCommit:commit.OID];
 	}
-}
-
-- (void)selectNextResultInDirection:(NSInteger)direction
-{
-	if (![results count])
-		return;
-
-	NSUInteger selectedRow = [historyController.commitList selectedRow];
-	if (selectedRow == NSNotFound) {
-		[self selectIndex:[results firstIndex]];
-		return;
-	}
-
-	NSUInteger currentResult = NSNotFound;
-	if (direction == kGitXSearchDirectionNext)
-		currentResult = [results indexGreaterThanIndex:selectedRow];
-	else
-		currentResult = [results indexLessThanIndex:selectedRow];
-
-	if (currentResult == NSNotFound) {
-		if (direction == kGitXSearchDirectionNext)
-			currentResult = [results firstIndex];
-		else
-			currentResult = [results lastIndex];
-
-		[self showSearchRewindPanelReverse:(direction != kGitXSearchDirectionNext)];
-	}
-
-	[self selectIndex:currentResult];
 }
 
 - (NSString *)numberOfMatchesString
@@ -561,3 +512,13 @@
 }
 
 @end
+
+NSInteger PBHistorySearchSenderTag(id sender)
+{
+	return [(NSView *)sender tag];
+}
+
+NSInteger PBHistorySearchSelectedSegment(id sender)
+{
+	return [sender selectedSegment];
+}
