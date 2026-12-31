@@ -95,6 +95,7 @@
 		4A5D76E114A9A9CC00DF6C68 /* ApplicationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762714A9A9CC00DF6C68 /* ApplicationController.m */; };
 		8F2162AB3C4D5E6F00112264 /* ApplicationControllerUpdaterFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112263 /* ApplicationControllerUpdaterFeed.swift */; };
 		8F2162AB3C4D5E6F00112276 /* PBGitPrefsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112275 /* PBGitPrefsWindowController.swift */; };
+		8F2162AB3C4D5E6F00112279 /* PBGitRepositoryDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112278 /* PBGitRepositoryDocument.swift */; };
 		8F2162AB3C4D5E6F00112268 /* DBPrefsWindowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F00112267 /* DBPrefsWindowLayout.swift */; };
 		8F2162AB3C4D5E6F0011226F /* PBGitCommitSVNRevision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2162AB3C4D5E6F0011226E /* PBGitCommitSVNRevision.swift */; };
 		4A5D76E214A9A9CC00DF6C68 /* DBPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D762914A9A9CC00DF6C68 /* DBPrefsWindowController.m */; };
@@ -628,6 +629,8 @@
 		4A5D762714A9A9CC00DF6C68 /* ApplicationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ApplicationController.m; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112263 /* ApplicationControllerUpdaterFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationControllerUpdaterFeed.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112275 /* PBGitPrefsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitPrefsWindowController.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F00112278 /* PBGitRepositoryDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitRepositoryDocument.swift; sourceTree = "<group>"; };
+		8F2162AB3C4D5E6F0011227A /* PBGitRepositoryDocumentCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitRepositoryDocumentCompatibility.h; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112277 /* PBGitPrefsWindowControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PBGitPrefsWindowControllerCompatibility.h; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F00112267 /* DBPrefsWindowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DBPrefsWindowLayout.swift; sourceTree = "<group>"; };
 		8F2162AB3C4D5E6F0011226E /* PBGitCommitSVNRevision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBGitCommitSVNRevision.swift; sourceTree = "<group>"; };
@@ -1407,6 +1410,8 @@
 				4A5D762714A9A9CC00DF6C68 /* ApplicationController.m */,
 				8F2162AB3C4D5E6F00112263 /* ApplicationControllerUpdaterFeed.swift */,
 				8F2162AB3C4D5E6F00112275 /* PBGitPrefsWindowController.swift */,
+				8F2162AB3C4D5E6F00112278 /* PBGitRepositoryDocument.swift */,
+				8F2162AB3C4D5E6F0011227A /* PBGitRepositoryDocumentCompatibility.h */,
 				8F2162AB3C4D5E6F00112277 /* PBGitPrefsWindowControllerCompatibility.h */,
 				8F2162AB3C4D5E6F00112267 /* DBPrefsWindowLayout.swift */,
 				4A5D762814A9A9CC00DF6C68 /* DBPrefsWindowController.h */,
@@ -2267,6 +2272,7 @@
 				4A5D76E114A9A9CC00DF6C68 /* ApplicationController.m in Sources */,
 				8F2162AB3C4D5E6F00112264 /* ApplicationControllerUpdaterFeed.swift in Sources */,
 				8F2162AB3C4D5E6F00112276 /* PBGitPrefsWindowController.swift in Sources */,
+				8F2162AB3C4D5E6F00112279 /* PBGitRepositoryDocument.swift in Sources */,
 				8F2162AB3C4D5E6F00112268 /* DBPrefsWindowLayout.swift in Sources */,
 				8F2162AB3C4D5E6F0011226F /* PBGitCommitSVNRevision.swift in Sources */,
 				4DF173E621A1A67C003CD3CE /* MAKVONotificationCenter.m in Sources */,

@@ -33,7 +33,7 @@
 #import "PBGitWorktree.h"
 // PBRepositoryDocumentController.swift needs these:
 #import "PBGitBinary.h"
-#import "PBGitRepositoryDocument.h"
+#import "PBGitRepositoryDocumentCompatibility.h"
 // PBDiffWindowController.swift needs this:
 #import "PBGitRepository.h"
 // PBGitXProtocol.swift needs the task-creation category:

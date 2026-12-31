@@ -13,7 +13,12 @@
 
 NSString *PBGitRepositoryDocumentType = @"Git Repository";
 
-@implementation PBGitRepositoryDocument
+@interface PBGitRepositoryDocumentCompatibility (SwiftActions)
+- (IBAction)showCommitView:(nullable id)sender;
+- (IBAction)showHistoryView:(nullable id)sender;
+@end
+
+@implementation PBGitRepositoryDocumentCompatibility
 
 - (BOOL)readFromURL:(NSURL *)absoluteURL ofType:(NSString *)typeName error:(NSError **)outError
 {
@@ -61,11 +66,6 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 	[super close];
 }
 
-- (BOOL)isDocumentEdited
-{
-	return NO;
-}
-
 - (NSString *)displayName
 {
 	// Build our display name depending on the current HEAD and whether it's detached or not
@@ -92,16 +92,6 @@ NSString *PBGitRepositoryDocumentType = @"Git Repository";
 		return NULL;
 
 	return [[self windowControllers] objectAtIndex:0];
-}
-
-- (IBAction)showCommitView:(id)sender
-{
-	[[self windowController] showCommitView:sender];
-}
-
-- (IBAction)showHistoryView:(id)sender
-{
-	[[self windowController] showHistoryView:sender];
 }
 
 - (void)selectRevisionSpecifier:(PBGitRevSpecifier *)specifier
