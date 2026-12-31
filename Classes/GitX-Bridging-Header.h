@@ -36,8 +36,8 @@
 #import "PBGitRepositoryDocumentCompatibility.h"
 // PBDiffWindowController.swift needs this:
 #import "PBGitRepository.h"
-// PBGitXProtocol.swift needs the task-creation category:
-#import "PBGitRepository_PBGitBinarySupport.h"
+// Preserve Objective-C task, string, and error semantics:
+#import "PBGitRepositoryBinaryCompatibility.h"
 #import "PBGitXProtocolCompatibility.h"
 // PBGraphCellInfo.swift needs this:
 #import "PBGitGraphLine.h"
