@@ -4,32 +4,8 @@
 #import "PBQLOutlineView.h"
 #import "PBGitTree.h"
 
-@implementation PBQLOutlineView
-
-- initWithCoder:(NSCoder *)coder
-{
-	id a = [super initWithCoder:coder];
-	[a setDataSource:a];
-	[a registerForDraggedTypes:[NSArray arrayWithObject:NSFilesPromisePboardType]];
-	return a;
-}
-
-/* Needed to drag outside application */
-- (NSDragOperation)draggingSession:(NSDraggingSession *)session sourceOperationMaskForDraggingContext:(NSDraggingContext)context
-{
-	return NSDragOperationCopy;
-}
-
-- (void)keyDown:(NSEvent *)event
-{
-	if ([[event characters] isEqualToString:@" "]) {
-		[controller toggleQLPreviewPanel:self];
-		return;
-	}
-
-	[super keyDown:event];
-}
-
+// Preserve dynamically typed drag items and legacy selection index semantics.
+@implementation PBQLOutlineView (LegacyInteractions)
 - (BOOL)outlineView:(NSOutlineView *)outlineView writeItems:(NSArray *)items toPasteboard:(NSPasteboard *)pb
 {
 	NSMutableArray *fileNames = [NSMutableArray array];
@@ -70,33 +46,6 @@
 		}
 	}
 
-	return [controller contextMenuForTreeView];
-}
-
-/* Implemented to satisfy datasourcee protocol */
-- (BOOL)outlineView:(NSOutlineView *)ov
-	isItemExpandable:(id)item
-{
-	return NO;
-}
-
-- (NSInteger)outlineView:(NSOutlineView *)ov
-	numberOfChildrenOfItem:(id)item
-{
-	return 0;
-}
-
-- (id)outlineView:(NSOutlineView *)ov
-			child:(NSInteger)index
-		   ofItem:(id)item
-{
-	return nil;
-}
-
-- (id)outlineView:(NSOutlineView *)ov
-	objectValueForTableColumn:(NSTableColumn *)col
-					   byItem:(id)item
-{
-	return nil;
+	return [self.controller contextMenuForTreeView];
 }
 @end
