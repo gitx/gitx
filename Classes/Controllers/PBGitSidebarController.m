@@ -1,10 +1,5 @@
-//
 //  PBGitSidebar.m
 //  GitX
-//
-//  Created by Pieter de Bie on 9/8/09.
-//  Copyright 2009 __MyCompanyName__. All rights reserved.
-//
 
 #import "PBGitSidebarController.h"
 #import "PBGitRepository.h"
@@ -24,7 +19,8 @@
 
 #define PBSidebarCellIdentifier @"PBSidebarCellIdentifier"
 
-@interface PBGitSidebarController () <NSOutlineViewDelegate> {
+@interface PBGitSidebarControllerCompatibility () <NSOutlineViewDelegate> {
+@public
 	__weak IBOutlet NSWindow *window;
 	__weak IBOutlet NSOutlineView *sourceView;
 	__weak IBOutlet NSView *sourceListControlsView;
@@ -45,13 +41,16 @@
 - (PBSourceViewItem *)addRevSpec:(PBGitRevSpecifier *)revSpec;
 - (PBSourceViewItem *)itemForRev:(PBGitRevSpecifier *)rev;
 - (void)removeRevSpec:(PBGitRevSpecifier *)rev;
-- (void)reloadPreservingSelection;
 - (void)updateActionMenu;
 - (void)updateRemoteControls;
 - (void)showHistoryOfItem:(PBSourceViewItem *)item;
 @end
 
-@implementation PBGitSidebarController
+@interface PBGitSidebarControllerCompatibility (PBSidebarSwiftMethods)
+- (void)reloadPreservingSelection;
+@end
+
+@implementation PBGitSidebarControllerCompatibility
 @synthesize items;
 @synthesize remotes;
 @synthesize sourceView;
@@ -169,21 +168,6 @@
 	[sourceView selectRowIndexes:index byExtendingSelection:NO];
 }
 
-- (void)reloadPreservingSelection
-{
-	PBSourceViewItem *selectedItem = [sourceView itemAtRow:[sourceView selectedRow]];
-
-	[sourceView reloadData];
-
-	NSInteger row = [sourceView rowForItem:selectedItem];
-	if (row == -1)
-		return;
-
-	restoringSelection = YES;
-	[sourceView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
-	restoringSelection = NO;
-}
-
 - (void)selectCurrentBranch
 {
 	PBGitRepository *repository = self.repository;
@@ -229,33 +213,19 @@
 // Moving the outline selection is the only way to change which ref is
 // focused: writing to currentBranch from outside is undone by the
 // reloadPreservingSelection that the change itself triggers.
-- (void)selectAndRevealRef:(PBGitRef *)ref
-{
-	PBSourceViewItem *item = [self itemForRev:[[PBGitRevSpecifier alloc] initWithRef:ref]];
-	if (!item)
-		return;
-
-	[sourceView PBExpandItem:item expandParents:YES];
-
-	NSInteger row = [sourceView rowForItem:item];
-	if (row == -1)
-		return;
-
-	BOOL shouldKeepHistory = [self shouldKeepHistoryForRef:ref];
-
-	restoringSelection = shouldKeepHistory;
-	[sourceView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
-	restoringSelection = NO;
-	[sourceView scrollRowToVisible:row];
-
-	if (shouldKeepHistory) {
-		NSLog(@"Keeping the history of %@ while focusing %@", self.repository.currentBranch, ref.ref);
-		[self updateActionMenu];
-		[self updateRemoteControls];
-	} else {
-		[self showHistoryOfItem:item];
-	}
-}
+- (NSObject *)pb_itemForRef:(id)ref { return [self itemForRev:[[PBGitRevSpecifier alloc] initWithRef:ref]]; }
+- (NSObject *)pb_currentSelectedItem { return [sourceView itemAtRow:[sourceView selectedRow]]; }
+- (void)pb_expandItem:(id)item { [sourceView PBExpandItem:item expandParents:YES]; }
+- (void)pb_reloadOutline { [sourceView reloadData]; }
+- (NSInteger)pb_rowForItem:(id)item { return [sourceView rowForItem:item]; }
+- (void)pb_setRestoringSelection:(BOOL)restoring { restoringSelection = restoring; }
+- (void)pb_selectRow:(NSInteger)row { [sourceView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO]; }
+- (void)pb_scrollRow:(NSInteger)row { [sourceView scrollRowToVisible:row]; }
+- (BOOL)pb_shouldKeepHistoryForRef:(id)ref { return [self shouldKeepHistoryForRef:ref]; }
+- (void)pb_logKeepingHistoryOfRef:(id)ref { NSLog(@"Keeping the history of %@ while focusing %@", self.repository.currentBranch, [ref ref]); }
+- (void)pb_showHistoryOfItem:(id)item { [self showHistoryOfItem:item]; }
+- (NSInteger)pb_rootCount { return [items count]; }
+- (NSObject *)pb_rootChild:(NSInteger)index { return [items objectAtIndex:index]; }
 
 - (void)showHistoryOfItem:(PBSourceViewItem *)item
 {
@@ -419,11 +389,6 @@
 	return NO;
 }
 #pragma mark NSOutlineView delegate methods
-- (BOOL)outlineView:(NSOutlineView *)outlineView isGroupItem:(id)item
-{
-	return [item isGroupItem];
-}
-
 - (NSView *)outlineView:(NSOutlineView *)outlineView viewForTableColumn:(NSTableColumn *)tableColumn item:(PBSourceViewItem *)item
 {
 	PBSidebarTableViewCell *cell = [outlineView makeViewWithIdentifier:PBSidebarCellIdentifier owner:outlineView];
@@ -451,20 +416,10 @@
 	return [NSTableRowView new];
 }
 
-- (BOOL)outlineView:(NSOutlineView *)outlineView shouldSelectItem:(id)item
-{
-	return ![item isGroupItem];
-}
-
 //
 // The next method is necessary to hide the triangle for uncollapsible items
 // That is, items which should always be displayed, such as the Project group.
 // This also moves the group item to the left edge.
-- (BOOL)outlineView:(NSOutlineView *)outlineView shouldShowOutlineCellForItem:(id)item
-{
-	return ![item isUncollapsible];
-}
-
 - (void)populateList
 {
 	PBGitRepository *repository = self.repository;
@@ -568,32 +523,6 @@
 }
 
 #pragma mark NSOutlineView Datasource methods
-
-- (id)outlineView:(NSOutlineView *)outlineView child:(NSInteger)index ofItem:(id)item
-{
-	if (!item)
-		return [items objectAtIndex:index];
-
-	return [[(PBSourceViewItem *)item sortedChildren] objectAtIndex:index];
-}
-
-- (BOOL)outlineView:(NSOutlineView *)outlineView isItemExpandable:(id)item
-{
-	return [[(PBSourceViewItem *)item sortedChildren] count] > 0;
-}
-
-- (NSInteger)outlineView:(NSOutlineView *)outlineView numberOfChildrenOfItem:(id)item
-{
-	if (!item)
-		return [items count];
-
-	return [[(PBSourceViewItem *)item sortedChildren] count];
-}
-
-- (id)outlineView:(NSOutlineView *)outlineView objectValueForTableColumn:(NSTableColumn *)tableColumn byItem:(id)item
-{
-	return [(PBSourceViewItem *)item title];
-}
 
 
 #pragma mark Menus
@@ -742,3 +671,28 @@ enum {
 }
 
 @end
+
+BOOL PBSidebarIsGroupItem(id item)
+{
+	return [item isGroupItem];
+}
+
+BOOL PBSidebarIsUncollapsible(id item)
+{
+	return [item isUncollapsible];
+}
+
+NSInteger PBSidebarChildCount(id item)
+{
+	return [[(PBSourceViewItem *)item sortedChildren] count];
+}
+
+NSObject *PBSidebarChildAtIndex(id item, NSInteger index)
+{
+	return [[(PBSourceViewItem *)item sortedChildren] objectAtIndex:index];
+}
+
+NSObject *PBSidebarItemTitle(id item)
+{
+	return [(PBSourceViewItem *)item title];
+}

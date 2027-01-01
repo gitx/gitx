@@ -1,9 +1,5 @@
-//
 //  PBTerminalUtil.m
 //  GitX
-//
-//  Created by Sven on 07.08.16.
-//
 
 #import "PBTerminalUtil.h"
 #import "Terminal.h"
@@ -19,7 +15,6 @@ NSString *const PBTerminalHandlerGhostty = @"com.mitchellh.ghostty";
 
 static const NSTimeInterval PBTerminalLaunchedWindowTimeout = 5.0;
 static const NSTimeInterval PBTerminalLaunchedWindowPollInterval = 0.05;
-static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 
 // Scripting Bridge objects answer the standard suite's exists command, but
 // sdp omits it from Ghostty's generated classes.
@@ -27,11 +22,17 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 - (BOOL)exists;
 @end
 
-@interface PBTerminalUtil () <SBApplicationDelegate>
+@interface PBTerminalUtilCompatibility () <SBApplicationDelegate>
 @property (nonatomic) BOOL appleEventFailed;
 @end
 
-@implementation PBTerminalUtil
+@interface PBTerminalUtilCompatibility (PBTerminalDispatch)
++ (NSString *)minimumVersionForHandler:(NSString *)bundleIdentifier;
++ (NSString *)nameForHandler:(NSString *)bundleIdentifier;
+- (void)runCommand:(NSString *)command inDirectory:(NSURL *)directory;
+@end
+
+@implementation PBTerminalUtilCompatibility
 
 + (void)runCommand:(NSString *)command inDirectory:(NSURL *)directory
 {
@@ -41,7 +42,7 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 + (instancetype)terminalHandler
 {
 	static dispatch_once_t onceToken;
-	static PBTerminalUtil *term = nil;
+	static id term = nil;
 	dispatch_once(&onceToken, ^{
 		term = [[self alloc] init];
 	});
@@ -53,34 +54,12 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 	return @[ PBTerminalHandlerTerminal, PBTerminalHandleriTerm2, PBTerminalHandlerGhostty ];
 }
 
-+ (NSString *)nameForHandler:(NSString *)bundleIdentifier
-{
-	if ([bundleIdentifier isEqualToString:PBTerminalHandlerTerminal]) {
-		return @"Terminal";
-	}
-	if ([bundleIdentifier isEqualToString:PBTerminalHandleriTerm2]) {
-		return @"iTerm2";
-	}
-	if ([bundleIdentifier isEqualToString:PBTerminalHandlerGhostty]) {
-		return @"Ghostty";
-	}
-	return nil;
-}
-
 + (BOOL)isHandlerInstalled:(NSString *)bundleIdentifier
 {
 	if (!bundleIdentifier) {
 		return NO;
 	}
 	return [[NSWorkspace sharedWorkspace] URLForApplicationWithBundleIdentifier:bundleIdentifier] != nil;
-}
-
-+ (NSString *)minimumVersionForHandler:(NSString *)bundleIdentifier
-{
-	if ([bundleIdentifier isEqualToString:PBTerminalHandlerGhostty]) {
-		return PBTerminalGhosttyMinimumVersion;
-	}
-	return nil;
 }
 
 + (BOOL)isVersion:(NSString *)version supportedForHandler:(NSString *)bundleIdentifier
@@ -165,12 +144,6 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 	return PBTerminalHandlerTerminal;
 }
 
-+ (BOOL)handlerSupportsTabs:(NSString *)bundleIdentifier
-{
-	return [bundleIdentifier isEqualToString:PBTerminalHandleriTerm2] ||
-		[bundleIdentifier isEqualToString:PBTerminalHandlerGhostty];
-}
-
 + (NSString *)shellQuote:(NSString *)string
 {
 	NSString *escaped = [string stringByReplacingOccurrencesOfString:@"'" withString:@"'\\''"];
@@ -180,40 +153,6 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 + (NSString *)shellLineForCommand:(NSString *)command inDirectory:(NSURL *)directory
 {
 	return [NSString stringWithFormat:@"cd %@; tput clear; echo '# Opened by GitX'; %@", [self shellQuote:directory.path], command];
-}
-
-+ (PBTerminalSessionPlan)sessionPlanWhenRunning:(BOOL)running hasOpenWindow:(BOOL)hasOpenWindow openAsTab:(BOOL)openAsTab
-{
-	if (!running) {
-		return PBTerminalSessionPlanLaunchedWindow;
-	}
-
-	if (openAsTab && hasOpenWindow) {
-		return PBTerminalSessionPlanNewTab;
-	}
-
-	return PBTerminalSessionPlanNewWindow;
-}
-
-- (void)runCommand:(NSString *)command inDirectory:(NSURL *)directory
-{
-	NSString *terminalHandler = [PBTerminalUtil handlerForPreference:[PBGitDefaults terminalHandler]];
-	BOOL ran = NO;
-
-	if ([terminalHandler isEqualToString:PBTerminalHandleriTerm2]) {
-		ran = [self runiTerm2Command:command inDirectory:directory];
-	} else if ([terminalHandler isEqualToString:PBTerminalHandlerGhostty]) {
-		ran = [self runGhosttyCommand:command inDirectory:directory];
-	}
-
-	// Fall back to Apple Terminal.
-	if (!ran) {
-		ran = [self runTerminalCommand:command inDirectory:directory];
-	}
-
-	if (!ran) {
-		NSLog(@"No usable terminal handler found");
-	}
 }
 
 - (nullable id)eventDidFail:(const AppleEvent *)event withError:(NSError *)error
@@ -420,3 +359,28 @@ static NSString *const PBTerminalGhosttyMinimumVersion = @"1.3.0";
 }
 
 @end
+
+PBTerminalHandlerKind PBTerminalSelectedHandler(void)
+{
+	NSString *handler = [PBTerminalUtil handlerForPreference:[PBGitDefaults terminalHandler]];
+	if ([handler isEqualToString:PBTerminalHandleriTerm2])
+		return PBTerminalHandlerKindITerm2;
+	if ([handler isEqualToString:PBTerminalHandlerGhostty])
+		return PBTerminalHandlerKindGhostty;
+	return PBTerminalHandlerKindTerminal;
+}
+
+BOOL PBTerminalRunITerm2(PBTerminalUtilCompatibility *util, id command, id directory)
+{
+	return [util runiTerm2Command:command inDirectory:directory];
+}
+
+BOOL PBTerminalRunGhostty(PBTerminalUtilCompatibility *util, id command, id directory)
+{
+	return [util runGhosttyCommand:command inDirectory:directory];
+}
+
+BOOL PBTerminalRunTerminal(PBTerminalUtilCompatibility *util, id command, id directory)
+{
+	return [util runTerminalCommand:command inDirectory:directory];
+}

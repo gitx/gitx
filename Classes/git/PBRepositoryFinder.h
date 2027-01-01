@@ -1,17 +1,16 @@
-//
 //  PBRepositoryFinder.h
 //  GitX
-//
-//  Created by Rowan James on 13/11/2012.
-//
-//
 
 #import <Foundation/Foundation.h>
 
+NS_ASSUME_NONNULL_BEGIN
+
 @interface PBRepositoryFinder : NSObject
 
-+ (NSURL *)fileURLForURL:(NSURL *)inputURL;
-+ (NSURL *)workDirForURL:(NSURL *)fileURL;
-+ (NSURL *)gitDirForURL:(NSURL *)fileURL;
++ (nullable NSURL *)fileURLForURL:(nullable NSURL *)inputURL;
++ (nullable NSURL *)workDirForURL:(nullable NSURL *)fileURL;
++ (nullable NSURL *)gitDirForURL:(nullable NSURL *)fileURL;
 
 @end
+
+NS_ASSUME_NONNULL_END

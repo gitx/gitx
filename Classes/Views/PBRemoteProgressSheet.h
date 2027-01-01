@@ -1,10 +1,5 @@
-//
 //  PBRemoteProgressSheetController.h
 //  GitX
-//
-//  Created by Nathan Kinsinger on 12/6/09.
-//  Copyright 2009 Nathan Kinsinger. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
@@ -18,10 +13,14 @@ typedef NSError *_Nullable (^PBProgressSheetExecutionHandler)(void);
 
 @interface PBRemoteProgressSheet : RJModalRepoSheet
 
-+ (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description windowController:(PBGitWindowController *)windowController;
+@end
+
+@interface PBRemoteProgressSheet (Compatibility)
+
++ (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description windowController:(nullable PBGitWindowController *)windowController;
 + (instancetype)progressSheetWithTitle:(NSString *)title description:(NSString *)description;
 
-- (void)beginProgressSheetForBlock:(PBProgressSheetExecutionHandler)executionBlock completionHandler:(void (^)(NSError *))completionHandler;
+- (void)beginProgressSheetForBlock:(PBProgressSheetExecutionHandler)executionBlock completionHandler:(void (^)(NSError *_Nullable))completionHandler;
 
 @end
 

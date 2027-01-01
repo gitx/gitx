@@ -1,10 +1,5 @@
-//
 //  GitTest_AppDelegate.m
 //  GitTest
-//
-//  Created by Pieter de Bie on 13-06-08.
-//  Copyright __MyCompanyName__ 2008 . All rights reserved.
-//
 
 #import "ApplicationController.h"
 #import "PBRepositoryDocumentController.h"
@@ -23,6 +18,10 @@
 #import <Sparkle/SPUStandardUpdaterController.h>
 #import <Sparkle/SPUUpdater.h>
 #import <Sparkle/SPUUpdaterDelegate.h>
+
+@interface ApplicationControllerUpdaterFeed : NSObject
++ (NSMutableArray *)parametersWithBundleVersion:(nullable id)bundleVersion gitVersion:(nullable id)gitVersion;
+@end
 
 static OpenRecentController *recentsDialog = nil;
 
@@ -340,23 +339,13 @@ static OpenRecentController *recentsDialog = nil;
 
 - (NSArray *)feedParametersForUpdater:(SPUUpdater *)updater sendingSystemProfile:(BOOL)sendingProfile
 {
-	NSArray *keys = [NSArray arrayWithObjects:@"key", @"displayKey", @"value", @"displayValue", nil];
-	NSMutableArray *feedParameters = [NSMutableArray array];
-
-	// only add parameters if the profile is being sent this time
+	id bundleVersion = nil;
+	NSString *gitVersion = nil;
 	if (sendingProfile) {
-		NSString *CFBundleGitVersion = [[[NSBundle mainBundle] infoDictionary] valueForKey:@"CFBundleGitVersion"];
-		if (CFBundleGitVersion)
-			[feedParameters addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:@"CFBundleGitVersion", @"Full Version", CFBundleGitVersion, CFBundleGitVersion, nil]
-																  forKeys:keys]];
-
-		NSString *gitVersion = [PBGitBinary version];
-		if (gitVersion)
-			[feedParameters addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:@"gitVersion", @"git Version", gitVersion, gitVersion, nil]
-																  forKeys:keys]];
+		bundleVersion = [[[NSBundle mainBundle] infoDictionary] valueForKey:@"CFBundleGitVersion"];
+		gitVersion = [PBGitBinary version];
 	}
-
-	return feedParameters;
+	return [ApplicationControllerUpdaterFeed parametersWithBundleVersion:bundleVersion gitVersion:gitVersion];
 }
 
 

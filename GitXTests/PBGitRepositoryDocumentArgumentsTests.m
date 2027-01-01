@@ -10,6 +10,24 @@
 #import "PBGitRevSpecifier.h"
 #import "GitXScriptingConstants.h"
 
+@interface PBDocumentWindowProbe : NSObject
+@property (nonatomic, strong) id commitSender;
+@property (nonatomic, strong) id historySender;
+@end
+
+@implementation PBDocumentWindowProbe
+- (void)showCommitView:(id)sender { self.commitSender = sender; }
+- (void)showHistoryView:(id)sender { self.historySender = sender; }
+@end
+
+@interface PBDocumentActionProbe : PBGitRepositoryDocument
+@property (nonatomic, strong) PBDocumentWindowProbe *windowProbe;
+@end
+
+@implementation PBDocumentActionProbe
+- (PBGitWindowController *)windowController { return (id)self.windowProbe; }
+@end
+
 @interface PBGitRepositoryDocumentArgumentsTests : XCTestCase
 @property (nonatomic, strong) PBGitRepositoryDocument *document;
 @property (nonatomic, strong) NSURL *repositoryURL;
@@ -195,6 +213,32 @@
 {
 	XCTAssertEqual([PBGitRepositoryDocument openOptionsFromAppleEvent:[self openEventWithOptions:nil]].count, 0);
 	XCTAssertEqual([PBGitRepositoryDocument openOptionsFromAppleEvent:nil].count, 0);
+}
+
+- (void)testDocumentNeverReportsUnsavedChanges
+{
+	[self.document updateChangeCount:NSChangeDone];
+	XCTAssertFalse(self.document.isDocumentEdited);
+}
+
+- (void)testViewActionsForwardTheOriginalSenderToTheWindowController
+{
+	PBDocumentActionProbe *document = [PBDocumentActionProbe new];
+	document.windowProbe = [PBDocumentWindowProbe new];
+	id sender = [NSObject new];
+	[document showCommitView:sender];
+	[document showHistoryView:sender];
+	XCTAssertEqual(document.windowProbe.commitSender, sender);
+	XCTAssertEqual(document.windowProbe.historySender, sender);
+	[document close];
+}
+
+- (void)testViewActionsAllowAnAbsentWindowController
+{
+	PBGitRepositoryDocument *document = [PBGitRepositoryDocument new];
+	XCTAssertNoThrow([document showCommitView:nil]);
+	XCTAssertNoThrow([document showHistoryView:nil]);
+	[document close];
 }
 
 @end

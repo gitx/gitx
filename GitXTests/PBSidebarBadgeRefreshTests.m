@@ -91,4 +91,92 @@
 				  @"a different window becoming main should not touch this badge");
 }
 
+- (void)testMovingBetweenWindowsReplacesObservation
+{
+	NSWindow *first = [self window];
+	NSWindow *second = [self window];
+	PBSidebarTableViewCell *cell = [self checkedOutCellInWindow:first];
+
+	[second.contentView addSubview:cell];
+	NSImage *afterMove = [self badgeOfCell:cell];
+	[[NSNotificationCenter defaultCenter] postNotificationName:NSWindowDidBecomeMainNotification object:first];
+	XCTAssertEqual([self badgeOfCell:cell], afterMove);
+
+	[[NSNotificationCenter defaultCenter] postNotificationName:NSWindowDidBecomeMainNotification object:second];
+	XCTAssertNotEqual([self badgeOfCell:cell], afterMove);
+
+	[cell removeFromSuperview];
+	NSImage *afterRemoval = [self badgeOfCell:cell];
+	[[NSNotificationCenter defaultCenter] postNotificationName:NSWindowDidResignMainNotification object:second];
+	XCTAssertEqual([self badgeOfCell:cell], afterRemoval);
+}
+
+- (void)testCheckmarkTakesPrecedenceOverLockAndTransitionsBack
+{
+	NSWindow *window = [self window];
+	PBSidebarTableViewCell *cell = [self checkedOutCellInWindow:window];
+	NSImageView *badge = [cell valueForKey:@"checkedOutImageView"];
+
+	cell.isLocked = YES;
+	XCTAssertFalse(badge.isHidden);
+	XCTAssertNotNil(badge.image);
+	XCTAssertNil(badge.contentTintColor);
+
+	cell.isCheckedOut = NO;
+	XCTAssertFalse(badge.isHidden);
+	XCTAssertNotNil(badge.image);
+	XCTAssertNotNil(badge.contentTintColor);
+
+	cell.isLocked = NO;
+	XCTAssertTrue(badge.isHidden);
+	XCTAssertNil(badge.image);
+	XCTAssertNil(badge.contentTintColor);
+}
+
+- (void)testUnavailableStateDimsAndRestoresEveryPartOfTheCell
+{
+	NSWindow *window = [self window];
+	PBSidebarTableViewCell *cell = [self checkedOutCellInWindow:window];
+	NSTextField *text = [[NSTextField alloc] initWithFrame:cell.bounds];
+	NSImageView *image = [[NSImageView alloc] initWithFrame:cell.bounds];
+	[cell addSubview:text];
+	[cell addSubview:image];
+	cell.textField = text;
+	cell.imageView = image;
+	NSImageView *badge = [cell valueForKey:@"checkedOutImageView"];
+
+	cell.isUnavailable = YES;
+	XCTAssertEqualObjects(text.textColor, NSColor.tertiaryLabelColor);
+	XCTAssertEqualWithAccuracy(image.alphaValue, 0.5, 0.001);
+	XCTAssertEqualWithAccuracy(badge.alphaValue, 0.5, 0.001);
+
+	cell.isUnavailable = NO;
+	XCTAssertEqualObjects(text.textColor, NSColor.labelColor);
+	XCTAssertEqualWithAccuracy(image.alphaValue, 1.0, 0.001);
+	XCTAssertEqualWithAccuracy(badge.alphaValue, 1.0, 0.001);
+}
+
+- (void)testUnavailableStateBeforeImageOutletIsConnected
+{
+	NSWindow *window = [self window];
+	PBSidebarTableViewCell *cell = [self checkedOutCellInWindow:window];
+	NSImageView *badge = [cell valueForKey:@"checkedOutImageView"];
+
+	cell.isUnavailable = YES;
+	XCTAssertEqualWithAccuracy(badge.alphaValue, 0.0, 0.001);
+	cell.isUnavailable = NO;
+	XCTAssertEqualWithAccuracy(badge.alphaValue, 0.0, 0.001);
+}
+
+- (void)testBooleanPropertiesRemainAccessibleThroughKVC
+{
+	PBSidebarTableViewCell *cell = [[PBSidebarTableViewCell alloc] initWithFrame:NSZeroRect];
+	for (NSString *key in @[ @"isCheckedOut", @"isLocked", @"isUnavailable" ]) {
+		[cell setValue:@YES forKey:key];
+		XCTAssertEqualObjects([cell valueForKey:key], @YES);
+		[cell setValue:@NO forKey:key];
+		XCTAssertEqualObjects([cell valueForKey:key], @NO);
+	}
+}
+
 @end

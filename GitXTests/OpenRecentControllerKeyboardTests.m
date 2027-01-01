@@ -13,6 +13,10 @@
 @property (nonatomic, readonly) NSSearchField *search;
 @end
 
+@interface OpenRecentController (KeyboardTesting)
+- (BOOL)control:(nullable NSControl *)control textView:(nullable NSTextView *)textView doCommandBySelector:(SEL)selector;
+@end
+
 @implementation PBKeyboardOpenRecentController
 
 - (NSTableView *)table
@@ -134,6 +138,54 @@
 	XCTAssertNoThrow([self pressUpArrow]);
 
 	XCTAssertEqual(self.controller.table.selectedRow, 0);
+}
+
+- (void)testSearchFiltersCaseInsensitivelyAndSelectsTheFirstMatch
+{
+	self.controller.search.stringValue = @"SECOND";
+	[self.controller doSearch:self];
+	XCTAssertEqualObjects(self.controller.currentResults, @[ self.repositories[1] ]);
+
+	[self.controller openSelectedResult];
+	XCTAssertEqualObjects(self.controller.openedResults, @[ self.repositories[1] ]);
+}
+
+- (void)testSearchWithoutMatchesClearsTheSelection
+{
+	self.controller.search.stringValue = @"not-a-repository";
+	[self.controller doSearch:self];
+	XCTAssertEqual(self.controller.currentResults.count, 0u);
+
+	[self.controller openSelectedResult];
+	XCTAssertEqual(self.controller.openedResults.count, 0u);
+}
+
+- (void)testSearchAndNavigationPreserveObjectsAcceptedByTheOriginalArray
+{
+	NSString *path = [NSString stringWithFormat:@"/tmp/%@", @"search-result"];
+	self.controller.possibleResults = [NSMutableArray arrayWithObject:path];
+	self.controller.search.stringValue = @"result";
+	[self.controller doSearch:self];
+	XCTAssertEqual(self.controller.currentResults.firstObject, path);
+
+	XCTAssertTrue([self.controller control:nil textView:nil doCommandBySelector:@selector(moveUp:)]);
+	[self.controller openSelectedResult];
+	XCTAssertEqual(self.controller.openedResults.firstObject, path);
+}
+
+- (void)testTableRejectsRowsOutsideTheResults
+{
+	NSTableColumn *column = [[NSTableColumn alloc] initWithIdentifier:@"label"];
+	XCTAssertThrowsSpecificNamed([self.controller tableView:self.controller.table objectValueForTableColumn:column row:-1],
+								 NSException, NSInternalInconsistencyException);
+	XCTAssertThrowsSpecificNamed([self.controller tableView:self.controller.table objectValueForTableColumn:column row:3],
+								 NSException, NSInternalInconsistencyException);
+}
+
+- (void)testUnrecognizedAndMissingCommandsAreNotHandled
+{
+	XCTAssertFalse([self.controller control:nil textView:nil doCommandBySelector:@selector(copy:)]);
+	XCTAssertFalse([self.controller control:nil textView:nil doCommandBySelector:NULL]);
 }
 
 @end

@@ -1,9 +1,5 @@
-//
 //  PBGitRevisionRow.h
 //  GitX
-//
-//  Created by Max Langer on 18.01.18.
-//
 
 #import <Cocoa/Cocoa.h>
 
@@ -13,7 +9,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface PBGitRevisionRow : NSTableRowView
 
-@property (weak) PBGitHistoryController *controller;
+@property (weak, nullable) PBGitHistoryController *controller;
 
 @end
 

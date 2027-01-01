@@ -1,23 +1,21 @@
-//
 //  GitXCommitCopier.h
 //  GitX
-//
-//  Created by Sven-S. Porst on 20.12.15.
-//
-//
 
 #import <Foundation/Foundation.h>
 
 @class PBGitCommit;
 
+NS_ASSUME_NONNULL_BEGIN
 
 @interface GitXCommitCopier : NSValueTransformer
 
-+ (NSString *_Nonnull)toFullSHA:(NSArray<PBGitCommit *> *_Nonnull)commits;
-+ (NSString *_Nonnull)toShortName:(NSArray<PBGitCommit *> *_Nonnull)commits;
-+ (NSString *_Nonnull)toSHAAndHeadingString:(NSArray<PBGitCommit *> *_Nonnull)commits;
-+ (NSString *_Nonnull)toPatch:(NSArray<PBGitCommit *> *_Nonnull)commits;
++ (NSString *)toFullSHA:(NSArray<PBGitCommit *> *)commits;
++ (NSString *)toShortName:(NSArray<PBGitCommit *> *)commits;
++ (NSString *)toSHAAndHeadingString:(NSArray<PBGitCommit *> *)commits;
++ (NSString *)toPatch:(NSArray<PBGitCommit *> *)commits;
 
-+ (void)putStringToPasteboard:(NSString *_Nullable)string;
++ (void)putStringToPasteboard:(nullable NSString *)string;
 
 @end
+
+NS_ASSUME_NONNULL_END

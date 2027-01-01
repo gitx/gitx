@@ -1,10 +1,5 @@
-//
 //  PBGitDefaults.h
 //  GitX
-//
-//  Created by Jeff Mesnil on 19/10/08.
-//  Copyright 2008 Jeff Mesnil (http://jmesnil.net/). All rights reserved.
-//
 
 #define kDialogAcceptDroppedRef @"Accept Dropped Ref"
 #define kDialogConfirmPush @"Confirm Push"
@@ -31,13 +26,17 @@ typedef NS_ENUM(NSInteger, PBCommitDateFormatSetting) {
 	PBCommitDateFormatCustom = 3,
 };
 
+NS_ASSUME_NONNULL_BEGIN
+
 @interface PBDialogWarning : NSObject
 
-@property (nonatomic, readonly, copy) NSString *identifier;
-@property (nonatomic, readonly, copy) NSString *title;
-@property (nonatomic, readonly, copy) NSString *detail;
+@property (nonatomic, readonly, copy, nullable) NSString *identifier;
+@property (nonatomic, readonly, copy, nullable) NSString *title;
+@property (nonatomic, readonly, copy, nullable) NSString *detail;
 
 @end
+
+NS_ASSUME_NONNULL_END
 
 @interface PBGitDefaults : NSObject {
 }

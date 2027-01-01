@@ -1,10 +1,5 @@
-//
 //  PBGitTree.m
 //  GitTest
-//
-//  Created by Pieter de Bie on 15-06-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import "PBGitRepository.h"
 #import "PBGitRepository_PBGitBinarySupport.h"
@@ -12,6 +7,10 @@
 #import "PBGitCommit.h"
 #import "NSFileHandleExt.h"
 #import "PBEasyFS.h"
+
+@interface PBGitTreeBinaryHeader : NSObject
++ (BOOL)containsNullIn:(nullable NSString *)contents;
+@end
 
 @implementation PBGitTree
 
@@ -65,13 +64,7 @@
 
 - (BOOL)hasBinaryHeader:(NSString *)contents
 {
-	if (!contents)
-		return NO;
-
-	return [contents rangeOfString:@"\0"
-						   options:0
-							 range:NSMakeRange(0, ([contents length] >= 8000) ? 7999 : [contents length])]
-			   .location != NSNotFound;
+	return [PBGitTreeBinaryHeader containsNullIn:contents];
 }
 
 - (BOOL)hasBinaryAttributes

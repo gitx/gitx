@@ -1,34 +1,10 @@
-//
-//  PBGitRepositoryDocument.h
-//  GitX
-//
-//  Created by Etienne on 31/07/2014.
-//
-//
+#import "PBGitRepositoryDocumentCompatibility.h"
 
-#import <Cocoa/Cocoa.h>
+NS_ASSUME_NONNULL_BEGIN
 
-@class PBGitRepository;
-@class PBGitRevSpecifier;
-@class PBGitWindowController;
-
-extern NSString *PBGitRepositoryDocumentType;
-
-@interface PBGitRepositoryDocument : NSDocument
-
-@property (nonatomic, strong, readonly) PBGitRepository *repository;
-
-
-// Scripting Bridge
-+ (NSArray<NSString *> *)openOptionsFromAppleEvent:(NSAppleEventDescriptor *)event;
-- (void)handleGitXScriptingArguments:(NSArray *)arguments;
-- (void)findInModeScriptCommand:(NSScriptCommand *)command;
-
-- (IBAction)showCommitView:(id)sender;
-- (IBAction)showHistoryView:(id)sender;
-
-- (void)selectRevisionSpecifier:(PBGitRevSpecifier *)specifier;
-
-- (PBGitWindowController *)windowController;
-
+@interface PBGitRepositoryDocument : PBGitRepositoryDocumentCompatibility
+- (IBAction)showCommitView:(nullable id)sender;
+- (IBAction)showHistoryView:(nullable id)sender;
 @end
+
+NS_ASSUME_NONNULL_END

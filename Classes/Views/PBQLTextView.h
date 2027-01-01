@@ -1,19 +1,15 @@
-//
 //  PBQLTextView.h
 //  GitX
-//
-//  Created by Nathan Kinsinger on 3/22/10.
-//  Copyright 2010 Nathan Kinsinger. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
 @class PBGitHistoryController;
 
-
-@interface PBQLTextView : NSTextView {
-	__weak IBOutlet PBGitHistoryController *controller;
-}
+@interface PBQLTextView : NSTextView
+@property (nonatomic, weak, nullable) IBOutlet PBGitHistoryController *controller;
 
 @end
+
+NS_ASSUME_NONNULL_END

@@ -1,21 +1,23 @@
-//
 //  PBGitXMessageSheet.h
 //  GitX
-//
-//  Created by BrotherBard on 7/4/10.
-//  Copyright 2010 BrotherBard. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
-#import "RJModalRepoSheet.h"
+#import "PBGitXMessageSheetCompatibility.h"
 
-@interface PBGitXMessageSheet : RJModalRepoSheet {
-	NSImageView *iconView;
-	NSTextField *messageField;
-	NSTextView *infoView;
-	NSScrollView *scrollView;
-}
+NS_ASSUME_NONNULL_BEGIN
+
+@interface PBGitXMessageSheet : PBGitXMessageSheetCompatibility
+
+- (void)beginMessageSheetWithMessageText:(nullable NSString *)message
+								infoText:(nullable NSString *)info
+					   completionHandler:(nullable RJSheetCompletionHandler)handler;
+
+- (IBAction)closeMessageSheet:(nullable id)sender;
+
+@end
+
+@interface PBGitXMessageSheet (Factory)
 
 + (void)beginSheetWithMessage:(NSString *)message
 						 info:(NSString *)info
@@ -27,22 +29,12 @@
 + (void)beginSheetWithMessage:(NSString *)message
 						 info:(NSString *)info
 			 windowController:(PBGitWindowController *)windowController
-			completionHandler:(RJSheetCompletionHandler)handler;
+			completionHandler:(nullable RJSheetCompletionHandler)handler;
 
 + (void)beginSheetWithError:(NSError *)error
 		   windowController:(PBGitWindowController *)windowController
-		  completionHandler:(RJSheetCompletionHandler)handler;
-
-- (void)beginMessageSheetWithMessageText:(NSString *)message
-								infoText:(NSString *)info
-					   completionHandler:(RJSheetCompletionHandler)handler;
-
-- (IBAction)closeMessageSheet:(id)sender;
-
-
-@property IBOutlet NSImageView *iconView;
-@property IBOutlet NSTextField *messageField;
-@property IBOutlet NSTextView *infoView;
-@property IBOutlet NSScrollView *scrollView;
+		  completionHandler:(nullable RJSheetCompletionHandler)handler;
 
 @end
+
+NS_ASSUME_NONNULL_END

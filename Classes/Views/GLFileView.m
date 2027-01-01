@@ -1,10 +1,5 @@
-//
 //  GLFileView.m
 //  GitX
-//
-//  Created by German Laullon on 14/09/10.
-//  Copyright 2010 __MyCompanyName__. All rights reserved.
-//
 
 #import <MGScopeBar/MGScopeBar.h>
 
@@ -25,6 +20,11 @@
 #define GROUP_ID_FILEVIEW @"fileview"
 #define GROUP_ID_BLAME @"blame"
 #define GROUP_ID_LOG @"log"
+
+@interface GLFileViewSplitLayout : NSObject
++ (NSRect)leftFrame:(NSRect)frame containerSize:(NSSize)containerSize dividerThickness:(CGFloat)dividerThickness minimumRightWidth:(CGFloat)minimumRightWidth;
++ (NSRect)rightFrame:(NSRect)frame containerSize:(NSSize)containerSize leftWidth:(CGFloat)leftWidth dividerThickness:(CGFloat)dividerThickness;
+@end
 
 @interface GLFileView () {
 	NSString *shownFileKey;
@@ -340,18 +340,10 @@
 	CGFloat dividerThickness = [splitView dividerThickness];
 
 	NSView *leftView = [[splitView subviews] objectAtIndex:0];
-	NSRect leftFrame = [leftView frame];
-	leftFrame.size.height = newFrame.size.height;
-
-	if ((newFrame.size.width - leftFrame.size.width - dividerThickness) < kFileListSplitViewRightMin) {
-		leftFrame.size.width = newFrame.size.width - kFileListSplitViewRightMin - dividerThickness;
-	}
+	NSRect leftFrame = [GLFileViewSplitLayout leftFrame:[leftView frame] containerSize:newFrame.size dividerThickness:dividerThickness minimumRightWidth:kFileListSplitViewRightMin];
 
 	NSView *rightView = [[splitView subviews] objectAtIndex:1];
-	NSRect rightFrame = [rightView frame];
-	rightFrame.origin.x = leftFrame.size.width + dividerThickness;
-	rightFrame.size.width = newFrame.size.width - rightFrame.origin.x;
-	rightFrame.size.height = newFrame.size.height;
+	NSRect rightFrame = [GLFileViewSplitLayout rightFrame:[rightView frame] containerSize:newFrame.size leftWidth:leftFrame.size.width dividerThickness:dividerThickness];
 
 	[leftView setFrame:leftFrame];
 	[rightView setFrame:rightFrame];

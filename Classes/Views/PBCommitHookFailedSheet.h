@@ -1,26 +1,28 @@
-//
 //  PBCommitHookFailedSheet.h
 //  GitX
-//
-//  Created by Sebastian Staudt on 9/12/10.
-//  Copyright 2010 Sebastian Staudt. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
 #import "PBGitCommitController.h"
 #import "PBGitXMessageSheet.h"
 
+NS_ASSUME_NONNULL_BEGIN
 
 @interface PBCommitHookFailedSheet : PBGitXMessageSheet
+
+- (IBAction)forceCommit:(nullable id)sender;
+
+@property (nonatomic, strong, nullable) PBGitCommitController *commitController;
+
+@end
+
+@interface PBCommitHookFailedSheet (Factory)
 
 + (void)beginWithMessageText:(NSString *)message
 					infoText:(NSString *)info
 			commitController:(PBGitCommitController *)controller
-		   completionHandler:(RJSheetCompletionHandler)handler;
-
-- (IBAction)forceCommit:(id)sender;
-
-@property (nonatomic, strong) PBGitCommitController *commitController;
+		   completionHandler:(nullable RJSheetCompletionHandler)handler;
 
 @end
+
+NS_ASSUME_NONNULL_END

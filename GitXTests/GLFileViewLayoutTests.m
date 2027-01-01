@@ -6,6 +6,10 @@
 #import <XCTest/XCTest.h>
 #import "GLFileView.h"
 
+@interface GLFileView (SplitLayoutTests)
+- (void)splitView:(NSSplitView *)splitView resizeSubviewsWithOldSize:(NSSize)oldSize;
+@end
+
 // The type bar is an outlet, so a test has to hand it over itself. Only the
 // room it takes up matters here, which any view can stand in for.
 @interface PBLayoutStubFileView : GLFileView
@@ -19,6 +23,17 @@
 	typeBar = bar;
 }
 
+@end
+
+@interface PBSplitLayoutRecordingView : NSView
+@property NSRect assignedFrame;
+@end
+@implementation PBSplitLayoutRecordingView
+- (void)setFrame:(NSRect)frame
+{
+	self.assignedFrame = frame;
+	[super setFrame:frame];
+}
 @end
 
 @interface GLFileViewLayoutTests : XCTestCase
@@ -62,6 +77,52 @@
 	[self buildViewerOfHeight:214 barHeight:46];
 
 	XCTAssertEqual(NSMaxY([self.fileView frameForWebView]), 168.0);
+}
+
+- (NSSplitView *)splitViewWithWidth:(CGFloat)width leftWidth:(CGFloat)leftWidth
+{
+	NSSplitView *split = [[NSSplitView alloc] initWithFrame:NSMakeRect(0, 0, width, 80)];
+	split.vertical = YES;
+	[split addSubview:[[NSView alloc] initWithFrame:NSMakeRect(0, 0, leftWidth, 20)]];
+	[split addSubview:[[NSView alloc] initWithFrame:NSMakeRect(0, 0, 20, 20)]];
+	return split;
+}
+
+- (void)testSplitResizeKeepsTheLeftWidthWhenTheRightSideHasRoom
+{
+	NSSplitView *split = [self splitViewWithWidth:500 leftWidth:200];
+	GLFileView *fileView = [GLFileView new];
+	[fileView splitView:split resizeSubviewsWithOldSize:NSZeroSize];
+	NSRect left = split.subviews[0].frame;
+	NSRect right = split.subviews[1].frame;
+	XCTAssertEqualWithAccuracy(left.size.width, 200, 0.001);
+	XCTAssertEqualWithAccuracy(left.size.height, 80, 0.001);
+	XCTAssertEqualWithAccuracy(right.origin.x, 200 + split.dividerThickness, 0.001);
+	XCTAssertEqualWithAccuracy(NSMaxX(right), 500, 0.001);
+	XCTAssertEqualWithAccuracy(right.size.height, 80, 0.001);
+}
+
+- (void)testSplitResizeShrinksTheLeftSideToKeepTheRightMinimum
+{
+	NSSplitView *split = [self splitViewWithWidth:300 leftWidth:200];
+	GLFileView *fileView = [GLFileView new];
+	[fileView splitView:split resizeSubviewsWithOldSize:NSZeroSize];
+	NSRect left = split.subviews[0].frame;
+	NSRect right = split.subviews[1].frame;
+	XCTAssertEqualWithAccuracy(left.size.width, 300 - 180 - split.dividerThickness, 0.001);
+	XCTAssertEqualWithAccuracy(right.size.width, 180, 0.001);
+	XCTAssertEqualWithAccuracy(NSMaxX(right), 300, 0.001);
+}
+
+- (void)testSplitResizePassesThroughTheCalculatedWidthWhenNarrowerThanTheMinimum
+{
+	NSSplitView *split = [[NSSplitView alloc] initWithFrame:NSMakeRect(0, 0, 100, 80)];
+	split.vertical = YES;
+	PBSplitLayoutRecordingView *left = [[PBSplitLayoutRecordingView alloc] initWithFrame:NSMakeRect(0, 0, 50, 80)];
+	[split addSubview:left];
+	[split addSubview:[[NSView alloc] initWithFrame:NSZeroRect]];
+	[[GLFileView new] splitView:split resizeSubviewsWithOldSize:NSZeroSize];
+	XCTAssertEqualWithAccuracy(left.assignedFrame.size.width, 100 - 180 - split.dividerThickness, 0.001);
 }
 
 @end

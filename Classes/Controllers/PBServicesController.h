@@ -1,16 +1,14 @@
-//
 //  PBServicesController.h
 //  GitX
-//
-//  Created by Pieter de Bie on 10/24/08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
 @interface PBServicesController : NSObject
 
-- (void)completeSha:(NSPasteboard *)pboard userData:(NSString *)userData error:(NSString **)error;
+- (void)completeSha:(NSPasteboard *)pboard userData:(nullable NSString *)userData error:(NSString *_Nullable __autoreleasing *)error;
 
 @end
+
+NS_ASSUME_NONNULL_END

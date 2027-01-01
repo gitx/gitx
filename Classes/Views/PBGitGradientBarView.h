@@ -1,19 +1,15 @@
-//
 //  PBGitGradientBarView.h
 //  GitX
-//
-//  Created by Nathan Kinsinger on 2/22/10.
-//  Copyright 2010 Nathan Kinsinger. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBGitGradientBarView : NSView {
-	NSGradient *gradient;
-}
+@interface PBGitGradientBarView : NSView
 
 - (void)setTopShade:(float)topShade bottomShade:(float)bottomShade;
-- (void)setTopColor:(NSColor *)topShade bottomColor:(NSColor *)bottomColor;
+- (void)setTopColor:(nullable NSColor *)topColor bottomColor:(nullable NSColor *)bottomColor;
 
 @end
+
+NS_ASSUME_NONNULL_END

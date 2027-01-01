@@ -1,10 +1,5 @@
-//
 //  PBGitIndex.h
 //  GitX
-//
-//  Created by Pieter de Bie on 9/12/09.
-//  Copyright 2009 Pieter de Bie. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 

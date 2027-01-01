@@ -1,10 +1,5 @@
-//
 //  PBTask.h
 //  GitX
-//
-//  Created by Etienne on 22/02/2017.
-//
-//
 
 #import <Foundation/Foundation.h>
 
@@ -65,7 +60,7 @@ typedef NS_ENUM(NSUInteger, PBTaskErrorCode) {
 /// The standard output of the command
 @property (readonly, retain) NSData *standardOutputData;
 /// Set this if you want to pass data to the command on its standard input
-@property (retain) NSData *standardInputData;
+@property (retain, nullable) NSData *standardInputData;
 @property (retain) NSDictionary *additionalEnvironment;
 
 - (void)terminate;

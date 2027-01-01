@@ -99,17 +99,15 @@ jobs:
         run: |
           brew unlink openssl@3
           
-      # The unit tests need no signing, no screenshot repo and no network, so
-      # unlike the screenshot pipeline below they can run on every build
+      # Unit tests run on both architectures without signing or screenshot setup.
       - name: Run unit tests
         id: run-unit-tests
-        if: ${{ matrix.abi == 'arm64' }}
         run: |
           make unit-test \
             ARCH=${{ matrix.abi }} \
             RESULT_BUNDLE=UnitTestResults-${{ matrix.abi }}.xcresult
       - name: Upload unit test results
-        if: ${{ failure() && steps.run-unit-tests.outcome == 'failure' && matrix.abi == 'arm64' }}
+        if: ${{ failure() && steps.run-unit-tests.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
           name: UnitTestResults-${{ matrix.abi }}.xcresult
@@ -331,7 +329,7 @@ jobs:
             screenshotDiffs
           retention-days: ${{ github.event_name == 'pull_request' && 7 || 90 }}
 #      - name: Show git status
-#        if: ${{ always() && matrix.abi == 'arm64' && github.event_name == 'pull_request' }}
+#        if: ${{ always() && github.event_name == 'pull_request' }}
 #        run: |
 #          rm -rf TestResults-${{ matrix.abi }}.xcresult
 #          rm -rf screenshots-${{ matrix.abi }}

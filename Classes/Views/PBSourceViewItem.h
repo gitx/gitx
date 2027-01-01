@@ -1,10 +1,5 @@
-//
 //  PBSourceViewItem.h
 //  GitX
-//
-//  Created by Pieter de Bie on 9/8/09.
-//  Copyright 2009 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
@@ -17,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)groupItemWithTitle:(NSString *)title;
 + (instancetype)itemWithRevSpec:(PBGitRevSpecifier *)revSpecifier;
-+ (instancetype)itemWithTitle:(NSString *)title;
++ (instancetype)itemWithTitle:(NSString *)title NS_SWIFT_NAME(makeItem(title:));
 
 - (instancetype)initWithTitle:(NSString *)title revSpecifier:(nullable PBGitRevSpecifier *)spec NS_DESIGNATED_INITIALIZER;
 

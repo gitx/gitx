@@ -1,31 +1,8 @@
-//
-//  PBWebController.h
-//  GitX
-//
-//  Created by Pieter de Bie on 08-10-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
+#import "PBWebControllerCompatibility.h"
 
-#import <Cocoa/Cocoa.h>
-#import <WebKit/WebKit.h>
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBWebController : NSObject {
-	NSString *startFile;
-	BOOL finishedLoading;
-
-	// For async git reading
-	NSMapTable *callbacks;
-
-	// For the repository access
-	__weak IBOutlet id repository;
-}
-
-@property (weak) IBOutlet WebView *view;
-@property NSString *startFile;
-@property (weak) id repository;
-
-- (WebScriptObject *)script;
-- (void)closeView;
-
-- (NSRect)frameForWebView;
+@interface PBWebController : PBWebControllerCompatibility
 @end
+
+NS_ASSUME_NONNULL_END

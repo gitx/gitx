@@ -4,6 +4,10 @@
 
 #import "DBPrefsWindowController.h"
 
+@interface DBPrefsWindowLayout : NSObject
++ (NSRect)frameForWindow:(NSRect)window content:(NSRect)content viewHeight:(CGFloat)viewHeight width:(CGFloat)width top:(CGFloat)top;
+@end
+
 
 static DBPrefsWindowController *_sharedPrefsWindowController = nil;
 static const CGFloat kMinimumWindowWidth = 560;
@@ -389,13 +393,14 @@ static const CGFloat kMinimumWindowWidth = 560;
 {
 	NSRect windowFrame = [[self window] frame];
 	NSRect contentRect = [[self window] contentRectForFrameRect:windowFrame];
-	CGFloat windowTitleAndToolbarHeight = NSHeight(windowFrame) - NSHeight(contentRect);
-
-	windowFrame.size.height = NSHeight([view frame]) + windowTitleAndToolbarHeight;
-	windowFrame.size.width = MAX(NSWidth([view frame]), kMinimumWindowWidth);
-	windowFrame.origin.y = NSMaxY([[self window] frame]) - NSHeight(windowFrame);
-
-	return windowFrame;
+	CGFloat viewHeight = NSHeight([view frame]);
+	CGFloat width = MAX(NSWidth([view frame]), kMinimumWindowWidth);
+	CGFloat top = NSMaxY([[self window] frame]);
+	return [DBPrefsWindowLayout frameForWindow:windowFrame
+									   content:contentRect
+									viewHeight:viewHeight
+										 width:width
+										   top:top];
 }
 
 

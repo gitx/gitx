@@ -1,9 +1,5 @@
-//
 //  NSString_Truncate.h
 //  GitX
-//
-//  Created by Andre Berg on 24.03.10.
-//  Copyright 2010 Berg Media. All rights reserved.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -19,14 +15,20 @@
 
 #import <Cocoa/Cocoa.h>
 
-typedef enum {
+NS_ASSUME_NONNULL_BEGIN
+
+typedef NS_ENUM(NSUInteger, PBNSStringTruncateMode) {
 	PBNSStringTruncateModeCenter = 0,
 	PBNSStringTruncateModeStart = 1,
 	PBNSStringTruncateModeEnd = 2
-} PBNSStringTruncateMode;
+};
 
 @interface NSString (PBGitXTruncateExtensions)
 
-- (NSString *)truncateToLength:(NSUInteger)length mode:(PBNSStringTruncateMode)mode indicator:(NSString *)indicatorString;
+// Returns self unchanged when it fits within `length`. Pass nil for
+// `indicatorString` to use the default "...".
+- (NSString *)truncateToLength:(NSUInteger)length mode:(PBNSStringTruncateMode)mode indicator:(nullable NSString *)indicatorString;
 
 @end
+
+NS_ASSUME_NONNULL_END

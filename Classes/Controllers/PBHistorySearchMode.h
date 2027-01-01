@@ -1,9 +1,5 @@
-//
 //  PBHistorySearchMode.h
 //  GitX
-//
-//  Created by Sven-S. Porst on 2016-12-14
-//
 
 #import <Foundation/NSObjCRuntime.h>
 

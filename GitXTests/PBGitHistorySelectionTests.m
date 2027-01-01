@@ -56,6 +56,16 @@
 }
 @end
 
+@interface PBViewControllerProbe : PBViewController
+@property BOOL setterCalled;
+@end
+@implementation PBViewControllerProbe
+- (void)setRepository:(PBGitRepository *)repository
+{
+	self.setterCalled = YES;
+}
+@end
+
 static NSString *const kBranchTipSHA = @"8031ee6a0000000000000000000000000000beef";
 
 @interface PBGitHistorySelectionTests : XCTestCase
@@ -64,6 +74,44 @@ static NSString *const kBranchTipSHA = @"8031ee6a0000000000000000000000000000bee
 @end
 
 @implementation PBGitHistorySelectionTests
+
+- (void)testViewControllerUsesSubclassNameForNibAndKeepsWeakRepository
+{
+	PBViewControllerProbe *controller;
+	@autoreleasepool {
+		NSObject *repository = [[NSObject alloc] init];
+		controller = [[PBViewControllerProbe alloc] initWithRepository:(PBGitRepository *)repository superController:nil];
+		XCTAssertEqualObjects(controller.nibName, @"PBViewViewProbe");
+		XCTAssertEqual(controller.repository, (PBGitRepository *)repository);
+		XCTAssertFalse(controller.setterCalled);
+	}
+	XCTAssertNil(controller.repository);
+	XCTAssertNil(controller.windowController);
+}
+
+- (void)testViewControllerCloseRemovesAnAwakenedView
+{
+	PBViewController *controller = [[PBViewController alloc] initWithRepository:nil superController:nil];
+	NSView *container = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
+	NSView *view = [[NSView alloc] initWithFrame:container.bounds];
+	controller.view = view;
+	[container addSubview:view];
+	[controller awakeFromNib];
+	[controller closeView];
+	XCTAssertNil(view.superview);
+}
+
+- (void)testViewControllerStatusAndBusyRemainAccessibleFromObjectiveC
+{
+	PBViewController *controller = [[PBViewController alloc] initWithRepository:nil superController:nil];
+	NSMutableString *status = [NSMutableString stringWithString:@"Working"];
+	controller.status = status;
+	[status appendString:@" now"];
+	controller.isBusy = YES;
+	XCTAssertEqualObjects(controller.status, @"Working");
+	XCTAssertTrue(controller.isBusy);
+	XCTAssertNil(controller.firstResponder);
+}
 
 - (void)setUp
 {

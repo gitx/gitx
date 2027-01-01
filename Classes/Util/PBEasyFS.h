@@ -1,17 +1,15 @@
-//
 //  PBEasyFS.h
 //  GitX
-//
-//  Created by Pieter de Bie on 6/17/08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBEasyFS : NSObject {
-}
+@interface PBEasyFS : NSObject
 
-+ (NSString *)tmpDirWithPrefix:(NSString *)path;
+/// Returns nil if the temporary directory could not be created.
++ (nullable NSString *)tmpDirWithPrefix:(NSString *)path;
 
 @end
+
+NS_ASSUME_NONNULL_END

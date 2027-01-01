@@ -1,10 +1,5 @@
-//
 //  PBGitDefaults.m
 //  GitX
-//
-//  Created by Jeff Mesnil on 19/10/08.
-//  Copyright 2008 Jeff Mesnil (http://jmesnil.net/). All rights reserved.
-//
 
 #import "PBGitDefaults.h"
 #import "PBHistorySearchController.h"
@@ -38,18 +33,8 @@
 #define kCommitDateCustomFormat @"PBCommitDateCustomFormat"
 #define kDefaultCommitDateCustomFormat @"yyyy-MM-dd HH:mm"
 
-@implementation PBDialogWarning
-
-- (instancetype)initWithIdentifier:(NSString *)identifier title:(NSString *)title detail:(NSString *)detail
-{
-	if ((self = [super init])) {
-		_identifier = [identifier copy];
-		_title = [title copy];
-		_detail = [detail copy];
-	}
-	return self;
-}
-
+@interface PBDialogWarning (Initialization)
+- (instancetype)initWithIdentifier:(NSString *)identifier title:(NSString *)title detail:(NSString *)detail;
 @end
 
 @implementation PBGitDefaults

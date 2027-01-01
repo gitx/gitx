@@ -1,15 +1,12 @@
-//
 //  PBNSURLPathUserDefaultsTransfomer.h
 //  GitX
-//
-//  Created by Christian Jacobsen on 28/09/2008.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBNSURLPathUserDefaultsTransfomer : NSValueTransformer {
-}
+@interface PBNSURLPathUserDefaultsTransfomer : NSValueTransformer
 
 @end
+
+NS_ASSUME_NONNULL_END

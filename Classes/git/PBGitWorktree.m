@@ -7,6 +7,30 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@interface PBGitWorktreeReasonDecoder : NSObject
++ (NSString *)decode:(NSString *)value;
+@end
+
+@interface PBGitWorktreePorcelainRecord : NSObject
+@property (nonatomic, readonly) NSString *path;
+@property (nonatomic, readonly, nullable) NSString *head;
+@property (nonatomic, readonly, nullable) NSString *branchRefName;
+@property (nonatomic, readonly) BOOL bare;
+@property (nonatomic, readonly) BOOL detached;
+@property (nonatomic, readonly) BOOL current;
+@property (nonatomic, readonly) BOOL main;
+@property (nonatomic, readonly) BOOL locked;
+@property (nonatomic, readonly, nullable) NSString *lockReason;
+@property (nonatomic, readonly) BOOL prunable;
+@property (nonatomic, readonly, nullable) NSString *prunableReason;
+@end
+
+@interface PBGitWorktreePorcelainParser : NSObject
++ (NSArray<PBGitWorktreePorcelainRecord *> *)parse:(nullable NSString *)porcelain
+							 currentWorktreeAtPath:(nullable NSString *)currentPath
+									  decodeReason:(NSString * (^)(NSString *))decodeReason;
+@end
+
 @interface PBGitWorktree ()
 
 @property (nonatomic, copy) NSString *path;
@@ -32,95 +56,33 @@ NS_ASSUME_NONNULL_BEGIN
 // describes, so the value cannot be taken as it stands.
 + (NSString *)reasonFromValue:(NSString *)value
 {
-	if (value.length < 2 || ![value hasPrefix:@"\""] || ![value hasSuffix:@"\""])
-		return value;
-
-	// The escapes stand for bytes of the UTF-8 encoding, so they are gathered as
-	// bytes and decoded once at the end rather than one character at a time.
-	NSString *body = [value substringWithRange:NSMakeRange(1, value.length - 2)];
-	const char *encoded = body.UTF8String;
-	NSUInteger length = strlen(encoded);
-	NSMutableData *bytes = [NSMutableData dataWithCapacity:length];
-	NSUInteger index = 0;
-
-	while (index < length) {
-		unsigned char character = (unsigned char)encoded[index++];
-
-		if (character != '\\' || index >= length) {
-			[bytes appendBytes:&character length:1];
-			continue;
-		}
-
-		unsigned char escaped = (unsigned char)encoded[index++];
-
-		if (escaped >= '0' && escaped <= '7') {
-			unsigned octal = escaped - '0';
-			for (int digits = 0; digits < 2 && index < length && encoded[index] >= '0' && encoded[index] <= '7'; digits++)
-				octal = octal * 8 + (unsigned)(encoded[index++] - '0');
-
-			unsigned char byte = (unsigned char)octal;
-			[bytes appendBytes:&byte length:1];
-			continue;
-		}
-
-		switch (escaped) {
-			case 'n': escaped = '\n'; break;
-			case 't': escaped = '\t'; break;
-			case 'r': escaped = '\r'; break;
-			case 'f': escaped = 0x0C; break;
-			case 'v': escaped = 0x0B; break;
-			case 'b': escaped = 0x08; break;
-			case 'a': escaped = 0x07; break;
-			default: break;
-		}
-
-		[bytes appendBytes:&escaped length:1];
-	}
-
-	return [[NSString alloc] initWithData:bytes encoding:NSUTF8StringEncoding] ?: value;
+	return [PBGitWorktreeReasonDecoder decode:value];
 }
 
 
 + (NSArray<PBGitWorktree *> *)worktreesFromPorcelain:(NSString *)porcelain currentWorktreeAtPath:(nullable NSString *)currentPath
 {
 	NSMutableArray<PBGitWorktree *> *worktrees = [NSMutableArray array];
-	NSString *standardizedCurrent = currentPath.stringByStandardizingPath;
-	PBGitWorktree *worktree = nil;
-
-	for (NSString *line in [porcelain componentsSeparatedByString:@"\n"]) {
-		if ([line hasPrefix:@"worktree "]) {
-			worktree = [[PBGitWorktree alloc] init];
-			worktree.path = [line substringFromIndex:[@"worktree " length]];
-			worktree.current = standardizedCurrent && [worktree.path.stringByStandardizingPath isEqualToString:standardizedCurrent];
-			worktree.main = worktrees.count == 0;
-			[worktrees addObject:worktree];
-			continue;
-		}
-
-		if (!worktree)
-			continue;
-
-		if (line.length == 0) {
-			worktree = nil;
-		} else if ([line isEqualToString:@"bare"]) {
-			worktree.bare = YES;
-		} else if ([line isEqualToString:@"detached"]) {
-			worktree.detached = YES;
-		} else if ([line hasPrefix:@"HEAD "]) {
-			worktree.HEAD = [line substringFromIndex:[@"HEAD " length]];
-		} else if ([line hasPrefix:@"branch "]) {
-			worktree.branchRefName = [line substringFromIndex:[@"branch " length]];
-		} else if ([line isEqualToString:@"locked"]) {
-			worktree.locked = YES;
-		} else if ([line hasPrefix:@"locked "]) {
-			worktree.locked = YES;
-			worktree.lockReason = [self reasonFromValue:[line substringFromIndex:[@"locked " length]]];
-		} else if ([line isEqualToString:@"prunable"]) {
-			worktree.prunable = YES;
-		} else if ([line hasPrefix:@"prunable "]) {
-			worktree.prunable = YES;
-			worktree.prunableReason = [self reasonFromValue:[line substringFromIndex:[@"prunable " length]]];
-		}
+	NSArray<PBGitWorktreePorcelainRecord *> *records =
+		[PBGitWorktreePorcelainParser parse:porcelain
+					  currentWorktreeAtPath:currentPath
+							   decodeReason:^NSString *(NSString *reason) {
+								   return [self reasonFromValue:reason];
+							   }];
+	for (PBGitWorktreePorcelainRecord *record in records) {
+		PBGitWorktree *worktree = [[PBGitWorktree alloc] init];
+		worktree.path = record.path;
+		worktree.HEAD = record.head;
+		worktree.branchRefName = record.branchRefName;
+		worktree.bare = record.bare;
+		worktree.detached = record.detached;
+		worktree.current = record.current;
+		worktree.main = record.main;
+		worktree.locked = record.locked;
+		worktree.lockReason = record.lockReason;
+		worktree.prunable = record.prunable;
+		worktree.prunableReason = record.prunableReason;
+		[worktrees addObject:worktree];
 	}
 
 	return worktrees;

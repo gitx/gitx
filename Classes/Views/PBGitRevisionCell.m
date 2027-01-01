@@ -1,10 +1,5 @@
-//
 //  PBGitRevisionCell.m
 //  GitX
-//
-//  Created by Pieter de Bie on 17-06-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import "PBGitRevisionCell.h"
 #import "PBGitRefLabelColors.h"
@@ -19,6 +14,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 const int COLUMN_WIDTH = 10;
 const BOOL SHUFFLE_COLORS = NO;
+
+@interface PBGitRevisionLabelLayout : NSObject
++ (NSRect)rectForTextSize:(NSSize)textSize bounds:(NSRect)bounds previousRect:(NSRect)previousRect;
++ (NSRect)textRectForTextSize:(NSSize)textSize inRect:(NSRect)rect;
+@end
 
 @interface PBGitRevisionCell () {
 	CGFloat _leftMargin;
@@ -230,7 +230,6 @@ const BOOL SHUFFLE_COLORS = NO;
 {
 	NSMutableArray<NSValue *> *array = [NSMutableArray array];
 
-	static const int ref_padding = 4;
 	static const int ref_spacing = 4;
 
 	NSRect lastRect = rect;
@@ -241,10 +240,7 @@ const BOOL SHUFFLE_COLORS = NO;
 		NSMutableDictionary *attributes = [self attributesForRefLabel];
 		NSSize textSize = [[ref shortName] sizeWithAttributes:attributes];
 
-		NSRect newRect = lastRect;
-		newRect.size.width = textSize.width + ref_padding * 2;
-		newRect.size.height = textSize.height;
-		newRect.origin.y = rect.origin.y + (rect.size.height - newRect.size.height) / 2;
+		NSRect newRect = [PBGitRevisionLabelLayout rectForTextSize:textSize bounds:rect previousRect:lastRect];
 
 		if (NSContainsRect(rect, newRect)) {
 			[array addObject:[NSValue valueWithRect:newRect]];
@@ -258,15 +254,8 @@ const BOOL SHUFFLE_COLORS = NO;
 
 - (NSRect)rectForRefLabelText:(NSString *)name inRect:(NSRect)rect
 {
-	static const CGFloat ref_label_lift = 1;
-
 	NSSize textSize = [name sizeWithAttributes:[self attributesForRefLabel]];
-	NSRect textRect = rect;
-
-	textRect.origin.y += (rect.size.height - textSize.height) / 2 - ref_label_lift;
-	textRect.size.height = textSize.height;
-
-	return textRect;
+	return [PBGitRevisionLabelLayout textRectForTextSize:textSize inRect:rect];
 }
 
 - (void)drawLabelAtIndex:(int)index inRect:(NSRect)rect

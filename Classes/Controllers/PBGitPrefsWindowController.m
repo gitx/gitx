@@ -25,12 +25,22 @@ typedef NS_ENUM(NSInteger, PBGitPrefsRowType) {
 @implementation PBGitPrefsRow
 @end
 
-@interface PBGitPrefsWindowController ()
+@interface PBGitPrefsWindowControllerCompatibility ()
 @property (nonatomic, strong) NSDictionary<NSString *, NSString *> *loadedLocalConfig;
 @property (nonatomic, strong) NSDictionary<NSString *, NSString *> *loadedGlobalConfig;
 @end
 
-@implementation PBGitPrefsWindowController
+@interface PBGitPrefsWindowControllerCompatibility (SwiftDecision)
+- (BOOL)boolValueForConfigString:(NSString *)value;
+- (BOOL)stringValue:(NSString *)newValue isEqualToConfigValue:(NSString *)oldValue;
+@end
+
+BOOL PBGitPrefsConfigStringsEqual(id left, id right)
+{
+	return [left isEqualToString:right];
+}
+
+@implementation PBGitPrefsWindowController (Factory)
 
 #pragma mark -
 #pragma mark PBGitPrefsWindowController
@@ -60,12 +70,9 @@ static NSMutableArray<PBGitPrefsWindowController *> *_openPrefsWindowControllers
 	[controller showWindow:self];
 }
 
-- (IBAction)showWindow:(id)sender
-{
-	(void)[self window]; // force the nib (and our outlets) to load before -loadValues runs
-	[self loadValues];
-	[super showWindow:sender];
-}
+@end
+
+@implementation PBGitPrefsWindowControllerCompatibility
 
 #pragma mark DBPrefsWindowController overrides
 
@@ -179,13 +186,6 @@ static const NSInteger PBGitPrefsAutocrlfUnsetTag = -1;
 	}
 }
 
-// git treats a bare "key" record (no "=value") from `git config --null --list` as boolean true.
-- (BOOL)boolValueForConfigString:(NSString *)value
-{
-	if (value.length == 0) return YES;
-	return [value caseInsensitiveCompare:@"true"] == NSOrderedSame || [value isEqualToString:@"1"] || [value caseInsensitiveCompare:@"yes"] == NSOrderedSame;
-}
-
 #pragma mark Saving
 
 - (IBAction)save:(id)sender
@@ -253,21 +253,6 @@ static const NSInteger PBGitPrefsAutocrlfUnsetTag = -1;
 		}
 	}
 	return nil;
-}
-
-- (BOOL)stringValue:(NSString *)newValue isEqualToConfigValue:(NSString *)oldValue
-{
-	NSString *normalizedNew = newValue.length ? newValue : nil;
-	NSString *normalizedOld = oldValue.length ? oldValue : nil;
-	if (normalizedNew == nil || normalizedOld == nil) return (normalizedNew == normalizedOld);
-	return [normalizedNew isEqualToString:normalizedOld];
-}
-
-#pragma mark IBActions
-
-- (IBAction)cancelOperation:(id)sender
-{
-	[self close];
 }
 
 @end

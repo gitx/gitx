@@ -1,30 +1,8 @@
-//
-//  PBWebGitController.h
-//  GitTest
-//
-//  Created by Pieter de Bie on 14-06-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
+#import "PBWebHistoryControllerCompatibility.h"
 
-#import <Cocoa/Cocoa.h>
-#import "PBWebController.h"
+NS_ASSUME_NONNULL_BEGIN
 
-#import "PBGitCommit.h"
-#import "PBGitHistoryController.h"
-
-
-@class GTOID;
-
-
-@interface PBWebHistoryController : PBWebController {
-	__weak IBOutlet PBGitHistoryController *historyController;
-
-	GTOID *currentOID;
-	NSString *diff;
-}
-
-- (void)sendKey:(NSString *)key;
-
-@property (readonly) NSString *diff;
-
+@interface PBWebHistoryController : PBWebHistoryControllerCompatibility
 @end
+
+NS_ASSUME_NONNULL_END

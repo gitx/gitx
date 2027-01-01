@@ -37,6 +37,20 @@ static NSString *const kBarePorcelain =
 	@"worktree /repos/bare.git\n"
 	@"bare\n";
 
+@interface PBGitWorktree (ReasonTesting)
++ (NSString *)reasonFromValue:(NSString *)value;
+@end
+
+@interface PBWorktreeReasonTestSubclass : PBGitWorktree
+@end
+
+@implementation PBWorktreeReasonTestSubclass
++ (NSString *)reasonFromValue:(NSString *)value
+{
+	return [@"decoded: " stringByAppendingString:value];
+}
+@end
+
 @interface PBGitWorktreeTests : XCTestCase
 @end
 
@@ -144,6 +158,27 @@ static NSString *const kBarePorcelain =
 	XCTAssertEqualObjects(worktree.lockReason, @"caf\u00e9");
 }
 
+- (void)testQuotedReasonsHandleUnknownEscapesAndIncompleteOctal
+{
+	NSString *porcelain = @"worktree /repos/a\nlocked \"a\\q\\1x\\\\z\"\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.lockReason, @"aq\001x\\z");
+}
+
+- (void)testQuotedReasonWithInvalidUTF8FallsBackToOriginal
+{
+	NSString *porcelain = @"worktree /repos/a\nprunable \"bad\\377\"\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.prunableReason, @"\"bad\\377\"");
+}
+
+- (void)testUnquotedReasonRemainsUnchanged
+{
+	NSString *porcelain = @"worktree /repos/a\nlocked raw\\nreason\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+	XCTAssertEqualObjects(worktree.lockReason, @"raw\\nreason");
+}
+
 - (void)testOnlyTheWorktreeWeWereGivenIsTheCurrentOne
 {
 	NSArray<PBGitWorktree *> *worktrees = [PBGitWorktree worktreesFromPorcelain:kPorcelain currentWorktreeAtPath:@"/repos/gitx"];
@@ -201,6 +236,52 @@ static NSString *const kBarePorcelain =
 - (void)testEmptyOutputReadsAsNoWorktrees
 {
 	XCTAssertEqualObjects([PBGitWorktree worktreesFromPorcelain:@"" currentWorktreeAtPath:nil], @[]);
+}
+
+- (void)testRecordsAreFramedByWorktreeLinesAndBlankLines
+{
+	NSString *porcelain = @"HEAD ignored\n"
+						  @"worktree /repos/a\n"
+						  @"branch refs/heads/a\n"
+						  @"worktree /repos/b\n"
+						  @"detached\n"
+						  @"\n"
+						  @"locked ignored\n"
+						  @"worktree /repos/c\n"
+						  @"bare\n";
+	NSArray<PBGitWorktree *> *worktrees = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:@"/repos/./b"];
+
+	XCTAssertEqual(worktrees.count, 3u);
+	XCTAssertNil(worktrees[0].HEAD);
+	XCTAssertEqualObjects(worktrees[0].branchRefName, @"refs/heads/a");
+	XCTAssertTrue(worktrees[1].isDetached);
+	XCTAssertTrue(worktrees[1].isCurrent);
+	XCTAssertFalse(worktrees[1].isLocked);
+	XCTAssertTrue(worktrees[2].isBare);
+	XCTAssertFalse(worktrees[2].isMain);
+}
+
+- (void)testRepeatedFlagsRetainTheirLastExplicitReason
+{
+	NSString *porcelain = @"worktree /repos/a\n"
+						  @"locked first\nlocked\n"
+						  @"prunable first\nprunable second\nprunable\n"
+						  @"unknown value\n";
+	PBGitWorktree *worktree = [PBGitWorktree worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+
+	XCTAssertTrue(worktree.isLocked);
+	XCTAssertEqualObjects(worktree.lockReason, @"first");
+	XCTAssertTrue(worktree.isPrunable);
+	XCTAssertEqualObjects(worktree.prunableReason, @"second");
+}
+
+- (void)testReasonDecoderDispatchesToTheReceivingClass
+{
+	NSString *porcelain = @"worktree /repos/a\nlocked one\nprunable two\n";
+	PBGitWorktree *worktree = [PBWorktreeReasonTestSubclass worktreesFromPorcelain:porcelain currentWorktreeAtPath:nil].firstObject;
+
+	XCTAssertEqualObjects(worktree.lockReason, @"decoded: one");
+	XCTAssertEqualObjects(worktree.prunableReason, @"decoded: two");
 }
 
 @end

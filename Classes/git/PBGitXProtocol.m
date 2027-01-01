@@ -1,81 +1,42 @@
-//
 //  PBGitXProtocol.m
 //  GitX
-//
-//  Created by Pieter de Bie on 01-11-08.
-//  Copyright 2008 Pieter de Bie. All rights reserved.
-//
 
 #import "PBGitXProtocol.h"
-#import "PBGitRepository.h"
-#import "PBGitRepository_PBGitBinarySupport.h"
+#import "PBGitXProtocolCompatibility.h"
 
-@interface PBGitXProtocol () {
-	PBTask *_task;
-}
-@end
+NSString *const PBGitXProtocolRepositoryKey = @"PBGitRepository";
 
-@implementation PBGitXProtocol
-
-+ (BOOL)canInitWithRequest:(NSURLRequest *)request
-{
-	NSString *URLScheme = request.URL.scheme;
-	if ([[URLScheme lowercaseString] isEqualToString:@"gitx"])
-		return YES;
-
-	return NO;
-}
+// Swift's URLRequest bridge copies the request, but this method returns it unchanged.
+@implementation PBGitXProtocol (CanonicalRequest)
 
 + (NSURLRequest *)canonicalRequestForRequest:(NSURLRequest *)request
 {
 	return request;
 }
 
-- (void)startLoading
+@end
+
+// The Objective-C client accepts nil data, which the Swift protocol does not.
+void PBGitXProtocolDeliverData(NSURLProtocol *protocol, NSData *data)
 {
-	NSURL *url = [[self request] URL];
-	PBGitRepository *repo = [[self request] repository];
+	[protocol.client URLProtocol:protocol didLoadData:data];
+}
 
-	if (!repo) {
-		[[self client] URLProtocol:self didFailWithError:[NSError errorWithDomain:NSURLErrorDomain code:0 userInfo:nil]];
-		return;
-	}
-
-	NSString *specifier = [NSString stringWithFormat:@"%@:%@", [url host], [[url path] substringFromIndex:1]];
-	_task = [repo taskWithArguments:@[ @"cat-file", @"blob", specifier ]];
-	[_task performTaskWithCompletionHandler:^(NSData *readData, NSError *error) {
-		if (error) {
-			[[self client] URLProtocol:self didFailWithError:error];
-			return;
-		}
-
-		[[self client] URLProtocol:self didLoadData:readData];
-		[[self client] URLProtocolDidFinishLoading:self];
-	}];
-
-	NSURLResponse *response = [[NSURLResponse alloc] initWithURL:[[self request] URL]
+void PBGitXProtocolDeliverResponse(NSURLProtocol *protocol)
+{
+	NSURLResponse *response = [[NSURLResponse alloc] initWithURL:protocol.request.URL
 														MIMEType:nil
 										   expectedContentLength:-1
 												textEncodingName:nil];
-
-	[[self client] URLProtocol:self
-			didReceiveResponse:response
-			cacheStoragePolicy:NSURLCacheStorageNotAllowed];
+	[protocol.client URLProtocol:protocol didReceiveResponse:response cacheStoragePolicy:NSURLCacheStorageNotAllowed];
 }
-
-- (void)stopLoading
-{
-	[_task terminate];
-}
-
-@end
 
 @implementation NSURLRequest (PBGitXProtocol)
 @dynamic repository;
 
 - (PBGitRepository *)repository
 {
-	return [NSURLProtocol propertyForKey:@"PBGitRepository" inRequest:self];
+	return [NSURLProtocol propertyForKey:PBGitXProtocolRepositoryKey inRequest:self];
 }
 @end
 
@@ -84,7 +45,7 @@
 
 - (void)setRepository:(PBGitRepository *)repository
 {
-	[NSURLProtocol setProperty:repository forKey:@"PBGitRepository" inRequest:self];
+	[NSURLProtocol setProperty:repository forKey:PBGitXProtocolRepositoryKey inRequest:self];
 }
 
 @end

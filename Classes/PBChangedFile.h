@@ -1,38 +1,28 @@
-//
 //  PBChangedFile.h
 //  GitX
-//
-//  Created by Pieter de Bie on 22-09-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 
-typedef enum {
-	NEW,
-	MODIFIED,
-	DELETED
-} PBChangedFileStatus;
+NS_ASSUME_NONNULL_BEGIN
 
-@interface PBChangedFile : NSObject {
-	NSString *path;
-	BOOL hasStagedChanges;
-	BOOL hasUnstagedChanges;
+typedef NS_ENUM(int, PBChangedFileStatus) {
+	NEW = 0,
+	MODIFIED = 1,
+	DELETED = 2
+};
 
-	// Index and HEAD stuff, to be used to revert changes
-	NSString *commitBlobSHA;
-	NSString *commitBlobMode;
-
-	PBChangedFileStatus status;
-}
-
-
-@property (copy) NSString *path, *commitBlobSHA, *commitBlobMode;
+@interface PBChangedFile : NSObject
+@property (copy) NSString *path;
+@property (copy, nullable) NSString *commitBlobSHA;
+@property (copy, nullable) NSString *commitBlobMode;
 @property (assign) PBChangedFileStatus status;
-@property (assign) BOOL hasStagedChanges, hasUnstagedChanges;
+@property (assign) BOOL hasStagedChanges;
+@property (assign) BOOL hasUnstagedChanges;
 
-- (NSImage *)icon;
+- (nullable NSImage *)icon;
 - (NSString *)indexInfo;
 
-- (id)initWithPath:(NSString *)p;
+- (instancetype)initWithPath:(NSString *)path;
 @end
+
+NS_ASSUME_NONNULL_END

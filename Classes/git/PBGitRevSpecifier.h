@@ -1,14 +1,10 @@
-//
 //  PBGitRevSpecifier.h
 //  GitX
-//
-//  Created by Pieter de Bie on 12-09-08.
-//  Copyright 2008 __MyCompanyName__. All rights reserved.
-//
 
 #import <Cocoa/Cocoa.h>
 @class PBGitRef;
 
+__attribute__((objc_runtime_name("_TtC4GitX17PBGitRevSpecifier")))
 @interface PBGitRevSpecifier : NSObject <NSCopying> {
 	NSString *description;
 	NSArray *parameters;

@@ -1,10 +1,5 @@
-//
 //  GTOID+JavaScript.m
 //  GitX
-//
-//  Created by Sven Weidauer on 18.05.14.
-//
-//
 
 #import "GTOID+JavaScript.h"
 
